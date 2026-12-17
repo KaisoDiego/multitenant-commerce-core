@@ -1,0 +1,11 @@
+-- Hallazgo A-01 de la auditoría separada de Fase 1 (D-KIT-054), segunda parte: la cadena de un registro de
+-- auditoría debe ser la de su comercio.
+--
+-- audit_logs.chain_id solo referenciaba audit_chains (id): con los disparadores desactivados, un registro de A
+-- podía quedar en la cadena de B. Esta foránea compuesta lo impide en la base, como las demás foráneas entre
+-- tablas con comercio. Los registros de plataforma tienen tenant_id nulo, como su cadena: con MATCH SIMPLE la
+-- compuesta no se comprueba para ellos y sigue valiendo audit_logs_chain_id_fkey, que se conserva.
+-- Va por el procedimiento de datos (F1-B4 §4.2): si algún registro existente no cumple, se detiene y revierte.
+-- No cambia ninguna función revisada; verify_chains sigue detectando cualquier desviación.
+-- @data-migration
+-- @foreign-key app.audit_logs audit_logs_chain_tenant_fkey (tenant_id, chain_id) references app.audit_chains (tenant_id, id)

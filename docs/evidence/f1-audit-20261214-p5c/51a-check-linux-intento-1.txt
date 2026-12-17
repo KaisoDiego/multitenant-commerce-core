@@ -1,0 +1,6 @@
+# pnpm check en Linux: árbol de 42cad5b (git archive, sin .git), node:26.15.0-alpine, sin el socket de Docker, 2026-12-15T00:12:25+00:00
+# Red solo para la descarga autorizada por el usuario (igual que D-KIT-054, punto 4): pnpm@12.29.0 (packageManager) y las dependencias del lockfile tal como está. Sin apk ni git.
+Linux 6.18.58.1-microsoft-standard-WSL2 x86_64
+v26.15.0
+socket de Docker no montado
+# Intento 1 cancelado a las 2026-12-14T21:26:01-03:00 con docker stop: npm install pnpm@12.29.0 llevaba 13 min con 0,2 % de CPU y 7,48 MB recibidos. Reintento autorizado por el usuario.

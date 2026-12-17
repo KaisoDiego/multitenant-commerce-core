@@ -1,0 +1,8 @@
+## roles: catálogo 9, lista cerrada 9, solo en el catálogo 0, solo en la lista 0
+## settings: catálogo 0, lista cerrada 0, solo en el catálogo 0, solo en la lista 0
+## memberships: catálogo 1, lista cerrada 1, solo en el catálogo 0, solo en la lista 0
+## capabilities: catálogo 1, lista cerrada 1, solo en el catálogo 0, solo en la lista 0
+## owners: catálogo 122, lista cerrada 122, solo en el catálogo 0, solo en la lista 0
+## rls: catálogo 20, lista cerrada 20, solo en el catálogo 0, solo en la lista 0
+## policies: catálogo 44, lista cerrada 44, solo en el catálogo 0, solo en la lista 0
+## privileges: catálogo 174, lista cerrada 174, solo en el catálogo 0, solo en la lista 0

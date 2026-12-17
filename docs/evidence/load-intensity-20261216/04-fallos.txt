@@ -1,0 +1,9 @@
+ FAIL  apps/api/test/db/auth.test.ts > B5-13 no revela si un correo existe > misma respuesta con correo inexistente y con contraseña equivocada, también al frenar
+AssertionError: expected [ [ 401, …(6) ], [ 401, …(6) ], …(5) ] to deeply equal [ [ 401, …(6) ], [ 401, …(6) ], …(5) ]
+- Expected
++ Received
+-     "1",
++     "2",
+
+ FAIL  db/test/audit/p5b-clock.audit.test.ts > reconciliación con un reloj que retrocede > retroceso simulado de 700 ms: la misma pendiente queda fuera de reconcile(0) hasta que el reloj la alcanza
+AssertionError: expected [ Array(1) ] to include '[REDACTADO]'

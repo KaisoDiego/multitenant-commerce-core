@@ -1,0 +1,13 @@
+# B4-08: por qué la prueba esperada falla por tiempo agotado (sonda temporal, borrada después), 2026-12-14
+# Prueba temporal en db/test/, contra el contenedor de pruebas; el defecto se aplicó a mano y se revirtió con git checkout.
+=== normal
+escuchadores antes del espía: 1
+espía: evento
+tras liberar: total 0, inactivas 0
+=== defecto (sin client.on("error", onError))
+escuchadores antes del espía: 0
+espía: evento
+tras liberar: total 0, inactivas 0
+# Lectura: la propiedad que distingue es el escuchador (1 frente a 0); sin él, el evento sería una excepción no
+# capturada. Que la conexión no vuelva al pool no distingue: pg la descarta en ambos casos. En la prueba, la
+# primera aserción falla y el finally espera en pool.end() con la conexión prestada: de ahí el tiempo agotado.

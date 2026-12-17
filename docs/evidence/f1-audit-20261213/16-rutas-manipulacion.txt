@@ -1,0 +1,112 @@
+# Punto 6: manipulación de identificadores por ruta (Owner de A contra B)
+serie 1 | P1 | GET /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd | 404 not_found
+serie 1 | P2 | PATCH /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd | 404 not_found
+serie 1 | P3 | POST /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/visibility | 404 not_found
+serie 1 | P4 | GET /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/members | 404 not_found
+serie 1 | P5 | PATCH /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/members/59eed395-e017-4b66-be0b-efbe048fd98d | 404 not_found
+serie 1 | P6 | GET /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/invitations | 404 not_found
+serie 1 | P7 | POST /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/invitations | 404 not_found
+serie 1 | P8 | POST /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/invitations/9e665b18-e07d-42b8-ad89-9274f89a9748/revoke | 404 not_found
+serie 1 | P9 | GET /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/support-requests | 404 not_found
+serie 1 | P10 | POST /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/support-requests/4d9948e8-2923-40e2-a241-8cf405987e1b/approve | 404 not_found
+serie 1 | P11 | POST /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/support-requests/4d9948e8-2923-40e2-a241-8cf405987e1b/reject | 404 not_found
+serie 1 | P12 | POST /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/support-requests/4d9948e8-2923-40e2-a241-8cf405987e1b/revoke | 404 not_found
+serie 1 | P13 | GET /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/audit-logs?… | 404 not_found
+serie 1 | C1 | GET /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/categories | 404 not_found
+serie 1 | C2 | POST /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/categories | 404 not_found
+serie 1 | C3 | GET /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/categories/3e959a39-7dd2-461c-a000-ea11df316b25 | 404 not_found
+serie 1 | C4 | PATCH /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/categories/3e959a39-7dd2-461c-a000-ea11df316b25 | 404 not_found
+serie 1 | C5 | POST /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/categories/3e959a39-7dd2-461c-a000-ea11df316b25/deactivate | 404 not_found
+serie 1 | C6 | POST /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/categories/3e959a39-7dd2-461c-a000-ea11df316b25/activate | 404 not_found
+serie 1 | C7 | GET /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/products?… | 404 not_found
+serie 1 | C8 | POST /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/products | 404 not_found
+serie 1 | C9 | GET /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/products/e1d795bb-a201-4f73-b243-9e2ae39b195a | 404 not_found
+serie 1 | C10 | PATCH /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/products/e1d795bb-a201-4f73-b243-9e2ae39b195a | 404 not_found
+serie 1 | C11 | POST /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/products/e1d795bb-a201-4f73-b243-9e2ae39b195a/deactivate | 404 not_found
+serie 1 | C12 | POST /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/products/e1d795bb-a201-4f73-b243-9e2ae39b195a/activate | 404 not_found
+serie 1 | C13 | POST /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/products/e1d795bb-a201-4f73-b243-9e2ae39b195a/publish | 404 not_found
+serie 1 | C14 | POST /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/products/e1d795bb-a201-4f73-b243-9e2ae39b195a/unpublish | 404 not_found
+serie 1 | C15 | GET /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/products/fbf1967c-ad9e-480d-b6f1-88c6108f4867/variants | 404 not_found
+serie 1 | C16 | POST /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/products/fbf1967c-ad9e-480d-b6f1-88c6108f4867/variants | 404 not_found
+serie 1 | C17 | GET /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/products/fbf1967c-ad9e-480d-b6f1-88c6108f4867/variants/0ad0b138-712f-4266-9ced-f1ea79df839d | 404 not_found
+serie 1 | C18 | PATCH /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/products/fbf1967c-ad9e-480d-b6f1-88c6108f4867/variants/0ad0b138-712f-4266-9ced-f1ea79df839d | 404 not_found
+serie 1 | C19 | POST /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/products/fbf1967c-ad9e-480d-b6f1-88c6108f4867/variants/0ad0b138-712f-4266-9ced-f1ea79df839d/deactivate | 404 not_found
+serie 1 | C20 | POST /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/products/fbf1967c-ad9e-480d-b6f1-88c6108f4867/variants/0ad0b138-712f-4266-9ced-f1ea79df839d/activate | 404 not_found
+serie 1 | I1 | GET /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/inventory?… | 404 not_found
+serie 1 | I2 | POST /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/inventory/adjustments | 404 not_found
+serie 1 | I3 | GET /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/inventory/movements?… | 404 not_found
+serie 1 | I4 | GET /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/inventory/95d717e1-029d-4cc7-98c2-6949ef6cddc9 | 404 not_found
+serie 1 | I5 | POST /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/inventory/95d717e1-029d-4cc7-98c2-6949ef6cddc9/tracking | 404 not_found
+serie 1 | I6 | POST /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/inventory/95d717e1-029d-4cc7-98c2-6949ef6cddc9/availability | 404 not_found
+serie 2 | P5 | PATCH /api/v1/tenants/0c8c322c-f7cb-4637-bbc3-e7585569a95b/members/59eed395-e017-4b66-be0b-efbe048fd98d | 404 not_found
+serie 2 | P8 | POST /api/v1/tenants/0c8c322c-f7cb-4637-bbc3-e7585569a95b/invitations/9e665b18-e07d-42b8-ad89-9274f89a9748/revoke | 404 not_found
+serie 2 | P10 | POST /api/v1/tenants/0c8c322c-f7cb-4637-bbc3-e7585569a95b/support-requests/4d9948e8-2923-40e2-a241-8cf405987e1b/approve | 404 not_found
+serie 2 | P11 | POST /api/v1/tenants/0c8c322c-f7cb-4637-bbc3-e7585569a95b/support-requests/4d9948e8-2923-40e2-a241-8cf405987e1b/reject | 404 not_found
+serie 2 | P12 | POST /api/v1/tenants/0c8c322c-f7cb-4637-bbc3-e7585569a95b/support-requests/4d9948e8-2923-40e2-a241-8cf405987e1b/revoke | 404 not_found
+serie 2 | P13 | GET /api/v1/tenants/0c8c322c-f7cb-4637-bbc3-e7585569a95b/audit-logs?… | 200 
+serie 2 | C3 | GET /api/v1/tenants/0c8c322c-f7cb-4637-bbc3-e7585569a95b/categories/3e959a39-7dd2-461c-a000-ea11df316b25 | 404 not_found
+serie 2 | C4 | PATCH /api/v1/tenants/0c8c322c-f7cb-4637-bbc3-e7585569a95b/categories/3e959a39-7dd2-461c-a000-ea11df316b25 | 404 not_found
+serie 2 | C5 | POST /api/v1/tenants/0c8c322c-f7cb-4637-bbc3-e7585569a95b/categories/3e959a39-7dd2-461c-a000-ea11df316b25/deactivate | 404 not_found
+serie 2 | C6 | POST /api/v1/tenants/0c8c322c-f7cb-4637-bbc3-e7585569a95b/categories/3e959a39-7dd2-461c-a000-ea11df316b25/activate | 404 not_found
+serie 2 | C7 | GET /api/v1/tenants/0c8c322c-f7cb-4637-bbc3-e7585569a95b/products?… | 200 
+serie 2 | C8 | POST /api/v1/tenants/0c8c322c-f7cb-4637-bbc3-e7585569a95b/products | 404 not_found
+serie 2 | C9 | GET /api/v1/tenants/0c8c322c-f7cb-4637-bbc3-e7585569a95b/products/e1d795bb-a201-4f73-b243-9e2ae39b195a | 404 not_found
+serie 2 | C10 | PATCH /api/v1/tenants/0c8c322c-f7cb-4637-bbc3-e7585569a95b/products/e1d795bb-a201-4f73-b243-9e2ae39b195a | 404 not_found
+serie 2 | C11 | POST /api/v1/tenants/0c8c322c-f7cb-4637-bbc3-e7585569a95b/products/e1d795bb-a201-4f73-b243-9e2ae39b195a/deactivate | 404 not_found
+serie 2 | C12 | POST /api/v1/tenants/0c8c322c-f7cb-4637-bbc3-e7585569a95b/products/e1d795bb-a201-4f73-b243-9e2ae39b195a/activate | 404 not_found
+serie 2 | C13 | POST /api/v1/tenants/0c8c322c-f7cb-4637-bbc3-e7585569a95b/products/e1d795bb-a201-4f73-b243-9e2ae39b195a/publish | 404 not_found
+serie 2 | C14 | POST /api/v1/tenants/0c8c322c-f7cb-4637-bbc3-e7585569a95b/products/e1d795bb-a201-4f73-b243-9e2ae39b195a/unpublish | 404 not_found
+serie 2 | C15 | GET /api/v1/tenants/0c8c322c-f7cb-4637-bbc3-e7585569a95b/products/fbf1967c-ad9e-480d-b6f1-88c6108f4867/variants | 404 not_found
+serie 2 | C16 | POST /api/v1/tenants/0c8c322c-f7cb-4637-bbc3-e7585569a95b/products/fbf1967c-ad9e-480d-b6f1-88c6108f4867/variants | 404 not_found
+serie 2 | C17 | GET /api/v1/tenants/0c8c322c-f7cb-4637-bbc3-e7585569a95b/products/fbf1967c-ad9e-480d-b6f1-88c6108f4867/variants/0ad0b138-712f-4266-9ced-f1ea79df839d | 404 not_found
+serie 2 | C18 | PATCH /api/v1/tenants/0c8c322c-f7cb-4637-bbc3-e7585569a95b/products/fbf1967c-ad9e-480d-b6f1-88c6108f4867/variants/0ad0b138-712f-4266-9ced-f1ea79df839d | 404 not_found
+serie 2 | C19 | POST /api/v1/tenants/0c8c322c-f7cb-4637-bbc3-e7585569a95b/products/fbf1967c-ad9e-480d-b6f1-88c6108f4867/variants/0ad0b138-712f-4266-9ced-f1ea79df839d/deactivate | 404 not_found
+serie 2 | C20 | POST /api/v1/tenants/0c8c322c-f7cb-4637-bbc3-e7585569a95b/products/fbf1967c-ad9e-480d-b6f1-88c6108f4867/variants/0ad0b138-712f-4266-9ced-f1ea79df839d/activate | 404 not_found
+serie 2 | I1 | GET /api/v1/tenants/0c8c322c-f7cb-4637-bbc3-e7585569a95b/inventory?… | 200 
+serie 2 | I2 | POST /api/v1/tenants/0c8c322c-f7cb-4637-bbc3-e7585569a95b/inventory/adjustments | 404 not_found
+serie 2 | I3 | GET /api/v1/tenants/0c8c322c-f7cb-4637-bbc3-e7585569a95b/inventory/movements?… | 200 
+serie 2 | I4 | GET /api/v1/tenants/0c8c322c-f7cb-4637-bbc3-e7585569a95b/inventory/95d717e1-029d-4cc7-98c2-6949ef6cddc9 | 404 not_found
+serie 2 | I5 | POST /api/v1/tenants/0c8c322c-f7cb-4637-bbc3-e7585569a95b/inventory/95d717e1-029d-4cc7-98c2-6949ef6cddc9/tracking | 404 not_found
+serie 2 | I6 | POST /api/v1/tenants/0c8c322c-f7cb-4637-bbc3-e7585569a95b/inventory/95d717e1-029d-4cc7-98c2-6949ef6cddc9/availability | 404 not_found
+serie 2 | C10b | PATCH /api/v1/tenants/0c8c322c-f7cb-4637-bbc3-e7585569a95b/products/576e1f35-f61b-4f3e-b78f-e0d4ebdbf1d5 | 404 not_found
+serie 2 | C17b | GET /api/v1/tenants/0c8c322c-f7cb-4637-bbc3-e7585569a95b/products/f881cd08-1412-43ba-b969-3350f076b1a6/variants/0ad0b138-712f-4266-9ced-f1ea79df839d | 404 not_found
+serie 2 | C18b | PATCH /api/v1/tenants/0c8c322c-f7cb-4637-bbc3-e7585569a95b/products/f881cd08-1412-43ba-b969-3350f076b1a6/variants/0ad0b138-712f-4266-9ced-f1ea79df839d | 404 not_found
+control | P1 | GET /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd | 200 
+control | P2 | PATCH /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd | 200 
+control | P3 | POST /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/visibility | 409 stale_version
+control | P4 | GET /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/members | 200 
+control | P5 | PATCH /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/members/59eed395-e017-4b66-be0b-efbe048fd98d | 409 last_owner
+control | P6 | GET /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/invitations | 200 
+control | P7 | POST /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/invitations | 201 
+control | P8 | POST /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/invitations/9e665b18-e07d-42b8-ad89-9274f89a9748/revoke | 204 
+control | P9 | GET /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/support-requests | 200 
+control | P10 | POST /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/support-requests/4d9948e8-2923-40e2-a241-8cf405987e1b/approve | 204 
+control | P11 | POST /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/support-requests/4d9948e8-2923-40e2-a241-8cf405987e1b/reject | 409 transition_not_allowed
+control | P12 | POST /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/support-requests/4d9948e8-2923-40e2-a241-8cf405987e1b/revoke | 204 
+control | P13 | GET /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/audit-logs?… | 200 
+control | C1 | GET /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/categories | 200 
+control | C2 | POST /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/categories | 201 
+control | C3 | GET /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/categories/3e959a39-7dd2-461c-a000-ea11df316b25 | 200 
+control | C4 | PATCH /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/categories/3e959a39-7dd2-461c-a000-ea11df316b25 | 200 
+control | C5 | POST /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/categories/3e959a39-7dd2-461c-a000-ea11df316b25/deactivate | 409 stale_version
+control | C6 | POST /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/categories/3e959a39-7dd2-461c-a000-ea11df316b25/activate | 409 stale_version
+control | C7 | GET /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/products?… | 200 
+control | C8 | POST /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/products | 201 
+control | C9 | GET /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/products/e1d795bb-a201-4f73-b243-9e2ae39b195a | 200 
+control | C10 | PATCH /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/products/e1d795bb-a201-4f73-b243-9e2ae39b195a | 200 
+control | C11 | POST /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/products/e1d795bb-a201-4f73-b243-9e2ae39b195a/deactivate | 409 stale_version
+control | C12 | POST /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/products/e1d795bb-a201-4f73-b243-9e2ae39b195a/activate | 409 stale_version
+control | C13 | POST /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/products/e1d795bb-a201-4f73-b243-9e2ae39b195a/publish | 409 stale_version
+control | C14 | POST /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/products/e1d795bb-a201-4f73-b243-9e2ae39b195a/unpublish | 409 stale_version
+control | C15 | GET /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/products/fbf1967c-ad9e-480d-b6f1-88c6108f4867/variants | 200 
+control | C16 | POST /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/products/fbf1967c-ad9e-480d-b6f1-88c6108f4867/variants | 201 
+control | C17 | GET /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/products/fbf1967c-ad9e-480d-b6f1-88c6108f4867/variants/0ad0b138-712f-4266-9ced-f1ea79df839d | 200 
+control | C18 | PATCH /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/products/fbf1967c-ad9e-480d-b6f1-88c6108f4867/variants/0ad0b138-712f-4266-9ced-f1ea79df839d | 200 
+control | C19 | POST /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/products/fbf1967c-ad9e-480d-b6f1-88c6108f4867/variants/0ad0b138-712f-4266-9ced-f1ea79df839d/deactivate | 409 stale_version
+control | C20 | POST /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/products/fbf1967c-ad9e-480d-b6f1-88c6108f4867/variants/0ad0b138-712f-4266-9ced-f1ea79df839d/activate | 409 stale_version
+control | I1 | GET /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/inventory?… | 200 
+control | I2 | POST /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/inventory/adjustments | 201 
+control | I3 | GET /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/inventory/movements?… | 200 
+control | I4 | GET /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/inventory/95d717e1-029d-4cc7-98c2-6949ef6cddc9 | 200 
+control | I5 | POST /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/inventory/95d717e1-029d-4cc7-98c2-6949ef6cddc9/tracking | 409 stale_version
+control | I6 | POST /api/v1/tenants/0b52871f-9126-4799-a633-3b224cbf87dd/inventory/95d717e1-029d-4cc7-98c2-6949ef6cddc9/availability | 409 stale_version

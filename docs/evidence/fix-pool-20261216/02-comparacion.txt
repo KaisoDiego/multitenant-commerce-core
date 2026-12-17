@@ -1,0 +1,38 @@
+Comparación con la corrida de dos trabajadores (4aa172e). Comando: node scripts/compare-test-reports.ts vitest|defects <antes> <después>
+== test:db 1
+Antes:   34 archivos, 725 pruebas (725 aprobadas)
+Después: 34 archivos, 726 pruebas (726 aprobadas)
+1 diferencias:
+Prueba solo después: db/test/cut-connection.test.ts :: B4-08: corte de una conexión prestada durante una consulta > liberada en cuanto falla la consulta, antes de cerrarse el socket, se destruye y la siguiente consulta funciona
+== test:db 2
+Antes:   34 archivos, 725 pruebas (725 aprobadas)
+Después: 34 archivos, 726 pruebas (726 aprobadas)
+1 diferencias:
+Prueba solo después: db/test/cut-connection.test.ts :: B4-08: corte de una conexión prestada durante una consulta > liberada en cuanto falla la consulta, antes de cerrarse el socket, se destruye y la siguiente consulta funciona
+== test:db 3
+Antes:   34 archivos, 725 pruebas (725 aprobadas)
+Después: 34 archivos, 726 pruebas (726 aprobadas)
+1 diferencias:
+Prueba solo después: db/test/cut-connection.test.ts :: B4-08: corte de una conexión prestada durante una consulta > liberada en cuanto falla la consulta, antes de cerrarse el socket, se destruye y la siguiente consulta funciona
+== test:audit
+Antes:   17 archivos, 182 pruebas (182 aprobadas)
+Después: 17 archivos, 182 pruebas (182 aprobadas)
+Equivalentes: sin diferencias.
+== unit
+Antes:   10 archivos, 109 pruebas (106 aprobadas)
+Después: 10 archivos, 109 pruebas (106 aprobadas)
+Equivalentes: sin diferencias.
+== defects
+Antes:   269/269 detectados (4aa172ee7572d2798dad5ccffcc815aa98a29f6b)
+Después: 270/270 detectados (fa5b9ce008db17e6edf5e1d16b6033a148e05d54)
+1 diferencias:
+Caso solo después: B9-26
+== reproducción sin intermediarios (scratchpad repro-b520.ts, contenedor desechable saas-test-repro, openPool de packages/db/dist)
+sin el arreglo (main 1dd7c20): fallos en la petición siguiente: 300/300, 300/300 y 50/50 (650/650); error: Connection terminated unexpectedly tras 57P01
+con el arreglo (fa5b9ce): fallos en la petición siguiente: 0/300
+== casos del pool (pnpm defects --only=B4-07,B4-08,B9-26, árbol de trabajo con el arreglo)
+Base db: pasa (6 s)
+B4-07 DETECTADO (5 s) no descartar conexión contaminada :: B4-25 y B4-37 destino de cada conexión > B4-25 sesión contaminada: no se lee nada y la conexión se destruye :: Error: expected true to be false // Object.is equality
+B4-08 DETECTADO (2 s) no escuchar el corte en uso :: B4-08: corte de una conexión prestada entre consultas > la prestada tiene el escuchador del producto y, tras el corte, se devuelve marcada para destruir :: AssertionError: escuchadores de error en la conexión prestada: expected +0 to be 1 // Object.is equality
+B9-26 DETECTADO (2 s) no descartar la conexión cortada durante una consulta :: B4-08: corte de una conexión prestada durante una consulta > liberada en cuanto falla la consulta, antes de cerrarse el socket, se destruye y la siguiente consulta funciona :: AssertionError: la conexión cortada se devuelve marcada para destruir: expected false to be true // Object.is equality
+3/3 detectados por la prueba esperada.

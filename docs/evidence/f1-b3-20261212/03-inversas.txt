@@ -1,0 +1,5 @@
+# Inversas en un clon temporal: cada defecto debe hacer fallar pnpm check
+PASA  promesa sin esperar | codigo 1 | packages/domain/src/errors.ts:29:1: error typescript(no-floating-promises): Promises must be awaited, add void operator to ignore. help: The promise must end with a call to .catch, or end with a call to .then with a rejection handler, or be explicitly marked as ignored with the `void` operator.
+PASA  error de tipos | codigo 2 | packages/domain/src/errors.ts(28,14): error TS2322: Type 'string' is not assignable to type 'number'.
+PASA  el dominio importa algo no permitido | codigo 1 | +   "packages/domain/src/errors.ts → node:crypto",
+sin defectos: codigo 0

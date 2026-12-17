@@ -1,0 +1,5 @@
+-- Moneda del comercio limitada a las de app.currencies (diseño F1-B7, §3.4). Va por el procedimiento de
+-- datos (F1-B4 §4.2): cuenta antes los comercios con una moneda que no esté en la tabla y, si hay alguno,
+-- se detiene y revierte todo sin cambiar ni asignar nada.
+-- @data-migration
+-- @foreign-key app.tenants tenants_currency_fkey (currency) references app.currencies (code)

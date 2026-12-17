@@ -1,0 +1,10 @@
+# API compilada (f82ccc9) contra PostgreSQL 18.7 real, rol app
+disponible: 200
+base congelada: 503
+recuperada: 200
+conexiones cortadas: 1
+tras el corte: 200
+--- errores registrados, sin trazas
+request failed {"name": "DomainError", "code": "dependency_unavailable", "causes": [{"name": "AggregateError", "causes": [{"name": "DependencyFailure", "code": "database", "causes": [{"name": "Error", "code": "TIMEOUT"}]}]}]}
+idle database connection failed {"name": "error", "code": "57P01"}
+clave en los registros: 0

@@ -1,0 +1,5 @@
+arranque corto forks: mediana 545 ms, min 542, max 638
+arranque corto threads: mediana 504 ms, min 499, max 524
+pasada 1 forks exit=0 segundos=213  Tests 726 passed (726)
+pasada 2 threads exit=0 segundos=212  Tests 726 passed (726)
+pasada 3 forks exit=0 segundos=214  Tests 726 passed (726)

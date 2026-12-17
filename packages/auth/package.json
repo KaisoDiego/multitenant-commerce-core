@@ -1,0 +1,8 @@
+{
+  "name": "@saas/auth",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": { "source": "./src/index.ts", "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
+  "dependencies": { "@saas/application": "workspace:*", "@saas/db": "workspace:*", "@saas/domain": "workspace:*", "better-auth": "1.7.30", "kysely": "0.29.9", "zod": "4.6.7" }
+}

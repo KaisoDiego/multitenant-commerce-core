@@ -1,0 +1,24 @@
+# pnpm test:db, Windows 11 contra PostgreSQL 18 en contenedor, 2026-12-13
+
+## Tres pasadas sobre 0ba7adf, una tras otra
+
+### Pasada 1
+# pasada 1 14:20:42 0ba7adf
+ Test Files  31 passed (31)
+      Tests  637 passed (637)
+   Duration  461.38s (tests 96%, import 4%)
+exit 0
+
+### Pasada 2
+# pasada 2 14:28:25 0ba7adf
+ Test Files  31 passed (31)
+      Tests  637 passed (637)
+   Duration  453.59s (tests 96%, import 4%)
+exit 0
+
+### Pasada 3
+# pasada 3 14:35:59 0ba7adf
+ Test Files  31 passed (31)
+      Tests  637 passed (637)
+   Duration  450.68s (tests 96%, import 4%)
+exit 0

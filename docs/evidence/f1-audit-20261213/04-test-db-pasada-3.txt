@@ -1,0 +1,15 @@
+== pasada 3 de pnpm test:db en 15c15ac — inicio 2026-12-13T20:41:27-03:00
+$ vitest run --config vitest.db.config.ts
+
+ RUN  v5.1.2 C:/saas-audit-f1
+
+
+ Test Files  31 passed (31)
+      Tests  639 passed (639)
+   Start at  20:41:28
+   Duration  451.88s (tests 96%, import 4%)
+
+exit=0
+== fin 2026-12-13T20:49:00-03:00
+== contenedores tras la pasada:
+saas-dev-pg18 Up 6 hours

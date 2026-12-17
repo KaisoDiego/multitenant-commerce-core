@@ -1,0 +1,26 @@
+# pnpm check en Windows | commit 69b50ed (código = 42cad5b) | node v26.15.0 | pnpm 12.29.0 | Docker 29.1.3
+## pnpm check 2026-12-14T21:11:00-03:00
+db/test/audit/p5c/host-offset.mjs:9:7: error typescript(no-unsafe-assignment): Unsafe assignment of an error typed value. help: Assigned value has type `error`, so the target is also inferred as `error`. Use a safely typed value or `unknown`, and narrow it before use.
+db/test/audit/p5c/host-offset.mjs:9:21: error typescript(no-unsafe-call): Unsafe call of a(n) `error` type typed value.
+db/test/audit/p5c/host-offset.mjs:9:29: error typescript(no-unsafe-member-access): Unsafe member access .argv on an `error` typed value.
+db/test/audit/p5c/clock-watch.js:7:29: error typescript(no-unsafe-argument): Unsafe argument of type any assigned to a parameter of type string | number | Date.
+db/test/audit/p5c/host-offset.mjs:11:1: error typescript(no-unsafe-call): Unsafe call of a(n) `error` type typed value.
+db/test/audit/p5c/host-offset.mjs:15:9: error typescript(no-unsafe-assignment): Unsafe assignment of an error typed value. help: Assigned value has type `error`, so the target is also inferred as `error`. Use a safely typed value or `unknown`, and narrow it before use.
+db/test/audit/p5c/host-offset.mjs:15:13: error typescript(no-unsafe-call): Unsafe call of a(n) `error` type typed value.
+db/test/audit/p5c/host-offset.mjs:17:23: error typescript(no-unsafe-member-access): Unsafe member access .stdout on an `error` typed value.
+db/test/audit/p5c/host-offset.mjs:18:9: error typescript(no-unsafe-member-access): Unsafe member access .status on an `error` typed value.
+db/test/audit/p5c/host-offset.mjs:21:5: error typescript(no-unsafe-call): Unsafe call of a(n) `error` type typed value.
+db/test/audit/p5c/host-offset.mjs:23:5: error typescript(no-unsafe-call): Unsafe call of a(n) `error` type typed value.
+db/test/audit/p5c/host-offset.mjs:23:86: error typescript(no-unsafe-member-access): Unsafe member access .status on an `error` typed value.
+db/test/audit/p5c/host-offset.mjs:25:7: error typescript(no-unsafe-call): Unsafe call of a(n) `error` type typed value.
+db/test/audit/p5c/host-offset.mjs:28:1: error typescript(no-unsafe-call): Unsafe call of a(n) `error` type typed value.
+db/test/audit/p5c/host-offset.mjs:28:84: error typescript(no-unnecessary-type-conversion): This type conversion does not change the type or value of the expression.
+[ELIFECYCLE] Command failed with exit code 1.
+[ELIFECYCLE] Command failed with exit code 1.
+exit=1 segundos=3
+## Repetición autorizada por el usuario tras tipar mis dos scripts de auditoría (clock-watch y host-offset pasan de .js/.mjs a .ts) 2026-12-14T21:13:32-03:00
+$ oxlint --type-aware --deny-warnings
+ Test Files  10 passed (10)
+      Tests  106 passed | 3 skipped (109)
+   Duration  8.18s (tests 66%, import 31%, transform 2%, worker 1%)
+exit=0 segundos=13

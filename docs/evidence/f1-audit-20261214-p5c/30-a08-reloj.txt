@@ -1,0 +1,5 @@
+# A-08: demostración del autor, alcance de agePending y límite de 5 minutos (p5c.audit.test.ts)
+demostración | fechada +1,5 s: incluida=false | tras agePending: incluida=true
+alcance | terminada de A: completed sin cambio=true | pendiente de A movida 3600 s | pendiente de B sin cambio=true
+5 minutos, control | en pending_support_accesses=true | cerrar 'unknown'=ok
+5 minutos, retroceso simulado de 700 ms | en pending_support_accesses=false | cerrar 'unknown'=GD010

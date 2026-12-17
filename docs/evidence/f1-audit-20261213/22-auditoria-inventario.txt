@@ -1,0 +1,12 @@
+verify_chains: 2 cadenas, problemas=[]
+alterado (en transacción revertida): [{"problem":"altered_record","problem_number":"2"}]
+cadena bloqueada: código=55P03 | categoría=0 | registro=0
+revertida: registro=0
+registro chain.created: {}
+registro category.created: "{\"version\": 1}"
+registro product.created: "{\"version\": 1}"
+registro inventory.tracking_changed: "{\"version\": 2, \"movement_id\": \"ad345f98-d290-49f5-bd19-d646f822c3e6\", \"tracking_mode\": {\"to\": \"quantified\", \"from\": \"simple\"}}"
+registro invitation.created: "{\"role\": \"operator\", \"identity_rule\": \"declared\"}"
+registro inventory.adjusted: "{\"kind\": \"adjustment\", \"version\": 3, \"movement_id\": \"fb877a69-7376-48bb-8bad-61701ac12376\"}"
+concurrencia: inicio=7 | resultados={"ok":7,"GD017":7} | final=0 | último quantity_after=0.000 | movimientos=9 | saltos de versión=0 | eslabones rotos=0 | discrepancias=0
+saldo alterado (revertido): [{"kind":"balance_mismatch","detail":null},{"kind":"sum_mismatch","detail":null}]

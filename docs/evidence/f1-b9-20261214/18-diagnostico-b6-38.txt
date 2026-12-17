@@ -1,0 +1,171 @@
+# Diagnóstico de B6-38 (D-KIT-057, punto 1), 2026-12-14
+# operations.test.ts completo, 2 x 20 corridas, con registro temporal de created_at y del número de auditoría (fuera de Git).
+# Vigilante en la máquina virtual de Docker (node:26.15.0-alpine): Date.now() cada 5 ms, anota cada retroceso.
+
+## Tanda 1
+RUN 1 14:14:04
+DIAG-OPS [{"action":"account.second_factor_activated","status":"completed","c":"17:14:17.581026"},{"action":"account.backup_codes_regenerated","status":"completed","c":"17:14:17.719917"}]
+DIAG-AUD [{"number":"55","action":"account.second_factor_activated","result":"started","t":"17:14:17.582863"},{"number":"56","action":"account.second_factor_activated","result":"completed","t":"17:14:17.623356"},{"number":"57","action":"account.backup_codes_regenerated","result":"started","t":"17:14:17.722038"},{"number":"58","action":"account.backup_codes_regenerated","result":"completed","t":"17:14:17.836628"}]
+      Tests  13 passed (13)
+RUN 2 14:14:19
+DIAG-OPS [{"action":"account.second_factor_activated","status":"completed","c":"17:14:33.056190"},{"action":"account.backup_codes_regenerated","status":"completed","c":"17:14:33.189292"}]
+DIAG-AUD [{"number":"55","action":"account.second_factor_activated","result":"started","t":"17:14:33.058146"},{"number":"56","action":"account.second_factor_activated","result":"completed","t":"17:14:33.093248"},{"number":"57","action":"account.backup_codes_regenerated","result":"started","t":"17:14:33.191301"},{"number":"58","action":"account.backup_codes_regenerated","result":"completed","t":"17:14:33.301566"}]
+      Tests  13 passed (13)
+RUN 3 14:14:34
+DIAG-OPS [{"action":"account.second_factor_activated","status":"completed","c":"17:14:47.843586"},{"action":"account.backup_codes_regenerated","status":"completed","c":"17:14:47.977514"}]
+DIAG-AUD [{"number":"55","action":"account.second_factor_activated","result":"started","t":"17:14:47.845347"},{"number":"56","action":"account.second_factor_activated","result":"completed","t":"17:14:47.881817"},{"number":"57","action":"account.backup_codes_regenerated","result":"started","t":"17:14:47.979714"},{"number":"58","action":"account.backup_codes_regenerated","result":"completed","t":"17:14:48.090457"}]
+      Tests  13 passed (13)
+RUN 4 14:14:49
+DIAG-OPS [{"action":"account.second_factor_activated","status":"completed","c":"17:15:03.487208"},{"action":"account.backup_codes_regenerated","status":"completed","c":"17:15:03.628797"}]
+DIAG-AUD [{"number":"55","action":"account.second_factor_activated","result":"started","t":"17:15:03.489423"},{"number":"56","action":"account.second_factor_activated","result":"completed","t":"17:15:03.530369"},{"number":"57","action":"account.backup_codes_regenerated","result":"started","t":"17:15:03.630979"},{"number":"58","action":"account.backup_codes_regenerated","result":"completed","t":"17:15:03.741817"}]
+      Tests  13 passed (13)
+RUN 5 14:15:04
+DIAG-OPS [{"action":"account.second_factor_activated","status":"completed","c":"17:15:17.620742"},{"action":"account.backup_codes_regenerated","status":"completed","c":"17:15:17.755667"}]
+DIAG-AUD [{"number":"55","action":"account.second_factor_activated","result":"started","t":"17:15:17.622631"},{"number":"56","action":"account.second_factor_activated","result":"completed","t":"17:15:17.658922"},{"number":"57","action":"account.backup_codes_regenerated","result":"started","t":"17:15:17.757578"},{"number":"58","action":"account.backup_codes_regenerated","result":"completed","t":"17:15:17.867729"}]
+      Tests  13 passed (13)
+RUN 6 14:15:19
+DIAG-OPS [{"action":"account.second_factor_activated","status":"completed","c":"17:15:33.166520"},{"action":"account.backup_codes_regenerated","status":"completed","c":"17:15:33.297946"}]
+DIAG-AUD [{"number":"55","action":"account.second_factor_activated","result":"started","t":"17:15:33.168462"},{"number":"56","action":"account.second_factor_activated","result":"completed","t":"17:15:33.203877"},{"number":"57","action":"account.backup_codes_regenerated","result":"started","t":"17:15:33.299945"},{"number":"58","action":"account.backup_codes_regenerated","result":"completed","t":"17:15:33.410126"}]
+      Tests  13 passed (13)
+RUN 7 14:15:34
+DIAG-OPS [{"action":"account.second_factor_activated","status":"completed","c":"17:15:47.652667"},{"action":"account.backup_codes_regenerated","status":"completed","c":"17:15:47.784983"}]
+DIAG-AUD [{"number":"55","action":"account.second_factor_activated","result":"started","t":"17:15:47.654587"},{"number":"56","action":"account.second_factor_activated","result":"completed","t":"17:15:47.690274"},{"number":"57","action":"account.backup_codes_regenerated","result":"started","t":"17:15:47.787206"},{"number":"58","action":"account.backup_codes_regenerated","result":"completed","t":"17:15:47.900888"}]
+      Tests  13 passed (13)
+RUN 8 14:15:49
+DIAG-OPS [{"action":"account.second_factor_activated","status":"completed","c":"17:16:02.260965"},{"action":"account.backup_codes_regenerated","status":"completed","c":"17:16:02.407836"}]
+DIAG-AUD [{"number":"55","action":"account.second_factor_activated","result":"started","t":"17:16:02.262955"},{"number":"56","action":"account.second_factor_activated","result":"completed","t":"17:16:02.300477"},{"number":"57","action":"account.backup_codes_regenerated","result":"started","t":"17:16:02.409923"},{"number":"58","action":"account.backup_codes_regenerated","result":"completed","t":"17:16:02.529446"}]
+      Tests  13 passed (13)
+RUN 9 14:16:04
+DIAG-OPS [{"action":"account.second_factor_activated","status":"completed","c":"17:16:17.759607"},{"action":"account.backup_codes_regenerated","status":"completed","c":"17:16:17.892587"}]
+DIAG-AUD [{"number":"55","action":"account.second_factor_activated","result":"started","t":"17:16:17.761477"},{"number":"56","action":"account.second_factor_activated","result":"completed","t":"17:16:17.799238"},{"number":"57","action":"account.backup_codes_regenerated","result":"started","t":"17:16:17.894918"},{"number":"58","action":"account.backup_codes_regenerated","result":"completed","t":"17:16:18.005128"}]
+      Tests  13 passed (13)
+RUN 10 14:16:19
+DIAG-OPS [{"action":"account.second_factor_activated","status":"completed","c":"17:16:32.292694"},{"action":"account.backup_codes_regenerated","status":"completed","c":"17:16:32.425336"}]
+DIAG-AUD [{"number":"55","action":"account.second_factor_activated","result":"started","t":"17:16:32.294648"},{"number":"56","action":"account.second_factor_activated","result":"completed","t":"17:16:32.331455"},{"number":"57","action":"account.backup_codes_regenerated","result":"started","t":"17:16:32.427306"},{"number":"58","action":"account.backup_codes_regenerated","result":"completed","t":"17:16:32.538440"}]
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  apps/api/test/db/operations.test.ts > B6-38 operaciones de Better Auth, que no comparten transacción > rechazada: fallida. Sin cortes: completada
+      Tests  1 failed | 12 passed (13)
+RUN 11 14:16:34
+DIAG-OPS [{"action":"account.second_factor_activated","status":"completed","c":"17:16:47.761318"},{"action":"account.backup_codes_regenerated","status":"completed","c":"17:16:47.895208"}]
+DIAG-AUD [{"number":"55","action":"account.second_factor_activated","result":"started","t":"17:16:47.763372"},{"number":"56","action":"account.second_factor_activated","result":"completed","t":"17:16:47.800188"},{"number":"57","action":"account.backup_codes_regenerated","result":"started","t":"17:16:47.897515"},{"number":"58","action":"account.backup_codes_regenerated","result":"completed","t":"17:16:48.007530"}]
+      Tests  13 passed (13)
+RUN 12 14:16:49
+DIAG-OPS [{"action":"account.second_factor_activated","status":"completed","c":"17:17:02.498437"},{"action":"account.backup_codes_regenerated","status":"completed","c":"17:17:02.643588"}]
+DIAG-AUD [{"number":"55","action":"account.second_factor_activated","result":"started","t":"17:17:02.500837"},{"number":"56","action":"account.second_factor_activated","result":"completed","t":"17:17:02.545568"},{"number":"57","action":"account.backup_codes_regenerated","result":"started","t":"17:17:02.645571"},{"number":"58","action":"account.backup_codes_regenerated","result":"completed","t":"17:17:02.756030"}]
+      Tests  13 passed (13)
+RUN 13 14:17:04
+DIAG-OPS [{"action":"account.second_factor_activated","status":"completed","c":"17:17:17.933137"},{"action":"account.backup_codes_regenerated","status":"completed","c":"17:17:18.071380"}]
+DIAG-AUD [{"number":"55","action":"account.second_factor_activated","result":"started","t":"17:17:17.935045"},{"number":"56","action":"account.second_factor_activated","result":"completed","t":"17:17:17.976413"},{"number":"57","action":"account.backup_codes_regenerated","result":"started","t":"17:17:18.073467"},{"number":"58","action":"account.backup_codes_regenerated","result":"completed","t":"17:17:18.193781"}]
+      Tests  13 passed (13)
+RUN 14 14:17:19
+DIAG-OPS [{"action":"account.second_factor_activated","status":"completed","c":"17:17:32.272162"},{"action":"account.backup_codes_regenerated","status":"completed","c":"17:17:32.399148"}]
+DIAG-AUD [{"number":"55","action":"account.second_factor_activated","result":"started","t":"17:17:32.274190"},{"number":"56","action":"account.second_factor_activated","result":"completed","t":"17:17:32.307636"},{"number":"57","action":"account.backup_codes_regenerated","result":"started","t":"17:17:32.401253"},{"number":"58","action":"account.backup_codes_regenerated","result":"completed","t":"17:17:32.507241"}]
+      Tests  13 passed (13)
+RUN 15 14:17:34
+DIAG-OPS [{"action":"account.second_factor_activated","status":"completed","c":"17:17:47.508783"},{"action":"account.backup_codes_regenerated","status":"completed","c":"17:17:47.656107"}]
+DIAG-AUD [{"number":"55","action":"account.second_factor_activated","result":"started","t":"17:17:47.510725"},{"number":"56","action":"account.second_factor_activated","result":"completed","t":"17:17:47.558553"},{"number":"57","action":"account.backup_codes_regenerated","result":"started","t":"17:17:47.658082"},{"number":"58","action":"account.backup_codes_regenerated","result":"completed","t":"17:17:47.782618"}]
+      Tests  13 passed (13)
+RUN 16 14:17:49
+DIAG-OPS [{"action":"account.second_factor_activated","status":"completed","c":"17:18:03.111936"},{"action":"account.backup_codes_regenerated","status":"completed","c":"17:18:03.280462"}]
+DIAG-AUD [{"number":"55","action":"account.second_factor_activated","result":"started","t":"17:18:03.113777"},{"number":"56","action":"account.second_factor_activated","result":"completed","t":"17:18:03.183643"},{"number":"57","action":"account.backup_codes_regenerated","result":"started","t":"17:18:03.282575"},{"number":"58","action":"account.backup_codes_regenerated","result":"completed","t":"17:18:03.430747"}]
+      Tests  13 passed (13)
+RUN 17 14:18:04
+DIAG-OPS [{"action":"account.second_factor_activated","status":"completed","c":"17:18:18.200067"},{"action":"account.backup_codes_regenerated","status":"completed","c":"17:18:18.328873"}]
+DIAG-AUD [{"number":"55","action":"account.second_factor_activated","result":"started","t":"17:18:18.201779"},{"number":"56","action":"account.second_factor_activated","result":"completed","t":"17:18:18.233440"},{"number":"57","action":"account.backup_codes_regenerated","result":"started","t":"17:18:18.330759"},{"number":"58","action":"account.backup_codes_regenerated","result":"completed","t":"17:18:18.436084"}]
+      Tests  13 passed (13)
+RUN 18 14:18:19
+DIAG-OPS [{"action":"account.second_factor_activated","status":"completed","c":"17:18:32.279740"},{"action":"account.backup_codes_regenerated","status":"completed","c":"17:18:32.403982"}]
+DIAG-AUD [{"number":"55","action":"account.second_factor_activated","result":"started","t":"17:18:32.281503"},{"number":"56","action":"account.second_factor_activated","result":"completed","t":"17:18:32.313024"},{"number":"57","action":"account.backup_codes_regenerated","result":"started","t":"17:18:32.406037"},{"number":"58","action":"account.backup_codes_regenerated","result":"completed","t":"17:18:32.510198"}]
+      Tests  13 passed (13)
+RUN 19 14:18:33
+DIAG-OPS [{"action":"account.second_factor_activated","status":"completed","c":"17:18:46.701000"},{"action":"account.backup_codes_regenerated","status":"completed","c":"17:18:46.828551"}]
+DIAG-AUD [{"number":"55","action":"account.second_factor_activated","result":"started","t":"17:18:46.702785"},{"number":"56","action":"account.second_factor_activated","result":"completed","t":"17:18:46.735870"},{"number":"57","action":"account.backup_codes_regenerated","result":"started","t":"17:18:46.830434"},{"number":"58","action":"account.backup_codes_regenerated","result":"completed","t":"17:18:46.937806"}]
+      Tests  13 passed (13)
+RUN 20 14:18:48
+DIAG-OPS [{"action":"account.second_factor_activated","status":"completed","c":"17:19:01.913567"},{"action":"account.backup_codes_regenerated","status":"completed","c":"17:19:02.073565"}]
+DIAG-AUD [{"number":"55","action":"account.second_factor_activated","result":"started","t":"17:19:01.917705"},{"number":"56","action":"account.second_factor_activated","result":"completed","t":"17:19:01.967102"},{"number":"57","action":"account.backup_codes_regenerated","result":"started","t":"17:19:02.076039"},{"number":"58","action":"account.backup_codes_regenerated","result":"completed","t":"17:19:02.206434"}]
+      Tests  13 passed (13)
+Vigilante, tanda 1: 27 retrocesos; máximo 870 ms (80865 muestras en el primer minuto).
+
+## Tanda 2
+RUN 1 14:19:31
+DIAG-OPS [{"action":"account.second_factor_activated","status":"completed","c":"17:19:44.925892"},{"action":"account.backup_codes_regenerated","status":"completed","c":"17:19:45.068614"}]
+DIAG-AUD [{"number":"55","action":"account.second_factor_activated","result":"started","t":"17:19:44.929450"},{"number":"56","action":"account.second_factor_activated","result":"completed","t":"17:19:44.972003"},{"number":"57","action":"account.backup_codes_regenerated","result":"started","t":"17:19:45.070786"},{"number":"58","action":"account.backup_codes_regenerated","result":"completed","t":"17:19:45.187076"}]
+      Tests  13 passed (13)
+RUN 2 14:19:46
+DIAG-OPS [{"action":"account.second_factor_activated","status":"completed","c":"17:20:00.657399"},{"action":"account.backup_codes_regenerated","status":"completed","c":"17:20:00.798422"}]
+DIAG-AUD [{"number":"55","action":"account.second_factor_activated","result":"started","t":"17:20:00.659399"},{"number":"56","action":"account.second_factor_activated","result":"completed","t":"17:20:00.699540"},{"number":"57","action":"account.backup_codes_regenerated","result":"started","t":"17:20:00.800654"},{"number":"58","action":"account.backup_codes_regenerated","result":"completed","t":"17:20:00.920174"}]
+      Tests  13 passed (13)
+RUN 3 14:20:02
+DIAG-OPS [{"action":"account.second_factor_activated","status":"completed","c":"17:20:16.823459"},{"action":"account.backup_codes_regenerated","status":"completed","c":"17:20:16.960669"}]
+DIAG-AUD [{"number":"55","action":"account.second_factor_activated","result":"started","t":"17:20:16.825374"},{"number":"56","action":"account.second_factor_activated","result":"completed","t":"17:20:16.862211"},{"number":"57","action":"account.backup_codes_regenerated","result":"started","t":"17:20:16.962763"},{"number":"58","action":"account.backup_codes_regenerated","result":"completed","t":"17:20:17.074659"}]
+      Tests  13 passed (13)
+RUN 4 14:20:17
+DIAG-OPS [{"action":"account.second_factor_activated","status":"completed","c":"17:20:31.157533"},{"action":"account.backup_codes_regenerated","status":"completed","c":"17:20:31.292134"}]
+DIAG-AUD [{"number":"55","action":"account.second_factor_activated","result":"started","t":"17:20:31.159480"},{"number":"56","action":"account.second_factor_activated","result":"completed","t":"17:20:31.198016"},{"number":"57","action":"account.backup_codes_regenerated","result":"started","t":"17:20:31.294117"},{"number":"58","action":"account.backup_codes_regenerated","result":"completed","t":"17:20:31.406471"}]
+      Tests  13 passed (13)
+RUN 5 14:20:33
+DIAG-OPS [{"action":"account.second_factor_activated","status":"completed","c":"17:20:46.836544"},{"action":"account.backup_codes_regenerated","status":"completed","c":"17:20:46.970829"}]
+DIAG-AUD [{"number":"55","action":"account.second_factor_activated","result":"started","t":"17:20:46.838490"},{"number":"56","action":"account.second_factor_activated","result":"completed","t":"17:20:46.875928"},{"number":"57","action":"account.backup_codes_regenerated","result":"started","t":"17:20:46.972939"},{"number":"58","action":"account.backup_codes_regenerated","result":"completed","t":"17:20:47.083799"}]
+      Tests  13 passed (13)
+RUN 6 14:20:48
+DIAG-OPS [{"action":"account.second_factor_activated","status":"completed","c":"17:21:01.558631"},{"action":"account.backup_codes_regenerated","status":"completed","c":"17:21:01.702848"}]
+DIAG-AUD [{"number":"55","action":"account.second_factor_activated","result":"started","t":"17:21:01.560680"},{"number":"56","action":"account.second_factor_activated","result":"completed","t":"17:21:01.605411"},{"number":"57","action":"account.backup_codes_regenerated","result":"started","t":"17:21:01.704998"},{"number":"58","action":"account.backup_codes_regenerated","result":"completed","t":"17:21:01.816169"}]
+      Tests  13 passed (13)
+RUN 7 14:21:03
+DIAG-OPS [{"action":"account.second_factor_activated","status":"completed","c":"17:21:17.021220"},{"action":"account.backup_codes_regenerated","status":"completed","c":"17:21:17.156816"}]
+DIAG-AUD [{"number":"55","action":"account.second_factor_activated","result":"started","t":"17:21:17.023331"},{"number":"56","action":"account.second_factor_activated","result":"completed","t":"17:21:17.059343"},{"number":"57","action":"account.backup_codes_regenerated","result":"started","t":"17:21:17.159021"},{"number":"58","action":"account.backup_codes_regenerated","result":"completed","t":"17:21:17.271006"}]
+      Tests  13 passed (13)
+RUN 8 14:21:18
+DIAG-OPS [{"action":"account.second_factor_activated","status":"completed","c":"17:21:34.880553"},{"action":"account.backup_codes_regenerated","status":"completed","c":"17:21:35.078181"}]
+DIAG-AUD [{"number":"55","action":"account.second_factor_activated","result":"started","t":"17:21:34.883686"},{"number":"56","action":"account.second_factor_activated","result":"completed","t":"17:21:34.945588"},{"number":"57","action":"account.backup_codes_regenerated","result":"started","t":"17:21:35.080404"},{"number":"58","action":"account.backup_codes_regenerated","result":"completed","t":"17:21:35.219401"}]
+      Tests  13 passed (13)
+RUN 9 14:21:37
+DIAG-OPS [{"action":"account.second_factor_activated","status":"completed","c":"17:21:51.751095"},{"action":"account.backup_codes_regenerated","status":"completed","c":"17:21:51.890037"}]
+DIAG-AUD [{"number":"55","action":"account.second_factor_activated","result":"started","t":"17:21:51.752993"},{"number":"56","action":"account.second_factor_activated","result":"completed","t":"17:21:51.791122"},{"number":"57","action":"account.backup_codes_regenerated","result":"started","t":"17:21:51.892155"},{"number":"58","action":"account.backup_codes_regenerated","result":"completed","t":"17:21:52.017406"}]
+      Tests  13 passed (13)
+RUN 10 14:21:54
+DIAG-OPS [{"action":"account.second_factor_activated","status":"completed","c":"17:22:07.901531"},{"action":"account.backup_codes_regenerated","status":"completed","c":"17:22:08.060937"}]
+DIAG-AUD [{"number":"55","action":"account.second_factor_activated","result":"started","t":"17:22:07.903545"},{"number":"56","action":"account.second_factor_activated","result":"completed","t":"17:22:07.946532"},{"number":"57","action":"account.backup_codes_regenerated","result":"started","t":"17:22:08.064099"},{"number":"58","action":"account.backup_codes_regenerated","result":"completed","t":"17:22:08.188407"}]
+      Tests  13 passed (13)
+RUN 11 14:22:09
+DIAG-OPS [{"action":"account.second_factor_activated","status":"completed","c":"17:22:23.100376"},{"action":"account.backup_codes_regenerated","status":"completed","c":"17:22:23.238845"}]
+DIAG-AUD [{"number":"55","action":"account.second_factor_activated","result":"started","t":"17:22:23.102289"},{"number":"56","action":"account.second_factor_activated","result":"completed","t":"17:22:23.139352"},{"number":"57","action":"account.backup_codes_regenerated","result":"started","t":"17:22:23.241274"},{"number":"58","action":"account.backup_codes_regenerated","result":"completed","t":"17:22:23.356815"}]
+      Tests  13 passed (13)
+RUN 12 14:22:25
+DIAG-OPS [{"action":"account.second_factor_activated","status":"completed","c":"17:22:39.248792"},{"action":"account.backup_codes_regenerated","status":"completed","c":"17:22:39.387679"}]
+DIAG-AUD [{"number":"55","action":"account.second_factor_activated","result":"started","t":"17:22:39.251063"},{"number":"56","action":"account.second_factor_activated","result":"completed","t":"17:22:39.290511"},{"number":"57","action":"account.backup_codes_regenerated","result":"started","t":"17:22:39.389731"},{"number":"58","action":"account.backup_codes_regenerated","result":"completed","t":"17:22:39.503430"}]
+      Tests  13 passed (13)
+RUN 13 14:22:41
+DIAG-OPS [{"action":"account.second_factor_activated","status":"completed","c":"17:22:54.225820"},{"action":"account.backup_codes_regenerated","status":"completed","c":"17:22:54.366367"}]
+DIAG-AUD [{"number":"55","action":"account.second_factor_activated","result":"started","t":"17:22:54.227767"},{"number":"56","action":"account.second_factor_activated","result":"completed","t":"17:22:54.265711"},{"number":"57","action":"account.backup_codes_regenerated","result":"started","t":"17:22:54.368834"},{"number":"58","action":"account.backup_codes_regenerated","result":"completed","t":"17:22:54.483558"}]
+      Tests  13 passed (13)
+RUN 14 14:22:56
+DIAG-OPS [{"action":"account.second_factor_activated","status":"completed","c":"17:23:10.504529"},{"action":"account.backup_codes_regenerated","status":"completed","c":"17:23:10.651900"}]
+DIAG-AUD [{"number":"55","action":"account.second_factor_activated","result":"started","t":"17:23:10.506596"},{"number":"56","action":"account.second_factor_activated","result":"completed","t":"17:23:10.547453"},{"number":"57","action":"account.backup_codes_regenerated","result":"started","t":"17:23:10.653957"},{"number":"58","action":"account.backup_codes_regenerated","result":"completed","t":"17:23:10.776894"}]
+      Tests  13 passed (13)
+RUN 15 14:23:12
+DIAG-OPS [{"action":"account.second_factor_activated","status":"completed","c":"17:23:25.514696"},{"action":"account.backup_codes_regenerated","status":"completed","c":"17:23:25.659631"}]
+DIAG-AUD [{"number":"55","action":"account.second_factor_activated","result":"started","t":"17:23:25.516660"},{"number":"56","action":"account.second_factor_activated","result":"completed","t":"17:23:25.557738"},{"number":"57","action":"account.backup_codes_regenerated","result":"started","t":"17:23:25.661838"},{"number":"58","action":"account.backup_codes_regenerated","result":"completed","t":"17:23:25.775054"}]
+      Tests  13 passed (13)
+RUN 16 14:23:27
+DIAG-OPS [{"action":"account.second_factor_activated","status":"completed","c":"17:23:41.250554"},{"action":"account.backup_codes_regenerated","status":"completed","c":"17:23:41.388609"}]
+DIAG-AUD [{"number":"55","action":"account.second_factor_activated","result":"started","t":"17:23:41.252792"},{"number":"56","action":"account.second_factor_activated","result":"completed","t":"17:23:41.293695"},{"number":"57","action":"account.backup_codes_regenerated","result":"started","t":"17:23:41.390724"},{"number":"58","action":"account.backup_codes_regenerated","result":"completed","t":"17:23:41.502870"}]
+      Tests  13 passed (13)
+RUN 17 14:23:42
+DIAG-OPS [{"action":"account.second_factor_activated","status":"completed","c":"17:23:56.208413"},{"action":"account.backup_codes_regenerated","status":"completed","c":"17:23:56.354761"}]
+DIAG-AUD [{"number":"55","action":"account.second_factor_activated","result":"started","t":"17:23:56.210768"},{"number":"56","action":"account.second_factor_activated","result":"completed","t":"17:23:56.256406"},{"number":"57","action":"account.backup_codes_regenerated","result":"started","t":"17:23:56.356896"},{"number":"58","action":"account.backup_codes_regenerated","result":"completed","t":"17:23:56.470784"}]
+      Tests  13 passed (13)
+RUN 18 14:23:58
+DIAG-OPS [{"action":"account.second_factor_activated","status":"completed","c":"17:24:12.143359"},{"action":"account.backup_codes_regenerated","status":"completed","c":"17:24:12.289674"}]
+DIAG-AUD [{"number":"55","action":"account.second_factor_activated","result":"started","t":"17:24:12.145339"},{"number":"56","action":"account.second_factor_activated","result":"completed","t":"17:24:12.183279"},{"number":"57","action":"account.backup_codes_regenerated","result":"started","t":"17:24:12.291802"},{"number":"58","action":"account.backup_codes_regenerated","result":"completed","t":"17:24:12.419109"}]
+      Tests  13 passed (13)
+RUN 19 14:24:13
+DIAG-OPS [{"action":"account.second_factor_activated","status":"completed","c":"17:24:27.088984"},{"action":"account.backup_codes_regenerated","status":"completed","c":"17:24:27.226337"}]
+DIAG-AUD [{"number":"55","action":"account.second_factor_activated","result":"started","t":"17:24:27.090897"},{"number":"56","action":"account.second_factor_activated","result":"completed","t":"17:24:27.130219"},{"number":"57","action":"account.backup_codes_regenerated","result":"started","t":"17:24:27.228915"},{"number":"58","action":"account.backup_codes_regenerated","result":"completed","t":"17:24:27.341005"}]
+      Tests  13 passed (13)
+RUN 20 14:24:29
+DIAG-OPS [{"action":"account.second_factor_activated","status":"completed","c":"17:24:42.923393"},{"action":"account.backup_codes_regenerated","status":"completed","c":"17:24:43.064227"}]
+DIAG-AUD [{"number":"55","action":"account.second_factor_activated","result":"started","t":"17:24:42.925218"},{"number":"56","action":"account.second_factor_activated","result":"completed","t":"17:24:42.964806"},{"number":"57","action":"account.backup_codes_regenerated","result":"started","t":"17:24:43.066229"},{"number":"58","action":"account.backup_codes_regenerated","result":"completed","t":"17:24:43.178036"}]
+      Tests  13 passed (13)
+Vigilante, tanda 2: 19 retrocesos; máximo 848 ms.

@@ -1,0 +1,48 @@
+# Equivalencia de P3 sobre una copia limpia de 970841e (Windows 11, Node 26.15.0, pnpm 12.29.0, Docker Desktop 29.1.3)
+# Precedida de pnpm preflight con código 0. Copia en la carpeta temporal del agente.
+
+2026-12-15 10:35:27 ref=970841e commit=970841ea06cdfdeb3525ee1bad46e43e8ac1413b node=v26.15.0 pnpm=12.29.0 timing=no
+2026-12-15 10:35:27 arbol db/migrations 22fc8261adf35c1abfce8cb2ffff7366011b2f65
+2026-12-15 10:35:27 arbol db/admin 36bdc56717126fb1b7a827414d05e312ce38dba2
+2026-12-15 10:35:27 arbol db/src f55e327a66506fb1acaeaf5709f149b06289c24c
+2026-12-15 10:35:27 arbol apps 998599bac89e106d46a6f922f8c93d5547305e78
+2026-12-15 10:35:27 arbol packages d18cbaec92af3580c9b6e99e30892d7a2bbf96a9
+2026-12-15 10:35:27 arbol pnpm-lock.yaml c677d615ac844527bda6b2659c1cb741d61dc224
+2026-12-15 10:35:28 contenedores en marcha: 
+2026-12-15 10:35:28 == install
+2026-12-15 10:35:32 install exit=0 segundos=4
+2026-12-15 10:35:33 == check-windows
+2026-12-15 10:35:50 check-windows exit=0 segundos=17
+2026-12-15 10:35:50 == unit-json
+2026-12-15 10:36:00 unit-json exit=0 segundos=10
+2026-12-15 10:36:00 == test-db-1
+2026-12-15 10:42:27 test-db-1 exit=0 segundos=387
+2026-12-15 10:42:27 == test-db-2
+2026-12-15 10:48:46 test-db-2 exit=0 segundos=379
+2026-12-15 10:48:46 == test-db-3
+2026-12-15 10:55:11 test-db-3 exit=0 segundos=385
+2026-12-15 10:55:11 == defects
+2026-12-15 11:23:24 defects exit=0 segundos=1693
+2026-12-15 11:23:26 == test-audit
+2026-12-15 11:24:37 test-audit exit=0 segundos=71
+2026-12-15 11:24:38 == check-linux
+2026-12-15 11:49:58 check-linux exit=0 segundos=1520
+2026-12-15 11:49:59 contenedores al final: saas-dev-pg18 deploy-api-1 deploy-ai-worker-1 deploy-web-1 deploy-db-1 deploy-ollama-1 
+2026-12-15 11:49:59 fin
+
+## Reloj (vigilante saas-opt-clock)
+resumen 2026-12-15T14:49:04.281Z muestras=896388 retrocesos=299 mayor=2636 ms deriva=-324385.7 ms
+
+## pnpm defects
+Base db: pasa (366 s)
+Base unit: pasa (1 s)
+269/269 detectados por la prueba esperada. Informe: <copia>/.defects/…/report.md
+- Contenedores reutilizados entre casos (D-KIT-073), salvo en los 29 que cambian archivos de db/. Sustituidos por cambios globales: ninguno.
+
+## check-linux: 1520 s frente a 49-64 s antes
+Dentro del contenedor, pnpm install --frozen-lockfile tardó 4 min 52 s (antes 12-26 s) y npm install -g pnpm, sin cronometrar, el resto; lint 2,4 s y vitest 6,79 s, como antes. Resultado 109/109.
+Done in 4m 52.3s using pnpm v12.29.0
+Finished in 2.4s on 175 files with 172 rules using 8 threads.
+      Tests  109 passed (109)
+   Duration  6.79s (tests 64%, import 24%, transform 12%, worker 1%)
+exit=0

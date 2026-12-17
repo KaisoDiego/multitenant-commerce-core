@@ -1,0 +1,77 @@
+# Punto 9 / B9-06: repetición tras revocar, con commit
+change_member | control | resultado=ok | igual al original=true | comercio sin cambios=true | registro original intacto=true
+change_member | membresía revocada | (1)(2) resultado=GD003 | (4) devuelto=undefined, original en el error=false | (3) comercio sin cambios=true | (5) registro original intacto=true, cadenas con problemas=0
+change_member | usuario suspendido | (1)(2) resultado=GD003 | (4) devuelto=undefined, original en el error=false | (3) comercio sin cambios=true | (5) registro original intacto=true, cadenas con problemas=0
+change_member | comercio suspendido | (1)(2) resultado=GD003 | (4) devuelto=undefined, original en el error=false | (3) comercio sin cambios=true | (5) registro original intacto=true, cadenas con problemas=0
+update_tenant | control | resultado=ok | igual al original=true | comercio sin cambios=true | registro original intacto=true
+update_tenant | membresía revocada | (1)(2) resultado=GD003 | (4) devuelto=undefined, original en el error=false | (3) comercio sin cambios=true | (5) registro original intacto=true, cadenas con problemas=0
+update_tenant | usuario suspendido | (1)(2) resultado=GD003 | (4) devuelto=undefined, original en el error=false | (3) comercio sin cambios=true | (5) registro original intacto=true, cadenas con problemas=0
+update_tenant | comercio suspendido | (1)(2) resultado=GD003 | (4) devuelto=undefined, original en el error=false | (3) comercio sin cambios=true | (5) registro original intacto=true, cadenas con problemas=0
+create_invitation | control | resultado=ok | igual al original=true | comercio sin cambios=true | registro original intacto=true
+create_invitation | membresía revocada | (1)(2) resultado=GD003 | (4) devuelto=undefined, original en el error=false | (3) comercio sin cambios=true | (5) registro original intacto=true, cadenas con problemas=0
+create_invitation | usuario suspendido | (1)(2) resultado=GD003 | (4) devuelto=undefined, original en el error=false | (3) comercio sin cambios=true | (5) registro original intacto=true, cadenas con problemas=0
+create_invitation | comercio suspendido | (1)(2) resultado=GD003 | (4) devuelto=undefined, original en el error=false | (3) comercio sin cambios=true | (5) registro original intacto=true, cadenas con problemas=0
+revoke_invitation | control | resultado=ok | igual al original=true | comercio sin cambios=true | registro original intacto=true
+revoke_invitation | membresía revocada | (1)(2) resultado=GD003 | (4) devuelto=undefined, original en el error=false | (3) comercio sin cambios=true | (5) registro original intacto=true, cadenas con problemas=0
+revoke_invitation | usuario suspendido | (1)(2) resultado=GD003 | (4) devuelto=undefined, original en el error=false | (3) comercio sin cambios=true | (5) registro original intacto=true, cadenas con problemas=0
+revoke_invitation | comercio suspendido | (1)(2) resultado=GD003 | (4) devuelto=undefined, original en el error=false | (3) comercio sin cambios=true | (5) registro original intacto=true, cadenas con problemas=0
+decide_support | control | resultado=ok | igual al original=true | comercio sin cambios=true | registro original intacto=true
+decide_support | membresía revocada | (1)(2) resultado=GD003 | (4) devuelto=undefined, original en el error=false | (3) comercio sin cambios=true | (5) registro original intacto=true, cadenas con problemas=0
+decide_support | usuario suspendido | (1)(2) resultado=GD003 | (4) devuelto=undefined, original en el error=false | (3) comercio sin cambios=true | (5) registro original intacto=true, cadenas con problemas=0
+decide_support | comercio suspendido | (1)(2) resultado=GD003 | (4) devuelto=undefined, original en el error=false | (3) comercio sin cambios=true | (5) registro original intacto=true, cadenas con problemas=0
+create_category | control | resultado=ok | igual al original=true | comercio sin cambios=true | registro original intacto=true
+create_category | membresía revocada | (1)(2) resultado=GD003 | (4) devuelto=undefined, original en el error=false | (3) comercio sin cambios=true | (5) registro original intacto=true, cadenas con problemas=0
+create_category | usuario suspendido | (1)(2) resultado=GD003 | (4) devuelto=undefined, original en el error=false | (3) comercio sin cambios=true | (5) registro original intacto=true, cadenas con problemas=0
+create_category | comercio suspendido | (1)(2) resultado=GD003 | (4) devuelto=undefined, original en el error=false | (3) comercio sin cambios=true | (5) registro original intacto=true, cadenas con problemas=0
+update_category | control | resultado=ok | igual al original=true | comercio sin cambios=true | registro original intacto=true
+update_category | membresía revocada | (1)(2) resultado=GD003 | (4) devuelto=undefined, original en el error=false | (3) comercio sin cambios=true | (5) registro original intacto=true, cadenas con problemas=0
+update_category | usuario suspendido | (1)(2) resultado=GD003 | (4) devuelto=undefined, original en el error=false | (3) comercio sin cambios=true | (5) registro original intacto=true, cadenas con problemas=0
+update_category | comercio suspendido | (1)(2) resultado=GD003 | (4) devuelto=undefined, original en el error=false | (3) comercio sin cambios=true | (5) registro original intacto=true, cadenas con problemas=0
+set_category_state | control | resultado=ok | igual al original=true | comercio sin cambios=true | registro original intacto=true
+set_category_state | membresía revocada | (1)(2) resultado=GD003 | (4) devuelto=undefined, original en el error=false | (3) comercio sin cambios=true | (5) registro original intacto=true, cadenas con problemas=0
+set_category_state | usuario suspendido | (1)(2) resultado=GD003 | (4) devuelto=undefined, original en el error=false | (3) comercio sin cambios=true | (5) registro original intacto=true, cadenas con problemas=0
+set_category_state | comercio suspendido | (1)(2) resultado=GD003 | (4) devuelto=undefined, original en el error=false | (3) comercio sin cambios=true | (5) registro original intacto=true, cadenas con problemas=0
+create_product | control | resultado=ok | igual al original=true | comercio sin cambios=true | registro original intacto=true
+create_product | membresía revocada | (1)(2) resultado=GD003 | (4) devuelto=undefined, original en el error=false | (3) comercio sin cambios=true | (5) registro original intacto=true, cadenas con problemas=0
+create_product | usuario suspendido | (1)(2) resultado=GD003 | (4) devuelto=undefined, original en el error=false | (3) comercio sin cambios=true | (5) registro original intacto=true, cadenas con problemas=0
+create_product | comercio suspendido | (1)(2) resultado=GD003 | (4) devuelto=undefined, original en el error=false | (3) comercio sin cambios=true | (5) registro original intacto=true, cadenas con problemas=0
+update_product | control | resultado=ok | igual al original=true | comercio sin cambios=true | registro original intacto=true
+update_product | membresía revocada | (1)(2) resultado=GD003 | (4) devuelto=undefined, original en el error=false | (3) comercio sin cambios=true | (5) registro original intacto=true, cadenas con problemas=0
+update_product | usuario suspendido | (1)(2) resultado=GD003 | (4) devuelto=undefined, original en el error=false | (3) comercio sin cambios=true | (5) registro original intacto=true, cadenas con problemas=0
+update_product | comercio suspendido | (1)(2) resultado=GD003 | (4) devuelto=undefined, original en el error=false | (3) comercio sin cambios=true | (5) registro original intacto=true, cadenas con problemas=0
+set_product_state | control | resultado=ok | igual al original=true | comercio sin cambios=true | registro original intacto=true
+set_product_state | membresía revocada | (1)(2) resultado=GD003 | (4) devuelto=undefined, original en el error=false | (3) comercio sin cambios=true | (5) registro original intacto=true, cadenas con problemas=0
+set_product_state | usuario suspendido | (1)(2) resultado=GD003 | (4) devuelto=undefined, original en el error=false | (3) comercio sin cambios=true | (5) registro original intacto=true, cadenas con problemas=0
+set_product_state | comercio suspendido | (1)(2) resultado=GD003 | (4) devuelto=undefined, original en el error=false | (3) comercio sin cambios=true | (5) registro original intacto=true, cadenas con problemas=0
+set_product_publication | control | resultado=ok | igual al original=true | comercio sin cambios=true | registro original intacto=true
+set_product_publication | membresía revocada | (1)(2) resultado=GD003 | (4) devuelto=undefined, original en el error=false | (3) comercio sin cambios=true | (5) registro original intacto=true, cadenas con problemas=0
+set_product_publication | usuario suspendido | (1)(2) resultado=GD003 | (4) devuelto=undefined, original en el error=false | (3) comercio sin cambios=true | (5) registro original intacto=true, cadenas con problemas=0
+set_product_publication | comercio suspendido | (1)(2) resultado=GD003 | (4) devuelto=undefined, original en el error=false | (3) comercio sin cambios=true | (5) registro original intacto=true, cadenas con problemas=0
+create_variant | control | resultado=ok | igual al original=true | comercio sin cambios=true | registro original intacto=true
+create_variant | membresía revocada | (1)(2) resultado=GD003 | (4) devuelto=undefined, original en el error=false | (3) comercio sin cambios=true | (5) registro original intacto=true, cadenas con problemas=0
+create_variant | usuario suspendido | (1)(2) resultado=GD003 | (4) devuelto=undefined, original en el error=false | (3) comercio sin cambios=true | (5) registro original intacto=true, cadenas con problemas=0
+create_variant | comercio suspendido | (1)(2) resultado=GD003 | (4) devuelto=undefined, original en el error=false | (3) comercio sin cambios=true | (5) registro original intacto=true, cadenas con problemas=0
+update_variant | control | resultado=ok | igual al original=true | comercio sin cambios=true | registro original intacto=true
+update_variant | membresía revocada | (1)(2) resultado=GD003 | (4) devuelto=undefined, original en el error=false | (3) comercio sin cambios=true | (5) registro original intacto=true, cadenas con problemas=0
+update_variant | usuario suspendido | (1)(2) resultado=GD003 | (4) devuelto=undefined, original en el error=false | (3) comercio sin cambios=true | (5) registro original intacto=true, cadenas con problemas=0
+update_variant | comercio suspendido | (1)(2) resultado=GD003 | (4) devuelto=undefined, original en el error=false | (3) comercio sin cambios=true | (5) registro original intacto=true, cadenas con problemas=0
+set_variant_state | control | resultado=ok | igual al original=true | comercio sin cambios=true | registro original intacto=true
+set_variant_state | membresía revocada | (1)(2) resultado=GD003 | (4) devuelto=undefined, original en el error=false | (3) comercio sin cambios=true | (5) registro original intacto=true, cadenas con problemas=0
+set_variant_state | usuario suspendido | (1)(2) resultado=GD003 | (4) devuelto=undefined, original en el error=false | (3) comercio sin cambios=true | (5) registro original intacto=true, cadenas con problemas=0
+set_variant_state | comercio suspendido | (1)(2) resultado=GD003 | (4) devuelto=undefined, original en el error=false | (3) comercio sin cambios=true | (5) registro original intacto=true, cadenas con problemas=0
+set_tenant_visibility | control | resultado=ok | igual al original=true | comercio sin cambios=true | registro original intacto=true
+set_tenant_visibility | membresía revocada | (1)(2) resultado=GD003 | (4) devuelto=undefined, original en el error=false | (3) comercio sin cambios=true | (5) registro original intacto=true, cadenas con problemas=0
+set_tenant_visibility | usuario suspendido | (1)(2) resultado=GD003 | (4) devuelto=undefined, original en el error=false | (3) comercio sin cambios=true | (5) registro original intacto=true, cadenas con problemas=0
+set_tenant_visibility | comercio suspendido | (1)(2) resultado=GD003 | (4) devuelto=undefined, original en el error=false | (3) comercio sin cambios=true | (5) registro original intacto=true, cadenas con problemas=0
+adjust_inventory | control | resultado=ok | igual al original=true | comercio sin cambios=true | registro original intacto=true
+adjust_inventory | membresía revocada | (1)(2) resultado=GD003 | (4) devuelto=undefined, original en el error=false | (3) comercio sin cambios=true | (5) registro original intacto=true, cadenas con problemas=0
+adjust_inventory | usuario suspendido | (1)(2) resultado=GD003 | (4) devuelto=undefined, original en el error=false | (3) comercio sin cambios=true | (5) registro original intacto=true, cadenas con problemas=0
+adjust_inventory | comercio suspendido | (1)(2) resultado=GD003 | (4) devuelto=undefined, original en el error=false | (3) comercio sin cambios=true | (5) registro original intacto=true, cadenas con problemas=0
+set_inventory_tracking | control | resultado=ok | igual al original=true | comercio sin cambios=true | registro original intacto=true
+set_inventory_tracking | membresía revocada | (1)(2) resultado=GD003 | (4) devuelto=undefined, original en el error=false | (3) comercio sin cambios=true | (5) registro original intacto=true, cadenas con problemas=0
+set_inventory_tracking | usuario suspendido | (1)(2) resultado=GD003 | (4) devuelto=undefined, original en el error=false | (3) comercio sin cambios=true | (5) registro original intacto=true, cadenas con problemas=0
+set_inventory_tracking | comercio suspendido | (1)(2) resultado=GD003 | (4) devuelto=undefined, original en el error=false | (3) comercio sin cambios=true | (5) registro original intacto=true, cadenas con problemas=0
+set_inventory_availability | control | resultado=ok | igual al original=true | comercio sin cambios=true | registro original intacto=true
+set_inventory_availability | membresía revocada | (1)(2) resultado=GD003 | (4) devuelto=undefined, original en el error=false | (3) comercio sin cambios=true | (5) registro original intacto=true, cadenas con problemas=0
+set_inventory_availability | usuario suspendido | (1)(2) resultado=GD003 | (4) devuelto=undefined, original en el error=false | (3) comercio sin cambios=true | (5) registro original intacto=true, cadenas con problemas=0
+set_inventory_availability | comercio suspendido | (1)(2) resultado=GD003 | (4) devuelto=undefined, original en el error=false | (3) comercio sin cambios=true | (5) registro original intacto=true, cadenas con problemas=0

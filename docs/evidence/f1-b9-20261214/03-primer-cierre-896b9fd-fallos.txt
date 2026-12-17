@@ -1,0 +1,77 @@
+# Primer intento de cierre sobre 896b9fd (copia limpia): resumen y fallos de la pasada 1. Las pasadas 2 y 3 dieron los mismos 4 fallos.
+== check
+Mon Dec 14 00:32:43 HSP 2026
+check exit 0
+== test:db 1
+Mon Dec 14 00:32:59 HSP 2026
+test:db 1 exit 1
+== test:db 2
+Mon Dec 14 00:40:50 HSP 2026
+test:db 2 exit 1
+== test:db 3
+Mon Dec 14 00:48:40 HSP 2026
+test:db 3 exit 1
+== defects
+Mon Dec 14 00:56:29 HSP 2026
+defects exit 1
+== test:audit
+Mon Dec 14 01:04:12 HSP 2026
+test:audit exit 0
+Mon Dec 14 01:05:02 HSP 2026
+ M docs/evidence/f1-audit-20261213/15-foraneas-intentos.txt
+ M docs/evidence/f1-audit-20261213/16-rutas-manipulacion.txt
+ M docs/evidence/f1-audit-20261213/18-revocacion.txt
+ M docs/evidence/f1-audit-20261213/22-auditoria-inventario.txt
+ M docs/evidence/f1-audit-20261213/23-corte-conexion-B4-08.txt
+ M docs/evidence/f1-audit-20261213/catalogo/base-acl.txt
+ M docs/evidence/f1-audit-20261213/catalogo/foraneas.txt
+ M docs/evidence/f1-audit-20261213/catalogo/funciones-guard.txt
+ M docs/evidence/f1-audit-20261213/catalogo/privilegios-efectivos.txt
+
+$ vitest run --config vitest.db.config.ts
+
+ RUN  v5.1.2 C:/saas-cierre-f1-p5
+
+ ❯ db/test/members.test.ts (32 tests | 1 failed) 21826ms
+   ❯ B6-24 y B6-25 simultaneidad, cortes y repeticiones (3)
+     × repetir con el mismo identificador: mismo resultado, un solo efecto y un solo registro 110ms
+ ❯ db/test/auth-schema.test.ts (5 tests | 3 failed) 7598ms
+   ❯ B5-18 base nueva y base del bloque 4 (3)
+     × con un usuario para cada membresía, ambas llegan al mismo esquema y los datos siguen 1826ms
+   ❯ B6-22 base nueva y base del bloque 5 con datos (1)
+     × ambas llegan al mismo esquema; cuentas, sesiones y membresías siguen, activas y sin confirmar 1716ms
+   ❯ B6-22 base nueva y base de 6A con datos (1)
+     × ambas llegan al mismo esquema; comercios, auditoría y sesiones siguen, y las sesiones son del panel 1800ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  db/test/auth-schema.test.ts > B5-18 base nueva y base del bloque 4 > con un usuario para cada membresía, ambas llegan al mismo esquema y los datos siguen
+AssertionError: expected { …(7) } to match object { outcome: 'applied', …(2) }
+(9 matching properties omitted from actual)
+
+- Expected
++ Received
+
+--
+ FAIL  db/test/auth-schema.test.ts > B6-22 base nueva y base del bloque 5 con datos > ambas llegan al mismo esquema; cuentas, sesiones y membresías siguen, activas y sin confirmar
+AssertionError: expected { …(7) } to match object { outcome: 'applied', …(2) }
+(8 matching properties omitted from actual)
+
+- Expected
++ Received
+
+--
+ FAIL  db/test/auth-schema.test.ts > B6-22 base nueva y base de 6A con datos > ambas llegan al mismo esquema; comercios, auditoría y sesiones siguen, y las sesiones son del panel
+AssertionError: expected { …(7) } to match object { outcome: 'applied', …(2) }
+(8 matching properties omitted from actual)
+
+- Expected
++ Received
+
+--
+ FAIL  db/test/members.test.ts > B6-24 y B6-25 simultaneidad, cortes y repeticiones > repetir con el mismo identificador: mismo resultado, un solo efecto y un solo registro
+error: not allowed
+ ❯ node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/client.js:694:17
+ ❯ run db/test/support/shop.ts:107:130
+    105|
+    106| export const newToken = () => randomBytes(32).toString("base64url");
+    107| export const run = async <R extends QueryResultRow = { r: unknown }>(c…

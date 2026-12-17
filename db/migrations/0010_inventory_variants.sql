@@ -1,0 +1,14 @@
+-- Inventario simple y disponible de cada variante que aún no lo tenga (diseño F1-B8, §3.5 y §3.5.1,
+-- decisión 2). Igual que 0009, con las variantes como origen.
+-- @data-migration
+-- @insert app.inventory
+-- @source app.product_variants
+-- @pending
+-- true
+-- @columns
+-- id = gen_random_uuid()
+-- variant_id = s.id
+-- quantity_scale = s.quantity_scale
+-- is_available = true
+-- @match
+-- variant_id = s.id

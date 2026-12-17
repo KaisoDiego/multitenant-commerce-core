@@ -1,0 +1,9 @@
+== dentro del contenedor (socket Unix), pgbench 1 cliente
+== desde otro contenedor por la red de Docker (TCP)
+latency average = 0.142 ms
+tps = 7034.614524 (without initial connection time)
+== desde Windows por el puerto publicado (Node, pg)
+windows->puerto publicado: n=5000 media=0.638 ms mediana=0.623 p90=0.696 ms
+conexión nueva: mediana=9.0 ms p90=9.9 ms
+== docker exec psql frente a conexión directa (10 veces)
+docker exec psql: mediana 245 ms, max 282 ms

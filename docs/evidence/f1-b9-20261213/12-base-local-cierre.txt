@@ -1,0 +1,28 @@
+# Base local: árbol de trabajo principal en 3993a60 (nuevo commit de cierre, D-KIT-052), 2026-12-13
+# Salida filtrada al capturarla: se excluían las líneas con password, URL de postgres, secret o token.
+
+# base local, árbol de trabajo en 3993a60, 2026-12-13T18:56:31-03:00
+v26.15.0
+== pnpm build
+$ tsc -b tsconfig.build.json
+EXIT 0
+== pnpm db:local up
+$ node db/dist/local.js up
+Base actualizada.
+EXIT 0
+== pnpm db:check
+$ node --env-file-if-exists=.env.migrator db/dist/cli.js check
+Sin problemas.
+EXIT 0
+== pnpm inventory:reconcile
+$ node --env-file-if-exists=.env.admin db/dist/inventory-cli.js
+{"time":"2026-12-13T21:56:35.235Z","service":"inventory","command":"reconcile","outcome":"ok","discrepancies":0}
+EXIT 0
+== pnpm audit:check
+$ node --env-file-if-exists=.env.platform db/dist/audit-cli.js check
+{"time":"2026-12-13T21:56:35.620Z","service":"audit","command":"check","outcome":"ok","chains":4,"problems":[]}
+EXIT 0
+== pnpm audit:verify
+$ node --env-file-if-exists=.env.admin db/dist/audit-cli.js verify --directory .checkpoints
+{"time":"2026-12-13T21:56:36.008Z","service":"audit","command":"verify","outcome":"ok","chains":[{"chainId":"123cfea9-2f3f-4c2c-b45c-d089680398d9","verified":5,"confirmed":5},{"chainId":"2c7ce379-310c-46f6-9cf8-050e422db961","verified":5,"confirmed":5},{"chainId":"9b074e78-501b-4142-bbcb-251d9b7be29a","verified":9,"confirmed":9},{"chainId":"25df37e7-b0dd-458d-82f8-5cb45173f9dc","verified":44,"confirmed":44}],"unconfirmed":0,"problems":[]}
+EXIT 0

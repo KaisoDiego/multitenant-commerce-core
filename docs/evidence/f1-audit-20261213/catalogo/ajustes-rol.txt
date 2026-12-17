@@ -1,0 +1,3 @@
+# ajustes-rol
+# select coalesce(r.rolname, '*') rol, coalesce(d.datname, '*') base, s.setconfig from pg_db_role_setting s left join pg_roles r on r.oid = s.setrole left join pg_database d on d.oid = s.setdatabase
+

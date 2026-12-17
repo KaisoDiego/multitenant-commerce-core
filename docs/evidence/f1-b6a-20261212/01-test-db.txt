@@ -1,0 +1,114 @@
+# pnpm test:db, Windows 11 contra PostgreSQL 18 en contenedor, 2026-12-12
+
+## Pasada 1, sobre f1b6255
+
+$ vitest run --config vitest.db.config.ts
+
+ RUN  v5.1.2 C:/saas-comercios
+
+
+ Test Files  20 passed (20)
+      Tests  395 passed (395)
+   Start at  20:09:51
+   Duration  294.26s (tests 95%, import 5%)
+
+## Pasada 2, sobre f1b6255
+
+$ vitest run --config vitest.db.config.ts
+
+ RUN  v5.1.2 C:/saas-comercios
+
+ ❯ apps/api/test/db/suspension.test.ts (12 tests | 1 failed) 36951ms
+   ❯ B6-27 iniciar sesión a la vez que se suspende (3)
+     × ninguna sesión sirve mientras esté suspendido 2066ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  apps/api/test/db/suspension.test.ts > B6-27 iniciar sesión a la vez que se suspende > ninguna sesión sirve mientras esté suspendido
+AssertionError: expected 0 to be greater than 0
+ ❯ apps/api/test/db/suspension.test.ts:138:21
+    136|       for (const b of rivals) expect([await b.alive(), (await b.enter(…
+    137|     }
+    138|     expect(entered).toBeGreaterThan(0); // si ninguno hubiera entrado,…
+       |                     ^
+    139|   }, 60_000);
+    140|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 19 passed (20)
+      Tests  1 failed | 394 passed (395)
+   Start at  20:14:46
+   Duration  327.98s (tests 95%, import 5%)
+
+[ELIFECYCLE] Command failed with exit code 1.
+
+## Pasada 3, sobre f1b6255
+
+$ vitest run --config vitest.db.config.ts
+
+ RUN  v5.1.2 C:/saas-comercios
+
+ ❯ db/test/data-migrations.test.ts (46 tests | 1 failed) 68393ms
+   ❯ B4-35 bloqueos (6)
+     × lecturas y escrituras esperan durante todas las fases, y dejan de esperar al confirmar 30538ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  db/test/data-migrations.test.ts > B4-35 bloqueos > lecturas y escrituras esperan durante todas las fases, y dejan de esperar al confirmar
+TestTimeoutError: Test timed out in 30000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ db/test/data-migrations.test.ts:351:3
+    349|   });
+    350|
+    351|   it("lecturas y escrituras esperan durante todas las fases, y dejan d…
+       |   ^
+    352|     const seen: boolean[] = [];
+    353|     await run(PROMOTE(), {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 19 passed (20)
+      Tests  1 failed | 394 passed (395)
+   Start at  20:20:16
+   Duration  382.93s (tests 95%, import 5%)
+
+[ELIFECYCLE] Command failed with exit code 1.
+
+## Pasada 4, sobre afb6996
+
+$ vitest run --config vitest.db.config.ts
+
+ RUN  v5.1.2 C:/saas-comercios
+
+
+ Test Files  20 passed (20)
+      Tests  395 passed (395)
+   Start at  20:53:43
+   Duration  314.45s (tests 95%, import 5%)
+
+## Pasada 5, sobre afb6996
+
+$ vitest run --config vitest.db.config.ts
+
+ RUN  v5.1.2 C:/saas-comercios
+
+
+ Test Files  20 passed (20)
+      Tests  395 passed (395)
+   Start at  20:58:59
+   Duration  316.54s (tests 95%, import 5%)
+
+## Pasada 6, sobre afb6996
+
+$ vitest run --config vitest.db.config.ts
+
+ RUN  v5.1.2 C:/saas-comercios
+
+
+ Test Files  20 passed (20)
+      Tests  395 passed (395)
+   Start at  21:04:17
+   Duration  322.42s (tests 95%, import 5%)

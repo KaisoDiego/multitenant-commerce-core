@@ -1,0 +1,23 @@
+# pnpm check en copia limpia de 3993a60 (nuevo commit de cierre, D-KIT-052), Windows 11, 2026-12-13
+
+# 3993a60 feat(db): allow an isolated disposable local database
+MINGW64_NT-10.0-26300
+v26.15.0
+12.29.0
+Done in 2.7s using pnpm v12.29.0
+== pnpm check
+$ pnpm lint && pnpm build && pnpm typecheck && pnpm test
+$ oxlint --type-aware --deny-warnings
+$ tsc -b tsconfig.build.json
+$ tsc -p tsconfig.json
+$ vitest run
+
+ RUN  v5.1.2 <copia-limpia>
+
+
+ Test Files  10 passed (10)
+      Tests  106 passed | 3 skipped (109)
+   Start at  18:56:32
+   Duration  9.80s (tests 55%, import 36%, transform 9%, worker 1%)
+
+EXIT check 0 18:56:41

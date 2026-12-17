@@ -1,0 +1,8 @@
+# A-05: accept_invitation, repetición con el mismo identificador (p5b.audit.test.ts)
+aceptación nueva | resultado=true | membresía=operator/active | invitación=accepted, aceptada por el usuario=true | registros invitation.accepted=1 | cadenas con problemas=0
+usuario suspendido | repetición=false | sin cambios=true | registros invitation.accepted=1 | cadenas con problemas=0
+membresía revocada | repetición=false | sin cambios=true | registros invitation.accepted=1 | cadenas con problemas=0
+membresía suspendida | repetición=false | sin cambios=true | registros invitation.accepted=1 | cadenas con problemas=0
+comercio suspendido | repetición=false | sin cambios=true | registros invitation.accepted=1 | cadenas con problemas=0
+control sin cambios | repetición=true | sin cambios=true | registros invitation.accepted=1
+reactivación | revocada: repetición original=false | segunda aceptación=true, membresía=active | repetición original tras reactivar=true | revocada otra vez: repetición original=false, repetición de la segunda=false, sin cambios=true

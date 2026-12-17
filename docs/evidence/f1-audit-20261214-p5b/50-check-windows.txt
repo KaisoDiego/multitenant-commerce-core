@@ -1,0 +1,16 @@
+# pnpm check en Windows | commit d8d2400 (código = 5c89a52) + mis archivos nuevos | 2026-12-14T17:53:39-03:00 | node v26.15.0 | pnpm 12.29.0
+$ pnpm lint && pnpm build && pnpm typecheck && pnpm test
+$ oxlint --type-aware --deny-warnings
+$ tsc -b tsconfig.build.json
+$ tsc -p tsconfig.json
+$ vitest run
+
+ RUN  v5.1.2 C:/saas-audit-f1
+
+
+ Test Files  10 passed (10)
+      Tests  106 passed | 3 skipped (109)
+   Start at  17:53:45
+   Duration  8.48s (tests 60%, import 28%, transform 11%, worker 1%)
+
+exit=0

@@ -1,0 +1,68 @@
+$ vitest run --reporter=verbose
+
+ RUN  v5.1.2 C:/saas-comercios/spikes/f1-riesgos
+
+stderr | test/3-auth.test.ts > Prueba 3: Better Auth, 2FA y Fastify > 3.1 registro e inicio; la contrasena incorrecta se rechaza
+2026-12-12T07:23:56.099Z WARN [Better Auth]: Invalid password
+
+ ✓ test/3-auth.test.ts > Prueba 3: Better Auth, 2FA y Fastify > 3.1 registro e inicio; la contrasena incorrecta se rechaza 447ms
+ ✓ test/3-auth.test.ts > Prueba 3: Better Auth, 2FA y Fastify > 3.2 a 3.4 el segundo factor se exige y protege las rutas 1232ms
+ ✓ test/3-auth.test.ts > Prueba 3: Better Auth, 2FA y Fastify > 3.5 una cuenta sin 2FA no alcanza la ruta que lo exige 352ms
+ ✓ test/3-auth.test.ts > Prueba 3: Better Auth, 2FA y Fastify > 3.6 tras cerrar sesion la cookie anterior no sirve 583ms
+ ✓ test/3-auth.test.ts > Prueba 3: Better Auth, 2FA y Fastify > 3.7 una sesion revocada desde otra deja de funcionar en la siguiente peticion 1215ms
+ × test/3-auth.test.ts > Prueba 3: Better Auth, 2FA y Fastify > 3.8 no se emite cookie de cache de sesion 25ms
+   → expected [ 'better-auth.session_data' ] to deeply equal []
+ ✓ test/3-auth.test.ts > Prueba 3: Better Auth, 2FA y Fastify > 3.9 tablas en PostgreSQL y solo el complemento 2FA 6ms
+stdout | test/3-auth.test.ts > Prueba 3: Better Auth, 2FA y Fastify > extra: sesion abierta en otro equipo ANTES de activar 2FA
+[OBSERVACION] sesion previa sin segundo factor, tras activar 2FA: 200
+
+ ✓ test/3-auth.test.ts > Prueba 3: Better Auth, 2FA y Fastify > extra: sesion abierta en otro equipo ANTES de activar 2FA 1547ms
+ ✓ test/2-pgboss.test.ts > Prueba 2: pg-boss dentro de una transaccion de Kysely > 2.1 y 2.2 misma conexion y transaccion; invisible hasta confirmar 210ms
+ ✓ test/2-pgboss.test.ts > Prueba 2: pg-boss dentro de una transaccion de Kysely > 2.3 ROLLBACK elimina el cambio y la tarea 39ms
+ ✓ test/2-pgboss.test.ts > Prueba 2: pg-boss dentro de una transaccion de Kysely > 2.4 un error SQL posterior elimina el cambio y la tarea 59ms
+ ✓ test/2-pgboss.test.ts > Prueba 2: pg-boss dentro de una transaccion de Kysely > 2.6 inversa: fuera de la transaccion la tarea SI sobrevive al ROLLBACK 38ms
+ ✓ test/2-pgboss.test.ts > Prueba 2: pg-boss dentro de una transaccion de Kysely > 2.5 tras COMMIT un worker procesa la tarea una vez 2617ms
+ ✓ test/1-rls.test.ts > Prueba 1: RLS y pool compartido > 1.1 el rol real no es propietario, superusuario ni tiene BYPASSRLS 33ms
+ ✓ test/1-rls.test.ts > Prueba 1: RLS y pool compartido > 1.2 cada contexto ve solo sus filas 42ms
+ ✓ test/1-rls.test.ts > Prueba 1: RLS y pool compartido > 1.3 sin contexto no hay filas ni inserciones 10ms
+ ✓ test/1-rls.test.ts > Prueba 1: RLS y pool compartido > 1.4 con contexto de A no se puede tocar B aunque se conozca su ID 56ms
+ ✓ test/1-rls.test.ts > Prueba 1: RLS y pool compartido > 1.5 tras COMMIT la misma conexion no conserva el contexto 13ms
+ ✓ test/1-rls.test.ts > Prueba 1: RLS y pool compartido > 1.6 tampoco tras ROLLBACK ni tras un error SQL 27ms
+ ✓ test/1-rls.test.ts > Prueba 1: RLS y pool compartido > 1.7 pool de 2 y 200 transacciones concurrentes sin filas ajenas 1253ms
+ ✓ test/1-rls.test.ts > Prueba 1: RLS y pool compartido > 1.8 la clave foranea compuesta impide relacionar tenants 13ms
+ ✓ test/1-rls.test.ts > Prueba 1: RLS y pool compartido > 1.9 inversa: con contexto de sesion la contaminacion SI aparece 6ms
+ ✓ test/1-rls.test.ts > Prueba 1: RLS y pool compartido > extra: FORCE aplica RLS tambien al propietario 10ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/3-auth.test.ts > Prueba 3: Better Auth, 2FA y Fastify > 3.8 no se emite cookie de cache de sesion
+AssertionError: expected [ 'better-auth.session_data' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "better-auth.session_data",
++ ]
+
+ ❯ test/3-auth.test.ts:150:76
+    148|   it("3.8 no se emite cookie de cache de sesion", () => {
+    149|     expect([...todasLasCookies].some((n) => n.endsWith("session_token"…
+    150|     expect([...todasLasCookies].filter((n) => n.includes("session_data…
+       |                                                                            ^
+    151|   });
+    152|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 22 passed (23)
+   Start at  04:23:53
+   Duration  17.27s (tests 69%, import 30%)
+
+    Isolate  3 workers spawned · ~642ms startup each (spawn + environment, per file)
+             at least ~1.28s faster with isolate: false — reuses workers across files instead of one per file
+
+[ELIFECYCLE] Test failed. See above for more details.

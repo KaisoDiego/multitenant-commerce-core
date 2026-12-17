@@ -1,0 +1,101 @@
+{
+  "scriptSha256": "a8172deda8a7c42ff2b6514d106d7e57b5e15878f64d7d56316c7000167b284a",
+  "functions": [
+    {
+      "signature": "access.enter_as_member(p_user_id uuid, p_tenant_id uuid)",
+      "returns": "TABLE(role text)",
+      "owner": "saas_resolver",
+      "language": "plpgsql",
+      "volatility": "volatile",
+      "securityDefiner": true,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_app",
+        "saas_resolver"
+      ],
+      "bodySha256": "a411c952fe5427c9728d9ef3e6d095f1a6946a197e8e831e2680352d4ccbc9ad"
+    },
+    {
+      "signature": "access.enter_as_support(p_access_id uuid, p_user_id uuid)",
+      "returns": "TABLE(tenant_id uuid, scope text)",
+      "owner": "saas_resolver",
+      "language": "sql",
+      "volatility": "stable",
+      "securityDefiner": true,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_resolver",
+        "saas_support"
+      ],
+      "bodySha256": "db72c2a688c3e02d19040f91f21914ddba8b556cf9822276f530495ca620cbaa"
+    },
+    {
+      "signature": "access.enter_by_integration(p_provider text, p_external_id text)",
+      "returns": "TABLE(tenant_id uuid, integration_id uuid)",
+      "owner": "saas_resolver",
+      "language": "plpgsql",
+      "volatility": "volatile",
+      "securityDefiner": true,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_app",
+        "saas_resolver"
+      ],
+      "bodySha256": "4a3de8a3f799617cbc4c2573ae064bba61193e1e77aac43b4058e62b78a47cf6"
+    },
+    {
+      "signature": "access.enter_by_slug(p_slug text)",
+      "returns": "TABLE(tenant_id uuid)",
+      "owner": "saas_resolver",
+      "language": "plpgsql",
+      "volatility": "volatile",
+      "securityDefiner": true,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_app",
+        "saas_resolver"
+      ],
+      "bodySha256": "a8ff511b45504513a41ed1ff10c8277e23a311021636049312f0cf121c9a5bb9"
+    },
+    {
+      "signature": "access.memberships_of_user(p_user_id uuid)",
+      "returns": "TABLE(tenant_id uuid, name text, slug text, role text)",
+      "owner": "saas_resolver",
+      "language": "sql",
+      "volatility": "stable",
+      "securityDefiner": true,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_app",
+        "saas_resolver"
+      ],
+      "bodySha256": "861f3a61c9a305befe0d71b9d5ffac10b6d027e52159e17ddc80cb2b5504f92d"
+    },
+    {
+      "signature": "access.support_tenant(p_scope text)",
+      "returns": "uuid",
+      "owner": "saas_resolver",
+      "language": "sql",
+      "volatility": "stable",
+      "securityDefiner": true,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_resolver",
+        "saas_support"
+      ],
+      "bodySha256": "e79b8545fac563054b5e0618518bb77ddd154f13176d0d33a804227514d431af"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+# Punto 14 y punto 1 (parte local): base aislada, siguiendo solo LOCAL_DEVELOPMENT.md
+== 2026-12-13T21:36:45-03:00 saas-dev-pg18 ANTES: 2026-12-13T17:52:39.010481965Z 98575df8bb07c28be9127f74c7119bacce0e85b492c959ecd1a8ccf49232897e running
+== .env en la copia antes: .env.example 
+== puerto 55434 libre: sí
+== contenedor/volumen saas-audit-pg18 previos: 0 / 0
+
+$ pnpm build
+$ tsc -b tsconfig.build.json
+exit=0
+
+$ LOCAL_DB_NAME=saas-audit-pg18 LOCAL_DB_PORT=55434 pnpm db:local up
+$ node db/dist/local.js up
+Base lista en 127.0.0.1:55434. Credenciales en .env, .env.worker, .env.migrator, .env.auth, .env.platform, .env.support, .env.admin.
+exit=0
+== .env en la copia después (solo nombres): .env .env.admin .env.auth .env.example .env.migrator .env.platform .env.support .env.worker 
+== contenedores: 
+saas-audit-pg18 postgres:18-alpine Up 5 seconds 127.0.0.1:55434->5432/tcp
+saas-dev-pg18 postgres:18-alpine Up 7 hours 127.0.0.1:55432->5432/tcp
+
+$ pnpm db:migrate   (2026-12-13T21:37:02-03:00)
+$ node --env-file-if-exists=.env.migrator db/dist/cli.js migrate
+{
+  "startedAt": "2026-12-14T00:37:03.473Z",
+  "finishedAt": "2026-12-14T00:37:03.525Z",
+  "files": [],
+  "serverVersion": "18.7",
+  "outcome": "nothing_pending",
+  "problems": []
+}
+exit=0
+
+$ pnpm db:check   (2026-12-13T21:37:03-03:00)
+$ node --env-file-if-exists=.env.migrator db/dist/cli.js check
+Sin problemas.
+exit=0
+
+$ pnpm inventory:reconcile   (2026-12-13T21:37:04-03:00)
+$ node --env-file-if-exists=.env.admin db/dist/inventory-cli.js
+{"time":"2026-12-14T00:37:04.556Z","service":"inventory","command":"reconcile","outcome":"ok","discrepancies":0}
+exit=0
+
+$ pnpm audit:check   (2026-12-13T21:37:04-03:00)
+$ node --env-file-if-exists=.env.platform db/dist/audit-cli.js check
+{"time":"2026-12-14T00:37:04.992Z","service":"audit","command":"check","outcome":"ok","chains":0,"problems":[]}
+exit=0
+
+$ pnpm audit:checkpoint   (2026-12-13T21:37:05-03:00)
+$ node --env-file-if-exists=.env.platform db/dist/audit-cli.js checkpoint --directory .checkpoints
+{"time":"2026-12-14T00:37:05.394Z","service":"audit","command":"checkpoint","outcome":"confirmed","status":"confirmed","number":1}
+exit=0
+
+$ pnpm audit:verify   (2026-12-13T21:37:05-03:00)
+$ node --env-file-if-exists=.env.admin db/dist/audit-cli.js verify --directory .checkpoints
+{"time":"2026-12-14T00:37:05.778Z","service":"audit","command":"verify","outcome":"ok","chains":[],"unconfirmed":0,"problems":[]}
+exit=0
+== .checkpoints (solo nombres): 0000000001.json 

@@ -1,0 +1,30 @@
+# Repeticiones por identificador de operación en guard y access (pg_proc)
+guard.accept_invitation | SIN COMPROBACIÓN DE AUTORIZACIÓN ANTES
+guard.adjust_inventory | require_role antes
+guard.begin_account_operation | require_platform_admin antes
+guard.begin_invited_account | SIN COMPROBACIÓN DE AUTORIZACIÓN ANTES
+guard.change_member | require_role antes
+guard.close_support_grant | require_role antes
+guard.create_category | require_role antes
+guard.create_invitation | require_role antes
+guard.create_product | require_role antes
+guard.create_tenant | require_platform_admin antes
+guard.create_variant | require_role antes
+guard.decide_support | require_role antes
+guard.finish_account_operation | SIN COMPROBACIÓN DE AUTORIZACIÓN ANTES
+guard.request_support | require_platform_admin antes
+guard.revoke_invitation | require_role antes
+guard.set_category_state | require_role antes
+guard.set_inventory_availability | require_role antes
+guard.set_inventory_tracking | require_role antes
+guard.set_product_publication | require_role antes
+guard.set_product_state | require_role antes
+guard.set_tenant_state | require_platform_admin antes
+guard.set_tenant_visibility | require_role antes
+guard.set_user_state | require_platform_admin antes
+guard.set_variant_state | require_role antes
+guard.update_category | require_role antes
+guard.update_product | require_role antes
+guard.update_tenant | require_role antes
+guard.update_variant | require_role antes
+total: 28

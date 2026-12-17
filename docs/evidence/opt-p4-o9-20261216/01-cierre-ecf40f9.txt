@@ -1,0 +1,75 @@
+== pnpm preflight
+$ node scripts/preflight-closing.ts
+OK     Node                                      v26.15.0; exige v26.15.0
+OK     pnpm                                      12.29.0; exige 12.29.0
+OK     Git                                       limpio en 5c024fd
+OK     Docker                                    29.1.3; 8 CPU; 6936 MiB
+OK     Contenedores de prueba previos            ninguno
+OK     Contenedores ajenos en marcha             ninguno
+OK     Memoria disponible en la máquina virtual  6092 MiB; mínimo 2048
+OK     Reloj de la máquina virtual               0 retrocesos en 5 s (mayor 0 ms). Riesgo R-RELOJ aceptado: solo informa
+OK     Memoria libre del equipo                  8146 MiB
+OK     Puertos en TIME_WAIT                      0; máximo 4000. Si falla, espera unos minutos sin pruebas
+OK     Evento 4227 de Windows                    0 en los últimos 30 min (agotamiento de puertos)
+El entorno permite empezar el cierre.
+preflight=0
+2026-12-16 19:01:19 ref=ecf40f9 commit=ecf40f9658a29465361d0351ca051477dce2cd0d node=v26.15.0 pnpm=12.29.0 timing=no
+2026-12-16 19:01:19 arbol db/migrations 22fc8261adf35c1abfce8cb2ffff7366011b2f65
+2026-12-16 19:01:19 arbol db/admin 36bdc56717126fb1b7a827414d05e312ce38dba2
+2026-12-16 19:01:20 arbol db/src f55e327a66506fb1acaeaf5709f149b06289c24c
+2026-12-16 19:01:20 arbol apps 7e8439dc237d6b8052ac1090b5ee605c4db9f01d
+2026-12-16 19:01:20 arbol packages 3bb9f5f9de42cfed0350d58b42abdd09b0083ea4
+2026-12-16 19:01:20 arbol pnpm-lock.yaml c677d615ac844527bda6b2659c1cb741d61dc224
+2026-12-16 19:01:20 contenedores en marcha: 
+2026-12-16 19:01:21 == install
+2026-12-16 19:01:23 install exit=0 segundos=2
+2026-12-16 19:01:23 == check-windows
+2026-12-16 19:01:40 check-windows exit=0 segundos=17
+2026-12-16 19:01:40 == unit-json
+2026-12-16 19:01:48 unit-json exit=0 segundos=8
+2026-12-16 19:01:48 == test-db-1
+2026-12-16 19:05:27 test-db-1 exit=0 segundos=219
+2026-12-16 19:05:27 == test-db-2
+2026-12-16 19:09:07 test-db-2 exit=0 segundos=220
+2026-12-16 19:09:07 == defects
+2026-12-16 19:31:02 defects exit=0 segundos=1315
+2026-12-16 19:31:04 == test-audit
+2026-12-16 19:32:12 test-audit exit=0 segundos=68
+2026-12-16 19:32:12 == check-linux
+2026-12-16 19:33:02 check-linux exit=0 segundos=49
+2026-12-16 19:33:02 contenedores al final: saas-dev-pg18 deploy-api-1 deploy-ai-worker-1 deploy-web-1 deploy-db-1 deploy-ollama-1 
+2026-12-16 19:33:02 fin
+== check-windows
+ Test Files  11 passed (11)
+      Tests  111 passed | 6 skipped (117)
+   Duration  8.12s (tests 60%, import 33%, transform 7%, worker 1%)
+== unit-json
+ Test Files  11 passed (11)
+      Tests  111 passed | 6 skipped (117)
+   Duration  7.98s (tests 69%, import 29%, transform 2%, worker 1%)
+== test-db-1
+ Test Files  34 passed (34)
+      Tests  726 passed (726)
+   Duration  217.42s (tests 95%, import 5%)
+== test-db-2
+ Test Files  34 passed (34)
+      Tests  726 passed (726)
+   Duration  218.22s (tests 95%, import 5%)
+== test-audit
+ Test Files  17 passed (17)
+      Tests  182 passed (182)
+   Duration  66.75s (tests 84%, import 15%, transform 1%)
+== defects (su corrida base de db es la tercera pasada)
+296 casos clasificados; anclajes y clases correctos.
+Base db: pasa (34 archivos, 726 pruebas; 207 s); es la tercera pasada de test:db
+Base unit: pasa (1 archivos, 19 pruebas; 1 s)
+270/270 detectados por la prueba esperada.
+== check-linux
+Linux 6.18.58.1-microsoft-standard-WSL2 x86_64
+v26.15.0
+socket de Docker no montado
+ Test Files  11 passed (11)
+      Tests  117 passed (117)
+exit=0
+== reloj
+resumen 2026-12-16T22:32:39.602Z muestras=371906 retrocesos=126 mayor=763 ms deriva=-41719.8 ms

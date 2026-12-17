@@ -1,0 +1,53 @@
+# pnpm check en Linux: árbol de ead4e2e (git archive, sin .git), node:26.15.0-alpine, sin el socket de Docker, 2026-12-14T15:36:52Z
+# Red solo para la descarga autorizada por el usuario (igual que D-KIT-054, punto 4): pnpm@12.29.0 (packageManager) y las dependencias del lockfile tal como está. Sin apk ni git.
+Linux 6.18.58.1-microsoft-standard-WSL2 x86_64
+v26.15.0
+socket de Docker no montado
+12.29.0
+2e3f4d7a5c908c7a365ef23b0c9761b5ac3445f4aa5e563b9aeffcc1700b7438  pnpm-lock.yaml
+✓ Lockfile passes supply-chain policies
+· Lockfile is up to date, resolution step is skipped
+
+Done in 2m 21.1s using pnpm v12.29.0
+2e3f4d7a5c908c7a365ef23b0c9761b5ac3445f4aa5e563b9aeffcc1700b7438  pnpm-lock.yaml
+@oxlint+binding-linux-x64-musl@1.97.0
+@rolldown+binding-linux-x64-musl@1.4.0
+lightningcss-linux-x64-musl@1.33.0
+$ pnpm lint && pnpm build && pnpm typecheck && pnpm test
+$ oxlint --type-aware --deny-warnings
+Found 0 warnings and 0 errors.
+Finished in 2.2s on 159 files with 172 rules using 8 threads.
+$ tsc -b tsconfig.build.json
+$ tsc -p tsconfig.json
+$ vitest run
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/w[39m
+
+ [32m✓[39m packages/domain/test/permissions.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+ [32m✓[39m packages/db/test/types.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m packages/application/test/application.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 93[2mms[22m[39m
+ [32m✓[39m tests/boundaries.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 89[2mms[22m[39m
+ [32m✓[39m tests/local-target.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+ [32m✓[39m apps/worker/test/worker.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 231[2mms[22m[39m
+ [32m✓[39m apps/platform/test/config.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 25[2mms[22m[39m
+ [32m✓[39m apps/api/test/config.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 45[2mms[22m[39m
+ [32m✓[39m apps/api/test/app.test.ts [2m([22m[2m15 tests[22m[2m)[22m[33m 315[2mms[22m[39m
+ [32m✓[39m tests/processes.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 6502[2mms[22m[39m
+   [32m✓[39m procesos compilados [2m(10)[22m
+     [33m[2m✓[22m[39m api no arranca con configuración inválida ni muestra secretos[33m 902[2mms[22m[39m
+     [33m[2m✓[22m[39m worker no arranca con configuración inválida ni muestra secretos[33m 365[2mms[22m[39m
+     [33m[2m✓[22m[39m la API arranca sin base de datos: viva, pero no disponible[33m 855[2mms[22m[39m
+     [33m[2m✓[22m[39m la plataforma solo escucha en el propio equipo, y no arranca con la credencial de la API[33m 1407[2mms[22m[39m
+     [33m[2m✓[22m[39m api no arranca con las credenciales de la plataforma ni de soporte[33m 594[2mms[22m[39m
+     [33m[2m✓[22m[39m worker no arranca con las credenciales de la plataforma ni de soporte[33m 310[2mms[22m[39m
+     [33m[2m✓[22m[39m el worker arranca sin base de datos y lo informa[33m 305[2mms[22m[39m
+     [33m[2m✓[22m[39m api se cierra de forma ordenada con SIGTERM[33m 723[2mms[22m[39m
+     [33m[2m✓[22m[39m platform se cierra de forma ordenada con SIGTERM[33m 721[2mms[22m[39m
+     [33m[2m✓[22m[39m worker se cierra de forma ordenada con SIGTERM[33m 314[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m10 passed[39m[22m[90m (10)[39m
+[2m      Tests [22m [1m[32m109 passed[39m[22m[90m (109)[39m
+[2m   Start at [22m 15:40:39
+[2m   Duration [22m 6.88s[2m (tests 61%, import 25%, transform 13%, worker 1%)[22m
+
+exit=0

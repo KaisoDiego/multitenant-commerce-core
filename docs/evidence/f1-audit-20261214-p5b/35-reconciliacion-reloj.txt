@@ -1,0 +1,3 @@
+# Reconciliación y retroceso del reloj (p5b-clock.audit.test.ts)
+control | pendiente incluida en pending_account_operations(0)=true
+retroceso simulado de 700 ms | incluida al instante=false | incluida 1 s después=true

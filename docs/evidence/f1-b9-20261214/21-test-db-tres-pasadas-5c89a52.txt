@@ -1,0 +1,18 @@
+##### pasada 1
+$ vitest run --config vitest.db.config.ts
+ RUN  v5.1.2 C:/saas-cierre-f1-p5
+ Test Files  33 passed (33)
+      Tests  722 passed (722)
+   Duration  476.73s (tests 96%, import 4%)
+##### pasada 2
+$ vitest run --config vitest.db.config.ts
+ RUN  v5.1.2 C:/saas-cierre-f1-p5
+ Test Files  33 passed (33)
+      Tests  722 passed (722)
+   Duration  470.35s (tests 96%, import 4%)
+##### pasada 3
+$ vitest run --config vitest.db.config.ts
+ RUN  v5.1.2 C:/saas-cierre-f1-p5
+ Test Files  33 passed (33)
+      Tests  722 passed (722)
+   Duration  474.08s (tests 96%, import 3%)

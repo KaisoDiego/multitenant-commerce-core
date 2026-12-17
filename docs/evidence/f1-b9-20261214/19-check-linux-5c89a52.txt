@@ -1,0 +1,44 @@
+# pnpm check en copia limpia de 5c89a52, node:26.15.0-alpine, sin el socket de Docker, 2026-12-14
+# Espejo de Alpine: dl-cdn.alpinelinux.org por HTTP (apk verifica las firmas; el intento por HTTPS dio errores TLS). Dependencias descargadas con el lockfile tal como está (D-KIT-054, punto 4).
+
+Linux 6.18.58.1-microsoft-standard-WSL2 x86_64
+v26.15.0
+5c89a52 test(api): order account operations by their audit number
+socket de Docker no montado
+Done in 41.6s using pnpm v12.29.0
+$ pnpm lint && pnpm build && pnpm typecheck && pnpm test
+$ oxlint --type-aware --deny-warnings
+Found 0 warnings and 0 errors.
+Finished in 2.1s on 160 files with 172 rules using 8 threads.
+$ tsc -b tsconfig.build.json
+$ tsc -p tsconfig.json
+$ vitest run
+
+ RUN  v5.1.2 /w
+
+ ✓ packages/db/test/types.test.ts (1 test) 9ms
+ ✓ packages/domain/test/permissions.test.ts (2 tests) 17ms
+ ✓ packages/application/test/application.test.ts (5 tests) 74ms
+ ✓ tests/boundaries.test.ts (19 tests) 51ms
+ ✓ tests/local-target.test.ts (16 tests) 20ms
+ ✓ apps/worker/test/worker.test.ts (8 tests) 211ms
+ ✓ apps/api/test/config.test.ts (18 tests) 33ms
+ ✓ apps/platform/test/config.test.ts (15 tests) 22ms
+ ✓ apps/api/test/app.test.ts (15 tests) 278ms
+ ✓ tests/processes.test.ts (10 tests) 5983ms
+   ✓ procesos compilados (10)
+     ✓ api no arranca con configuración inválida ni muestra secretos 720ms
+     ✓ worker no arranca con configuración inválida ni muestra secretos 305ms
+     ✓ la API arranca sin base de datos: viva, pero no disponible 791ms
+     ✓ la plataforma solo escucha en el propio equipo, y no arranca con la credencial de la API 1298ms
+     ✓ api no arranca con las credenciales de la plataforma ni de soporte 569ms
+     ✓ el worker arranca sin base de datos y lo informa 303ms
+     ✓ api se cierra de forma ordenada con SIGTERM 727ms
+     ✓ platform se cierra de forma ordenada con SIGTERM 679ms
+     ✓ worker se cierra de forma ordenada con SIGTERM 314ms
+
+ Test Files  10 passed (10)
+      Tests  109 passed (109)
+   Start at  17:42:48
+   Duration  6.30s (tests 65%, import 23%, transform 11%, worker 1%)
+

@@ -1,0 +1,37 @@
+# node scripts/compare-test-reports.ts: línea base de P0 (main 5dfbd72) frente a P1 (e320a12)
+
+## vitest unit
+Antes:   10 archivos, 109 pruebas (106 aprobadas)
+Después: 10 archivos, 109 pruebas (106 aprobadas)
+Equivalentes: sin diferencias.
+exit=0
+
+## vitest test-db-1
+Antes:   33 archivos, 722 pruebas (722 aprobadas)
+Después: 33 archivos, 722 pruebas (722 aprobadas)
+Equivalentes: sin diferencias.
+exit=0
+
+## vitest test-db-2
+Antes:   33 archivos, 722 pruebas (722 aprobadas)
+Después: 33 archivos, 722 pruebas (722 aprobadas)
+Equivalentes: sin diferencias.
+exit=0
+
+## vitest test-db-3
+Antes:   33 archivos, 722 pruebas (722 aprobadas)
+Después: 33 archivos, 722 pruebas (722 aprobadas)
+Equivalentes: sin diferencias.
+exit=0
+
+## vitest test-audit
+Antes:   17 archivos, 182 pruebas (182 aprobadas)
+Después: 17 archivos, 182 pruebas (182 aprobadas)
+Equivalentes: sin diferencias.
+exit=0
+
+## defects
+Antes:   269/269 detectados (5dfbd7277a9481b4fe1105716c03b022bf78287f)
+Después: 269/269 detectados (e320a12643a29e5ecefd71f5a4b36c4fa477e012)
+Equivalentes: sin diferencias.
+exit=0

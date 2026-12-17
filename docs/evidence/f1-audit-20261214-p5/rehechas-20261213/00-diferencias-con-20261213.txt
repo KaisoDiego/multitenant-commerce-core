@@ -1,0 +1,10 @@
+ .../f1-audit-20261213/15-foraneas-intentos.txt     |   3 +-
+ .../f1-audit-20261213/16-rutas-manipulacion.txt    | 222 ++++++++++-----------
+ docs/evidence/f1-audit-20261213/18-revocacion.txt  |   6 +-
+ .../f1-audit-20261213/22-auditoria-inventario.txt  |   4 +-
+ .../f1-audit-20261213/23-corte-conexion-B4-08.txt  |   2 +-
+ .../f1-audit-20261213/catalogo/base-acl.txt        |   2 +-
+ .../f1-audit-20261213/catalogo/foraneas.txt        |   1 +
+ .../f1-audit-20261213/catalogo/funciones-guard.txt |  38 ++--
+ .../catalogo/privilegios-efectivos.txt             |  12 +-
+ 9 files changed, 146 insertions(+), 144 deletions(-)

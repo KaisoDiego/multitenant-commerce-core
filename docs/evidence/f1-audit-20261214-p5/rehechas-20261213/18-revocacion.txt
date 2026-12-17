@@ -1,0 +1,16 @@
+# Punto 9: revocación concurrente y repetición idempotente
+V1 | membresía | B=ok | A=GD003 | categoría=0 | auditoría=0 | después: entrada denegada, función GD003
+V1 | usuario | B=ok | A=GD003 | categoría=0 | auditoría=0 | después: entrada denegada, función GD003
+V1 | comercio | B=ok | A=GD003 | categoría=0 | auditoría=0 | después: entrada denegada, función GD003
+V2 | membresía | A esperaba en app.audit_chains (fila retenida por C) | B bloqueada por A=true | A=ok | B=ok | orden=A>B | categoría=1 | auditoría=1 | después: entrada denegada, función GD003
+V2 | usuario | A esperaba en app.audit_chains (fila retenida por C) | B bloqueada por A=true | A=ok | B=ok | orden=A>B | categoría=1 | auditoría=1 | después: entrada denegada, función GD003
+V2 | comercio | A esperaba en app.audit_chains (fila retenida por C) | B bloqueada por A=true | A=ok | B=ok | orden=A>B | categoría=1 | auditoría=1 | después: entrada denegada, función GD003
+repetición producto | membresía | resultado=DENIED | movimientos 2→2 | auditorías 1→1 | original intacto=true
+repetición clave del cliente | membresía | B=ok | resultado=GD003 | devuelto=undefined | movimientos 2→2 | auditorías 1→1 | original intacto=true
+repetición operación del servidor | membresía | B=ok | resultado=GD003 | devuelto=undefined | movimientos 2→2 | auditorías 1→1 | original intacto=true
+repetición producto | usuario | resultado=DENIED | movimientos 2→2 | auditorías 1→1 | original intacto=true
+repetición clave del cliente | usuario | B=ok | resultado=GD003 | devuelto=undefined | movimientos 2→2 | auditorías 1→1 | original intacto=true
+repetición operación del servidor | usuario | B=ok | resultado=GD003 | devuelto=undefined | movimientos 2→2 | auditorías 1→1 | original intacto=true
+repetición producto | comercio | resultado=DENIED | movimientos 2→2 | auditorías 1→1 | original intacto=true
+repetición clave del cliente | comercio | B=ok | resultado=GD003 | devuelto=undefined | movimientos 2→2 | auditorías 1→1 | original intacto=true
+repetición operación del servidor | comercio | B=ok | resultado=GD003 | devuelto=undefined | movimientos 2→2 | auditorías 1→1 | original intacto=true

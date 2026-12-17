@@ -1,0 +1,7 @@
+{
+  "name": "@saas/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": { "@saas/application": "workspace:*", "@saas/auth": "workspace:*", "@saas/contracts": "workspace:*", "@saas/db": "workspace:*", "@saas/domain": "workspace:*", "@saas/http": "workspace:*", "fastify": "5.12.8", "zod": "4.6.7" }
+}

@@ -1,0 +1,1052 @@
+{
+  "scriptSha256": "a3d8cfb2fafd260940042cf8e5ac651a89543ace6dc45d31d80720bb47fb91f3",
+  "functions": [
+    {
+      "signature": "guard.accept_invitation(p_token text, p_user uuid, p_email text, p_operation uuid, p_request uuid)",
+      "returns": "boolean",
+      "owner": "saas_guard",
+      "language": "plpgsql",
+      "volatility": "volatile",
+      "securityDefiner": true,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_app",
+        "saas_guard"
+      ],
+      "bodySha256": "4da2e24440675587a111922e2373b50f586bf95662b5e746ff4add9113674d39"
+    },
+    {
+      "signature": "guard.adjust_inventory(p_actor uuid, p_inventory uuid, p_kind text, p_quantity numeric, p_reason text, p_expected_version integer, p_client_key text, p_operation uuid, p_request uuid)",
+      "returns": "uuid",
+      "owner": "saas_guard",
+      "language": "plpgsql",
+      "volatility": "volatile",
+      "securityDefiner": true,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_app",
+        "saas_guard"
+      ],
+      "bodySha256": "fc9fcbd03acb2a2fd0f43e90b021a49ddab1d9ff2e8e8a213fae3e2eb46e78e6"
+    },
+    {
+      "signature": "guard.adjustment_hash(p_inventory uuid, p_kind text, p_quantity numeric, p_reason text, p_expected_version integer)",
+      "returns": "bytea",
+      "owner": "saas_guard",
+      "language": "sql",
+      "volatility": "immutable",
+      "securityDefiner": false,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_guard"
+      ],
+      "bodySha256": "0580552ee2fd8ca153cbf969872cdd0ef50c2094eaba56adfd1892e8c73ec975"
+    },
+    {
+      "signature": "guard.append_audit(p_tenant uuid, p_actor uuid, p_action text, p_object_type text, p_object uuid, p_result text, p_operation uuid, p_request uuid, p_reason text, p_context jsonb)",
+      "returns": "void",
+      "owner": "saas_guard",
+      "language": "plpgsql",
+      "volatility": "volatile",
+      "securityDefiner": false,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_guard"
+      ],
+      "bodySha256": "23b906f5fd9b5f2a17f7053328afb774e61af7c3709c8faaa4902cc94677fb4f"
+    },
+    {
+      "signature": "guard.audit_hash(p_record app.audit_logs)",
+      "returns": "bytea",
+      "owner": "saas_guard",
+      "language": "sql",
+      "volatility": "immutable",
+      "securityDefiner": false,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_guard"
+      ],
+      "bodySha256": "849edfec3f48461f2a59e5b08941f76c959edabe3a7e7065f7fb519ea1c084ed"
+    },
+    {
+      "signature": "guard.audit_operation(p_operation app.account_operations, p_result text)",
+      "returns": "void",
+      "owner": "saas_guard",
+      "language": "sql",
+      "volatility": "volatile",
+      "securityDefiner": false,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_guard"
+      ],
+      "bodySha256": "f217cd6111d22a0365350b13c91a57639df036d0ddf7de8b5c68f33085e1ca0d"
+    },
+    {
+      "signature": "guard.begin_account_operation(p_operation uuid, p_action text, p_user uuid, p_actor uuid, p_reason text, p_request uuid)",
+      "returns": "void",
+      "owner": "saas_guard",
+      "language": "plpgsql",
+      "volatility": "volatile",
+      "securityDefiner": true,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_app",
+        "saas_guard",
+        "saas_platform"
+      ],
+      "bodySha256": "64ad7c4412016de400c1cc3f50a47fba6ff4d8b663e6c11196a8a4eb180574ad"
+    },
+    {
+      "signature": "guard.begin_invited_account(p_token text, p_email text, p_operation uuid, p_user uuid, p_request uuid)",
+      "returns": "boolean",
+      "owner": "saas_guard",
+      "language": "plpgsql",
+      "volatility": "volatile",
+      "securityDefiner": true,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_app",
+        "saas_guard"
+      ],
+      "bodySha256": "7bcb53da8426adcb68654de41af617f1403411e23f1a335f1350fa6e13a19c31"
+    },
+    {
+      "signature": "guard.change_member(p_actor uuid, p_membership uuid, p_role text, p_status text, p_version integer, p_operation uuid, p_request uuid)",
+      "returns": "integer",
+      "owner": "saas_guard",
+      "language": "plpgsql",
+      "volatility": "volatile",
+      "securityDefiner": true,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_app",
+        "saas_guard"
+      ],
+      "bodySha256": "6c2b38d5ccf53ce7da293849cdf1aa9582af9eb8735581c797e4da34e57b48a5"
+    },
+    {
+      "signature": "guard.changed_fields(p_pairs jsonb)",
+      "returns": "jsonb",
+      "owner": "saas_guard",
+      "language": "sql",
+      "volatility": "immutable",
+      "securityDefiner": false,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_guard"
+      ],
+      "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "signature": "guard.close_support_access(p_access uuid, p_result text, p_rows integer, p_request uuid)",
+      "returns": "text",
+      "owner": "saas_guard",
+      "language": "plpgsql",
+      "volatility": "volatile",
+      "securityDefiner": true,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_guard",
+        "saas_platform"
+      ],
+      "bodySha256": "eb21c1cd2f79daaaacb5a74996837bdc5d25b945b9ce201e870d5c75654bc590"
+    },
+    {
+      "signature": "guard.close_support_grant(p_actor uuid, p_grant uuid, p_operation uuid, p_request uuid)",
+      "returns": "void",
+      "owner": "saas_guard",
+      "language": "plpgsql",
+      "volatility": "volatile",
+      "securityDefiner": true,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_app",
+        "saas_guard",
+        "saas_platform"
+      ],
+      "bodySha256": "7b1c545c0aec584f234a298f2bb7c56f1d8d2aa8bdaa673394ce70ba65563792"
+    },
+    {
+      "signature": "guard.confirm_checkpoint(p_number bigint, p_sha256 text)",
+      "returns": "void",
+      "owner": "saas_guard",
+      "language": "plpgsql",
+      "volatility": "volatile",
+      "securityDefiner": true,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_guard",
+        "saas_platform"
+      ],
+      "bodySha256": "bb78955d7354c39ebb30401f110c0abee8d0f4aaed8155ab1d6230c12fb6f8c1"
+    },
+    {
+      "signature": "guard.context_tenant()",
+      "returns": "uuid",
+      "owner": "saas_guard",
+      "language": "plpgsql",
+      "volatility": "volatile",
+      "securityDefiner": false,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_guard"
+      ],
+      "bodySha256": "012f5b5de47f6e1bb313569dae8a4fb0a1326e070274bb82b859a95a64c3d3f2"
+    },
+    {
+      "signature": "guard.create_category(p_actor uuid, p_name text, p_description text, p_display_order integer, p_operation uuid, p_request uuid)",
+      "returns": "uuid",
+      "owner": "saas_guard",
+      "language": "plpgsql",
+      "volatility": "volatile",
+      "securityDefiner": true,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_app",
+        "saas_guard"
+      ],
+      "bodySha256": "33cd49c3036161a627e8d49013584e2a6e165b81b50799394c57a696f9951399"
+    },
+    {
+      "signature": "guard.create_invitation(p_actor uuid, p_email text, p_role text, p_token_sha256 bytea, p_operation uuid, p_request uuid)",
+      "returns": "TABLE(invitation_id uuid, valid_until timestamp with time zone)",
+      "owner": "saas_guard",
+      "language": "plpgsql",
+      "volatility": "volatile",
+      "securityDefiner": true,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_app",
+        "saas_guard"
+      ],
+      "bodySha256": "60ab0cbd7a097a65d84de8577d4c02b49af64f3b20f8f6d467e514106dc7511c"
+    },
+    {
+      "signature": "guard.create_product(p_actor uuid, p_category uuid, p_name text, p_description text, p_sale_mode text, p_unit text, p_quantity_scale integer, p_quantity_step numeric, p_price numeric, p_sku text, p_operation uuid, p_request uuid)",
+      "returns": "uuid",
+      "owner": "saas_guard",
+      "language": "plpgsql",
+      "volatility": "volatile",
+      "securityDefiner": true,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_app",
+        "saas_guard"
+      ],
+      "bodySha256": "213d3b69dbbc919ac194543fdb137bfa89c0994b800329ad4cf4ac9462d8f45b"
+    },
+    {
+      "signature": "guard.create_tenant(p_actor uuid, p_name text, p_slug text, p_timezone text, p_currency text, p_owner uuid, p_reason text, p_operation uuid, p_request uuid)",
+      "returns": "uuid",
+      "owner": "saas_guard",
+      "language": "plpgsql",
+      "volatility": "volatile",
+      "securityDefiner": true,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_guard",
+        "saas_platform"
+      ],
+      "bodySha256": "debd99e722ac7626df7d6fe260eecae78806408289bccbddfb584e6e4e5388c0"
+    },
+    {
+      "signature": "guard.create_variant(p_actor uuid, p_product uuid, p_name text, p_unit text, p_quantity_scale integer, p_quantity_step numeric, p_price numeric, p_sku text, p_operation uuid, p_request uuid)",
+      "returns": "uuid",
+      "owner": "saas_guard",
+      "language": "plpgsql",
+      "volatility": "volatile",
+      "securityDefiner": true,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_app",
+        "saas_guard"
+      ],
+      "bodySha256": "b547431a269c501259a990db677e3f8cedf029e5e8766c27f211b189012996d3"
+    },
+    {
+      "signature": "guard.decide_support(p_actor uuid, p_grant uuid, p_decision text, p_operation uuid, p_request uuid)",
+      "returns": "void",
+      "owner": "saas_guard",
+      "language": "plpgsql",
+      "volatility": "volatile",
+      "securityDefiner": true,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_app",
+        "saas_guard"
+      ],
+      "bodySha256": "b4546389cab76c2d3850e96c4aba15da9b388a0c293c9f0d5373d350b493cdd2"
+    },
+    {
+      "signature": "guard.earlier_result(p_tenant uuid, p_actor uuid, p_operation uuid, p_action text)",
+      "returns": "app.audit_logs",
+      "owner": "saas_guard",
+      "language": "sql",
+      "volatility": "stable",
+      "securityDefiner": false,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_guard"
+      ],
+      "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "signature": "guard.end_support_grant(p_tenant uuid, p_grant uuid, p_actor uuid, p_operation uuid, p_request uuid, p_cause text)",
+      "returns": "void",
+      "owner": "saas_guard",
+      "language": "sql",
+      "volatility": "volatile",
+      "securityDefiner": false,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_guard"
+      ],
+      "bodySha256": "6e91e41667e4739a1c711ad29f9f7620999086a7faf734b89d2b4cde79f54dd7"
+    },
+    {
+      "signature": "guard.finish_account_operation(p_operation uuid, p_result text)",
+      "returns": "text",
+      "owner": "saas_guard",
+      "language": "plpgsql",
+      "volatility": "volatile",
+      "securityDefiner": true,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_app",
+        "saas_guard",
+        "saas_platform"
+      ],
+      "bodySha256": "aad989b84e9d8d4e452023fbd781b53e845be51a7f8646c9b6ec823f043a9d56"
+    },
+    {
+      "signature": "guard.genesis_hash(p_chain uuid)",
+      "returns": "bytea",
+      "owner": "saas_guard",
+      "language": "sql",
+      "volatility": "immutable",
+      "securityDefiner": false,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_guard"
+      ],
+      "bodySha256": "d6e3e63e69e9e3194de1f8f21fca57c035bcb31ba95d99dd2d6eb727c247ad23"
+    },
+    {
+      "signature": "guard.hash_fields(VARIADIC p_fields text[])",
+      "returns": "bytea",
+      "owner": "saas_guard",
+      "language": "sql",
+      "volatility": "immutable",
+      "securityDefiner": false,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_guard"
+      ],
+      "bodySha256": "2718a97d6aa3d81134384065a6dc6d497ca04c091ebd2b0ab609cf147dd77add"
+    },
+    {
+      "signature": "guard.inventory_discrepancies()",
+      "returns": "TABLE(tenant_id uuid, inventory_id uuid, kind text, version integer, detail text)",
+      "owner": "saas_guard",
+      "language": "plpgsql",
+      "volatility": "stable",
+      "securityDefiner": true,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_guard"
+      ],
+      "bodySha256": "34b02ae31e7cf0c1a543125f011b26ec20c9f2506d997e6533371f623680a7be"
+    },
+    {
+      "signature": "guard.is_available_owner(p_tenant uuid, p_user uuid)",
+      "returns": "boolean",
+      "owner": "saas_guard",
+      "language": "sql",
+      "volatility": "volatile",
+      "securityDefiner": false,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_guard"
+      ],
+      "bodySha256": "23a43ad5d484bee34209711be244b731a10ffdbfc804c9fa8c0beaef118df465"
+    },
+    {
+      "signature": "guard.lock_for_member(p_actor uuid, p_membership uuid)",
+      "returns": "uuid",
+      "owner": "saas_guard",
+      "language": "plpgsql",
+      "volatility": "volatile",
+      "securityDefiner": false,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_guard"
+      ],
+      "bodySha256": "bb2672ae531d0059b8144cbc30aa1d7aa99725273b4f76c23170980b01f83c8b"
+    },
+    {
+      "signature": "guard.lock_inventory(p_tenant uuid, p_inventory uuid)",
+      "returns": "app.inventory",
+      "owner": "saas_guard",
+      "language": "plpgsql",
+      "volatility": "volatile",
+      "securityDefiner": false,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_guard"
+      ],
+      "bodySha256": "fcfad35c632db54811bc7f3890d790daf0cc94f28cdf9b6f2d2e53804911af82"
+    },
+    {
+      "signature": "guard.lock_users(p_actor uuid, p_affected uuid)",
+      "returns": "void",
+      "owner": "saas_guard",
+      "language": "plpgsql",
+      "volatility": "volatile",
+      "securityDefiner": false,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_guard"
+      ],
+      "bodySha256": "61b849b516e0d3590d4043c3b0850c5369a4291e69e93eee102193b229ae102f"
+    },
+    {
+      "signature": "guard.normalized(p_text text)",
+      "returns": "text",
+      "owner": "saas_guard",
+      "language": "sql",
+      "volatility": "immutable",
+      "securityDefiner": false,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_guard"
+      ],
+      "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "signature": "guard.open_support_access(p_actor uuid, p_grant uuid, p_scope text, p_access uuid, p_reader_pid integer, p_reader_started text, p_request uuid)",
+      "returns": "void",
+      "owner": "saas_guard",
+      "language": "plpgsql",
+      "volatility": "volatile",
+      "securityDefiner": true,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_guard",
+        "saas_platform"
+      ],
+      "bodySha256": "8b5310317905b042bd10054940fe8281235c06d189b6e6dae3ebfd6b351678da"
+    },
+    {
+      "signature": "guard.own_support_grants(p_actor uuid)",
+      "returns": "TABLE(grant_id uuid, tenant_id uuid, reason text, scopes text[], duration_minutes integer, status text, created_at timestamp with time zone, valid_until timestamp with time zone)",
+      "owner": "saas_guard",
+      "language": "sql",
+      "volatility": "volatile",
+      "securityDefiner": true,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_guard",
+        "saas_platform"
+      ],
+      "bodySha256": "530a65563b6e639d87c622a496f1dbcadc7aeceb75eb9b1ca0170c4c654827de"
+    },
+    {
+      "signature": "guard.pending_account_operations(p_older_than_seconds integer)",
+      "returns": "TABLE(operation_id uuid, action text, user_id uuid, replaces uuid)",
+      "owner": "saas_guard",
+      "language": "sql",
+      "volatility": "volatile",
+      "securityDefiner": true,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_app",
+        "saas_guard",
+        "saas_platform"
+      ],
+      "bodySha256": "9b06728905bdccec6462c729520303815bdd0ea3e78636d5946683f1b31d320f"
+    },
+    {
+      "signature": "guard.pending_support_accesses()",
+      "returns": "TABLE(access_id uuid)",
+      "owner": "saas_guard",
+      "language": "sql",
+      "volatility": "volatile",
+      "securityDefiner": true,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_guard",
+        "saas_platform"
+      ],
+      "bodySha256": "ec816fe1a7ef2001330a9f6485f5e3263f98d5f539d892729403ffbdedd1da32"
+    },
+    {
+      "signature": "guard.prepare_checkpoint()",
+      "returns": "TABLE(checkpoint_number bigint, content text, sha256 text, prepared_at timestamp with time zone, problem_chain uuid, problem_number bigint, problem text)",
+      "owner": "saas_guard",
+      "language": "plpgsql",
+      "volatility": "volatile",
+      "securityDefiner": true,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_guard",
+        "saas_platform"
+      ],
+      "bodySha256": "86d1176a15bc90e0fd6e722336a48cc5affc32ad6284e8bca920c78ab2fe213e"
+    },
+    {
+      "signature": "guard.preview_invitation(p_token text)",
+      "returns": "TABLE(tenant_name text, role text, valid_until timestamp with time zone)",
+      "owner": "saas_guard",
+      "language": "sql",
+      "volatility": "volatile",
+      "securityDefiner": true,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_app",
+        "saas_guard"
+      ],
+      "bodySha256": "b03c287d6790d2e8f4eca4f6b94dbd3efa8b4f9fc344d2d4753897ed065a2291"
+    },
+    {
+      "signature": "guard.raise_catalog_error(p_state text, p_constraint text)",
+      "returns": "void",
+      "owner": "saas_guard",
+      "language": "plpgsql",
+      "volatility": "volatile",
+      "securityDefiner": false,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_guard"
+      ],
+      "bodySha256": "c99ad3b35abdffa1f641442755282fee1d75dd3c2dbc6612abc0d6547577efde"
+    },
+    {
+      "signature": "guard.raise_inventory_error()",
+      "returns": "void",
+      "owner": "saas_guard",
+      "language": "plpgsql",
+      "volatility": "volatile",
+      "securityDefiner": false,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_guard"
+      ],
+      "bodySha256": "f06920f3baf67f5e6a2238657b606516670bcb20f82642d9de4243241694f26a"
+    },
+    {
+      "signature": "guard.record_denial(p_user uuid, p_tenant uuid, p_cause text, p_request uuid)",
+      "returns": "boolean",
+      "owner": "saas_guard",
+      "language": "plpgsql",
+      "volatility": "volatile",
+      "securityDefiner": true,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_app",
+        "saas_guard"
+      ],
+      "bodySha256": "b153d58fca4f2242c33f200490bc92a2211e1b630a742567def93eac8dc39ae4"
+    },
+    {
+      "signature": "guard.reference_category(p_tenant uuid, p_category uuid)",
+      "returns": "void",
+      "owner": "saas_guard",
+      "language": "plpgsql",
+      "volatility": "volatile",
+      "securityDefiner": false,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_guard"
+      ],
+      "bodySha256": "551727110816a6620b07270ee003b8ed2e34c7ed0c011c45e52d13d32df1988d"
+    },
+    {
+      "signature": "guard.reference_product(p_tenant uuid, p_product uuid)",
+      "returns": "text",
+      "owner": "saas_guard",
+      "language": "plpgsql",
+      "volatility": "volatile",
+      "securityDefiner": false,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_guard"
+      ],
+      "bodySha256": "fdca19938a9a8be75ae768119062f9542e4652b8f109282a1cb943b8b74f3d33"
+    },
+    {
+      "signature": "guard.request_support(p_actor uuid, p_tenant uuid, p_scopes text[], p_minutes integer, p_reason text, p_operation uuid, p_request uuid)",
+      "returns": "uuid",
+      "owner": "saas_guard",
+      "language": "plpgsql",
+      "volatility": "volatile",
+      "securityDefiner": true,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_guard",
+        "saas_platform"
+      ],
+      "bodySha256": "126c8b8405b8b5f516025c11a4afe436791d7ef854466be69ed50770dc466b2c"
+    },
+    {
+      "signature": "guard.require_platform_admin(p_actor uuid)",
+      "returns": "void",
+      "owner": "saas_guard",
+      "language": "plpgsql",
+      "volatility": "volatile",
+      "securityDefiner": false,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_guard"
+      ],
+      "bodySha256": "8b9b3ddc41f5c2a639cf050dd62db39d0f747e12a51de483ed22d2d54a593ae6"
+    },
+    {
+      "signature": "guard.require_read_committed()",
+      "returns": "void",
+      "owner": "saas_guard",
+      "language": "plpgsql",
+      "volatility": "volatile",
+      "securityDefiner": false,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_guard"
+      ],
+      "bodySha256": "f4999d395e3080ba2025add9a5e04d976d3c66043ee539a8c5046008811761f7"
+    },
+    {
+      "signature": "guard.require_reason(p_reason text)",
+      "returns": "void",
+      "owner": "saas_guard",
+      "language": "plpgsql",
+      "volatility": "immutable",
+      "securityDefiner": false,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_guard"
+      ],
+      "bodySha256": "923a3c05e571efec406d0b1df3cdf14cc9e6c814d0dfb6938e69fe59202bff2c"
+    },
+    {
+      "signature": "guard.require_role(p_tenant uuid, p_actor uuid, p_roles text[])",
+      "returns": "void",
+      "owner": "saas_guard",
+      "language": "plpgsql",
+      "volatility": "volatile",
+      "securityDefiner": false,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_guard"
+      ],
+      "bodySha256": "1764aa67f26ee54e29cb858e38196972c75a95193440e0583da0c0869f750c11"
+    },
+    {
+      "signature": "guard.revoke_invitation(p_actor uuid, p_invitation uuid, p_operation uuid, p_request uuid)",
+      "returns": "void",
+      "owner": "saas_guard",
+      "language": "plpgsql",
+      "volatility": "volatile",
+      "securityDefiner": true,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_app",
+        "saas_guard"
+      ],
+      "bodySha256": "4280ff1b6033eb446ed0d78e274f9765ff7430d0939ffadc2954c06193fb3e17"
+    },
+    {
+      "signature": "guard.set_category_state(p_actor uuid, p_category uuid, p_status text, p_version integer, p_operation uuid, p_request uuid)",
+      "returns": "integer",
+      "owner": "saas_guard",
+      "language": "plpgsql",
+      "volatility": "volatile",
+      "securityDefiner": true,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_app",
+        "saas_guard"
+      ],
+      "bodySha256": "0a5d982a9ec187feae2fad9cdd7023272a7cdd462654d567c0e6119938f461c6"
+    },
+    {
+      "signature": "guard.set_inventory_availability(p_actor uuid, p_inventory uuid, p_is_available boolean, p_version integer, p_operation uuid, p_request uuid)",
+      "returns": "integer",
+      "owner": "saas_guard",
+      "language": "plpgsql",
+      "volatility": "volatile",
+      "securityDefiner": true,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_app",
+        "saas_guard"
+      ],
+      "bodySha256": "b7edb07a601bd08a109ac34ab35cfbb90bcf118448d074abfa65a24915b71ce4"
+    },
+    {
+      "signature": "guard.set_inventory_tracking(p_actor uuid, p_inventory uuid, p_mode text, p_quantity numeric, p_is_available boolean, p_version integer, p_operation uuid, p_request uuid)",
+      "returns": "integer",
+      "owner": "saas_guard",
+      "language": "plpgsql",
+      "volatility": "volatile",
+      "securityDefiner": true,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_app",
+        "saas_guard"
+      ],
+      "bodySha256": "d089e9e7ba50503b57a27707a234f714bbf29e8523e3c0f8fa25f6bac3eda437"
+    },
+    {
+      "signature": "guard.set_platform_admin(p_user uuid, p_active boolean, p_reason text, p_operation uuid)",
+      "returns": "void",
+      "owner": "saas_guard",
+      "language": "plpgsql",
+      "volatility": "volatile",
+      "securityDefiner": true,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_guard"
+      ],
+      "bodySha256": "38d0bfd4ddcea07c5abd71f26cec145152b788c408c31a3cc5bef9912188e4e9"
+    },
+    {
+      "signature": "guard.set_product_publication(p_actor uuid, p_product uuid, p_published boolean, p_version integer, p_operation uuid, p_request uuid)",
+      "returns": "integer",
+      "owner": "saas_guard",
+      "language": "plpgsql",
+      "volatility": "volatile",
+      "securityDefiner": true,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_app",
+        "saas_guard"
+      ],
+      "bodySha256": "16cebe72a4b25824fa3bc96b41b4311e9f8a0af247baabb572e67bfd02b4ace8"
+    },
+    {
+      "signature": "guard.set_product_state(p_actor uuid, p_product uuid, p_status text, p_version integer, p_operation uuid, p_request uuid)",
+      "returns": "integer",
+      "owner": "saas_guard",
+      "language": "plpgsql",
+      "volatility": "volatile",
+      "securityDefiner": true,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_app",
+        "saas_guard"
+      ],
+      "bodySha256": "9dfe79b8b41ea2f6058637468dc24a2642b23db4e76971c8152e97ff84d40dab"
+    },
+    {
+      "signature": "guard.set_sku(p_tenant uuid, p_product uuid, p_variant uuid, p_sku text)",
+      "returns": "boolean",
+      "owner": "saas_guard",
+      "language": "plpgsql",
+      "volatility": "volatile",
+      "securityDefiner": false,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_guard"
+      ],
+      "bodySha256": "8da0915d2c46437baa83d328f44f5e1d4ef24a84d0b5413f035691878f6591f8"
+    },
+    {
+      "signature": "guard.set_tenant_state(p_actor uuid, p_tenant uuid, p_status text, p_reason text, p_operation uuid, p_request uuid)",
+      "returns": "void",
+      "owner": "saas_guard",
+      "language": "plpgsql",
+      "volatility": "volatile",
+      "securityDefiner": true,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_guard",
+        "saas_platform"
+      ],
+      "bodySha256": "e11600a2b09af6820c557a1e84c7824a11c6c9680edee2cf5d0a4c0676c83584"
+    },
+    {
+      "signature": "guard.set_tenant_visibility(p_actor uuid, p_is_public boolean, p_version integer, p_operation uuid, p_request uuid)",
+      "returns": "integer",
+      "owner": "saas_guard",
+      "language": "plpgsql",
+      "volatility": "volatile",
+      "securityDefiner": true,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_app",
+        "saas_guard"
+      ],
+      "bodySha256": "9e6680030ee2ddce2cfac42c0d3e4b708d43068cf94ca667d3abe59c9be6e3a8"
+    },
+    {
+      "signature": "guard.set_user_state(p_operation uuid, p_user uuid, p_status text, p_actor uuid, p_reason text, p_request uuid)",
+      "returns": "TABLE(operation_id uuid, replaced uuid, tenants_without_owner uuid[])",
+      "owner": "saas_guard",
+      "language": "plpgsql",
+      "volatility": "volatile",
+      "securityDefiner": true,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_guard",
+        "saas_platform"
+      ],
+      "bodySha256": "f13cb01b771ee85e05fdf08cecdac6d921905bbcf7ef4d363a0537d5270e5b6a"
+    },
+    {
+      "signature": "guard.set_variant_state(p_actor uuid, p_product uuid, p_variant uuid, p_status text, p_version integer, p_operation uuid, p_request uuid)",
+      "returns": "integer",
+      "owner": "saas_guard",
+      "language": "plpgsql",
+      "volatility": "volatile",
+      "securityDefiner": true,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_app",
+        "saas_guard"
+      ],
+      "bodySha256": "d4b7f7bad520e132e94f5c17f96df456b37e114d01d0fa94d8478d8cdaa8a44f"
+    },
+    {
+      "signature": "guard.update_category(p_actor uuid, p_category uuid, p_name text, p_description text, p_display_order integer, p_version integer, p_operation uuid, p_request uuid)",
+      "returns": "integer",
+      "owner": "saas_guard",
+      "language": "plpgsql",
+      "volatility": "volatile",
+      "securityDefiner": true,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_app",
+        "saas_guard"
+      ],
+      "bodySha256": "aeba29abe1a9cb7d872a487e465a8a787c04a6bc01d8203d58f0db80ebc1b48c"
+    },
+    {
+      "signature": "guard.update_product(p_actor uuid, p_product uuid, p_sale_mode text, p_category uuid, p_name text, p_description text, p_unit text, p_quantity_scale integer, p_quantity_step numeric, p_price numeric, p_sku text, p_version integer, p_operation uuid, p_request uuid)",
+      "returns": "integer",
+      "owner": "saas_guard",
+      "language": "plpgsql",
+      "volatility": "volatile",
+      "securityDefiner": true,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_app",
+        "saas_guard"
+      ],
+      "bodySha256": "e82190f4cf2da8184d8e94908a8dd1b716274fb3be879fb03df6af6ac07a4b50"
+    },
+    {
+      "signature": "guard.update_tenant(p_actor uuid, p_name text, p_timezone text, p_version integer, p_operation uuid, p_request uuid)",
+      "returns": "integer",
+      "owner": "saas_guard",
+      "language": "plpgsql",
+      "volatility": "volatile",
+      "securityDefiner": true,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_app",
+        "saas_guard"
+      ],
+      "bodySha256": "18c09efe6c7600dc529a812ca5c6488071dcfd94a86f2a8516fb3c529c8e175e"
+    },
+    {
+      "signature": "guard.update_variant(p_actor uuid, p_product uuid, p_variant uuid, p_name text, p_unit text, p_quantity_scale integer, p_quantity_step numeric, p_price numeric, p_sku text, p_version integer, p_operation uuid, p_request uuid)",
+      "returns": "integer",
+      "owner": "saas_guard",
+      "language": "plpgsql",
+      "volatility": "volatile",
+      "securityDefiner": true,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_app",
+        "saas_guard"
+      ],
+      "bodySha256": "3d7ddcaf9e30ed7a590de8d20f8e3c0787663db403188ad762eca426b3b3a2ac"
+    },
+    {
+      "signature": "guard.usable_invitation(p_token text)",
+      "returns": "TABLE(tenant_id uuid, id uuid, email text, role text, expires_at timestamp with time zone, tenant_name text)",
+      "owner": "saas_guard",
+      "language": "sql",
+      "volatility": "volatile",
+      "securityDefiner": false,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_guard"
+      ],
+      "bodySha256": "1a3571326bd3021e188afc2f30795627bb4c947da8948dccea75476206f4fe61"
+    },
+    {
+      "signature": "guard.valid_quantity(p_quantity numeric, p_scale smallint)",
+      "returns": "boolean",
+      "owner": "saas_guard",
+      "language": "sql",
+      "volatility": "immutable",
+      "securityDefiner": false,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_guard"
+      ],
+      "bodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "signature": "guard.verify_chains(p_full boolean)",
+      "returns": "TABLE(chain_id uuid, last_number bigint, last_hash text, in_doubt boolean, problem_number bigint, problem text)",
+      "owner": "saas_guard",
+      "language": "plpgsql",
+      "volatility": "volatile",
+      "securityDefiner": true,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_guard",
+        "saas_platform"
+      ],
+      "bodySha256": "46d59fc23f2a9c2c7593d1f1d566247fda294f172190ef7382dcddbd1edc6114"
+    },
+    {
+      "signature": "guard.write_record(p_chain app.audit_chains, p_record app.audit_logs)",
+      "returns": "app.audit_chains",
+      "owner": "saas_guard",
+      "language": "plpgsql",
+      "volatility": "volatile",
+      "securityDefiner": false,
+      "config": [
+        "search_path=pg_catalog, pg_temp"
+      ],
+      "execute": [
+        "saas_guard"
+      ],
+      "bodySha256": "54759a67fa20b96d0b9c69b13f6d14bc8952ead74a88cb3e687e6ae316dde65a"
+    }
+  ]
+}

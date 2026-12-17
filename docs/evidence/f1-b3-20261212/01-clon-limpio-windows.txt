@@ -1,0 +1,18 @@
+# Windows, clon limpio de f82ccc9, node v26.15.0, pnpm 12.29.0
+
+Done in 2.4s using pnpm v12.29.0
+$ pnpm lint && pnpm build && pnpm typecheck && pnpm test
+$ oxlint --type-aware --deny-warnings
+$ tsc -b tsconfig.build.json
+$ tsc -p tsconfig.json
+$ vitest run
+
+ RUN  v5.1.2 <clon temporal>
+
+
+ Test Files  6 passed (6)
+      Tests  37 passed | 2 skipped (39)
+   Start at  04:48:46
+   Duration  2.86s (tests 67%, import 24%, transform 7%, worker 1%)
+
+codigo 0

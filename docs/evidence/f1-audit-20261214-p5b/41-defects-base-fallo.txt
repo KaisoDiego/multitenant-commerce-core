@@ -1,0 +1,30 @@
+# Extracto de .defects/current/baseline-db.log (corrida base de pnpm defects, 5c89a52): solo el fallo
+     × A3: cada persona ve solo lo suyo, con el estado real, y nada si ya no es administradora 40ms
+ FAIL  db/test/support-access.test.ts > B6-15 y B6-44 nadie reúne pedir, aprobar y leer > A3: cada persona ve solo lo suyo, con el estado real, y nada si ya no es administradora
+AssertionError: expected { …(2) } to deeply equal { …(2) }
+
+- Expected
++ Received
+
+  {
+-   "grant_id": "e0dad3e3-de61-425d-88c5-05a5e133be29",
+-   "status": "approved",
++   "grant_id": "cd2044e0-7650-4429-a447-63d423071145",
++   "status": "closed",
+  }
+
+ ❯ db/test/support-access.test.ts:302:36
+    300|     const mine = async (user: string) =>
+    301|       (await db.shared("saas_platform").query<{ grant_id: string; stat…
+    302|     expect((await mine(admin))[0]).toEqual({ grant_id: grant, status: …
+       |                                    ^
+    303|     await age(grant, "2 hours");
+    304|     expect((await mine(admin)).find((g) => g.grant_id === grant)).toEq…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 30 passed (31)
+      Tests  1 failed | 710 passed (711)
+   Start at  17:42:26
+   Duration  465.24s (tests 96%, import 3%)

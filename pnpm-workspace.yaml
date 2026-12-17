@@ -1,0 +1,9 @@
+# spikes/ queda fuera: son pruebas desechables con su propia raíz.
+packages:
+  - apps/*
+  - packages/*
+  - db
+engineStrict: true
+# Rechaza versiones publicadas hace menos de 24 h en lugar de exceptuarlas.
+minimumReleaseAge: 1440
+minimumReleaseAgeStrict: true

@@ -1,0 +1,24 @@
+# Retrocesos de la hora entre dos conexiones a PostgreSQL 18 en Docker Desktop, 2026-12-12
+# Conexión A lee now(); a continuación, la B lee clock_timestamp(). Solo lecturas, base local.
+
+Medición 1, 60 s: { muestras: 39173, retrocesos: 2, peor_microsegundos: 28851276 }
+Medición 2, 60 s: { muestras: 43053, retrocesos: 0, peor_microsegundos: 0 }
+
+Script:
+
+import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { parseEnv } from "node:util";
+const { Client } = createRequire("C:/saas-comercios/packages/db/package.json")("pg");
+const url = parseEnv(readFileSync(".env.admin", "utf8")).ADMIN_DATABASE_URL;
+const [a, b] = [new Client({ connectionString: url }), new Client({ connectionString: url })];
+await a.connect(); await b.connect();
+let back = 0, worst = 0;
+const end = Date.now() + 60_000; let n = 0;
+while (Date.now() < end) {
+  const t = (await a.query("select extract(epoch from now())::float8 * 1e6 t")).rows[0].t;
+  const u = (await b.query("select extract(epoch from clock_timestamp())::float8 * 1e6 u")).rows[0].u;
+  n++; if (u < t) { back++; worst = Math.max(worst, t - u); }
+}
+console.log({ muestras: n, retrocesos: back, peor_microsegundos: Math.round(worst) });
+await a.end(); await b.end();

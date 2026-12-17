@@ -1,0 +1,167 @@
+// Punto 1, parte local: dos comercios en la base aislada, por la vía documentada en LOCAL_DEVELOPMENT.md.
+// Uso: node local-two-tenants.mjs <raíz del repo>. No escribe contraseñas, secretos ni cookies en la salida.
+import { spawn, execFileSync } from "node:child_process";
+import { createHmac } from "node:crypto";
+
+const ROOT = process.argv[2];
+const API = "http://127.0.0.1:3000";
+const PLATFORM = "http://127.0.0.1:3100";
+const API_ORIGIN = "http://localhost:5173";
+const PLATFORM_ORIGIN = "http://localhost:3100";
+const out = (...a) => console.log(...a);
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+function pnpm(args) {
+  // shell: el pnpm portable es un .cmd en Windows. Los argumentos son constantes de este script.
+  return execFileSync("pnpm " + args.map((a) => `"${a}"`).join(" "), { cwd: ROOT, encoding: "utf8", shell: true, stdio: ["ignore", "pipe", "pipe"] });
+}
+
+function createAccount(email, name) {
+  const stdout = pnpm(["auth:account", "create", "--email", email, "--name", name]);
+  const lines = stdout.split("\n").map((l) => l.trim()).filter((l) => l !== "" && !l.startsWith("$") && !l.startsWith("{"));
+  const password = lines.at(-1);
+  if (!password) throw new Error(`sin contraseña para ${email}`);
+  out(`cuenta creada: ${email} (contraseña recibida, no se muestra)`);
+  return { email, password };
+}
+
+function start(script) {
+  const child = spawn(`pnpm ${script}`, { cwd: ROOT, shell: true, stdio: ["ignore", "pipe", "pipe"] });
+  let log = "";
+  child.stdout.on("data", (d) => { log += d; });
+  child.stderr.on("data", (d) => { log += d; });
+  return { child, log: () => log };
+}
+
+async function waitReady(base, path) {
+  for (let i = 0; i < 60; i++) {
+    try { const r = await fetch(base + path); if (r.status < 500) return; } catch { /* aún no */ }
+    await sleep(500);
+  }
+  throw new Error(`${base} no arrancó`);
+}
+
+class Client {
+  static last = 0;
+  constructor(base, origin) { this.base = base; this.origin = origin; this.jar = new Map(); }
+  async send(method, path, body) {
+    // Límite por IP de Better Auth en la entrada y el segundo factor: una petición cada 11 s desde 127.0.0.1.
+    if (/\/(sign-in|second-factor)$/.test(path)) {
+      const wait = Client.last + 11_000 - Date.now();
+      if (wait > 0) await sleep(wait);
+      Client.last = Date.now();
+    }
+    const headers = { origin: this.origin, "user-agent": "auditoria-f1" };
+    if (body !== undefined) headers["content-type"] = "application/json";
+    if (this.jar.size) headers.cookie = [...this.jar].map(([k, v]) => `${k}=${v}`).join("; ");
+    const r = await fetch(this.base + path, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) });
+    for (const c of r.headers.getSetCookie()) {
+      const pair = c.split(";")[0]; const at = pair.indexOf("=");
+      if (/max-age=0/i.test(c)) this.jar.delete(pair.slice(0, at)); else this.jar.set(pair.slice(0, at), pair.slice(at + 1));
+    }
+    const text = await r.text();
+    let json; try { json = text ? JSON.parse(text) : undefined; } catch { json = undefined; }
+    return { status: r.status, json, code: json?.code };
+  }
+}
+
+function totp(secret, step = 0) {
+  const counter = Buffer.alloc(8);
+  counter.writeBigUInt64BE(BigInt(Math.floor(Date.now() / 30_000) + step));
+  const h = createHmac("sha1", secret).update(counter).digest();
+  const o = h.at(-1) & 15;
+  return String((h.readUInt32BE(o) & 0x7fffffff) % 1_000_000).padStart(6, "0");
+}
+function secretOf(uri) {
+  const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+  const bits = new URL(uri).searchParams.get("secret").split("").map((c) => alphabet.indexOf(c).toString(2).padStart(5, "0")).join("");
+  return Buffer.from(bits.match(/.{8}/g).map((b) => Number.parseInt(b, 2)));
+}
+/** Un código por ventana de 30 s: espera a la siguiente para no repetir uno ya usado. */
+const used = new Map();
+async function freshCode(secret, who) {
+  for (;;) {
+    const window = Math.floor(Date.now() / 30_000);
+    if (used.get(who) !== window) { used.set(who, window); return totp(secret); }
+    await sleep(1_000);
+  }
+}
+
+const expect = (label, r, status) => {
+  const ok = r.status === status;
+  out(`${ok ? "OK " : "ERR"} ${label}: ${r.status}${r.code ? " " + r.code : ""}${ok ? "" : " (esperado " + status + ")"}`);
+  if (!ok) process.exitCode = 1;
+  return r;
+};
+
+const stamp = Date.now().toString(36);
+const people = {
+  admin: createAccount(`admin-${stamp}@auditoria.invalid`, "Administración Auditoría"),
+  ownerA: createAccount(`owner-a-${stamp}@auditoria.invalid`, "Dueño A Auditoría"),
+  ownerB: createAccount(`owner-b-${stamp}@auditoria.invalid`, "Dueño B Auditoría"),
+};
+
+const api = start("start:api");
+const procs = [api];
+try {
+  await waitReady(API, "/health/live");
+  out("API lista");
+  // Segundo factor de cada cuenta, a través de la API (LOCAL_DEVELOPMENT.md, «Plataforma y soporte», paso 1).
+  for (const [who, p] of Object.entries(people)) {
+    const c = new Client(API, API_ORIGIN);
+    expect(`${who} entra en la API`, await c.send("POST", "/api/v1/auth/sign-in", { email: p.email, password: p.password }), 200);
+    const e = expect(`${who} da de alta el segundo factor`, await c.send("POST", "/api/v1/auth/second-factor/enroll", { password: p.password }), 200);
+    p.secret = secretOf(e.json.totp_uri);
+    expect(`${who} lo activa`, await c.send("POST", "/api/v1/auth/second-factor/activate", { code: await freshCode(p.secret, who) }), 204);
+  }
+
+  out(pnpm(["platform:admin", "add", "--email", people.admin.email, "--reason", "Auditoria separada F1"]).split("\n").filter((l) => l.startsWith("{")).join("\n"));
+
+  const platform = start("start:platform");
+  procs.push(platform);
+  await waitReady(PLATFORM, "/health/live");
+  out("plataforma lista");
+  const adm = new Client(PLATFORM, PLATFORM_ORIGIN);
+  const P = "/api/v1/platform";
+  const a = people.admin;
+  expect("admin entra en la plataforma", await adm.send("POST", `${P}/auth/sign-in`, { email: a.email, password: a.password }), 200);
+  expect("admin, segundo factor", await adm.send("POST", `${P}/auth/second-factor`, { method: "totp", code: await freshCode(a.secret, "admin") }), 204);
+  expect("admin confirma la identidad", await adm.send("POST", `${P}/auth/confirm`, { password: a.password, second_factor: { method: "totp", code: await freshCode(a.secret, "admin") } }), 204);
+  const tenants = {};
+  for (const [key, owner] of [["A", people.ownerA], ["B", people.ownerB]]) {
+    const r = expect(`alta del comercio ${key}`, await adm.send("POST", `${P}/tenants`, {
+      name: `Comercio ${key} auditoría`, slug: `auditoria-${key.toLowerCase()}-${stamp}`, timezone: "America/Santiago", currency: "CLP", owner_email: owner.email, reason: "Auditoria separada F1",
+    }), 200);
+    tenants[key] = r.json?.id;
+  }
+  const list = expect("lista de comercios", await adm.send("GET", `${P}/tenants?limit=100`), 200);
+  out(`comercios en la base: ${list.json?.tenants?.length} (${list.json?.tenants?.map((t) => t.slug).join(", ")})`);
+
+  // Cada Owner entra en su comercio, crea una categoría, y no alcanza el otro.
+  const owners = {};
+  for (const [key, p] of [["A", people.ownerA], ["B", people.ownerB]]) {
+    const c = new Client(API, API_ORIGIN);
+    expect(`Owner ${key} entra`, await c.send("POST", "/api/v1/auth/sign-in", { email: p.email, password: p.password }), 200);
+    expect(`Owner ${key}, segundo factor`, await c.send("POST", "/api/v1/auth/second-factor", { method: "totp", code: await freshCode(p.secret, key) }), 204);
+    expect(`Owner ${key} ve su comercio`, await c.send("GET", `/api/v1/tenants/${tenants[key]}`), 200);
+    const cat = expect(`Owner ${key} crea una categoría`, await c.send("POST", `/api/v1/tenants/${tenants[key]}/categories`, { name: `Categoría ${key}` }), 200);
+    owners[key] = { c, category: cat.json?.id };
+  }
+  for (const [me, other] of [["A", "B"], ["B", "A"]]) {
+    const { c } = owners[me];
+    const t = await c.send("GET", `/api/v1/tenants/${tenants[other]}`);
+    out(`${[403, 404].includes(t.status) ? "OK " : "ERR"} Owner ${me} pide el comercio ${other}: ${t.status} ${t.code ?? ""}`);
+    const g = await c.send("GET", `/api/v1/tenants/${tenants[me]}/categories/${owners[other].category}`);
+    out(`${g.status === 404 ? "OK " : "ERR"} Owner ${me} pide en su comercio la categoría de ${other}: ${g.status} ${g.code ?? ""}`);
+    const l = await c.send("GET", `/api/v1/tenants/${tenants[me]}/categories`);
+    const ids = (l.json?.categories ?? []).map((x) => x.id);
+    out(`${ids.length === 1 && ids[0] === owners[me].category ? "OK " : "ERR"} Owner ${me} lista sus categorías: ${ids.length} (solo la suya: ${ids.includes(owners[me].category) && !ids.includes(owners[other].category)})`);
+  }
+  out(`ids: comercio A ${tenants.A}, comercio B ${tenants.B}`);
+} finally {
+  for (const p of procs) {
+    try { execFileSync("taskkill", ["/pid", String(p.child.pid), "/T", "/F"], { stdio: "ignore" }); } catch { /* ya terminó */ }
+  }
+  const logs = procs.map((p) => p.log()).join("\n");
+  out(`registros de los procesos: ${logs.split("\n").length} líneas; con «error»: ${logs.split("\n").filter((l) => /"level":(50|60)/.test(l)).length}`);
+}

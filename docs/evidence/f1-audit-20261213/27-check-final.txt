@@ -1,0 +1,16 @@
+# pnpm check final, con las pruebas del auditor (Windows)
+$ pnpm lint && pnpm build && pnpm typecheck && pnpm test
+$ oxlint --type-aware --deny-warnings
+$ tsc -b tsconfig.build.json
+$ tsc -p tsconfig.json
+$ vitest run
+
+ RUN  v5.1.2 C:/saas-audit-f1
+
+
+ Test Files  11 passed (11)
+      Tests  109 passed | 3 skipped (112)
+   Start at  23:29:12
+   Duration  8.44s (tests 60%, import 28%, transform 11%, worker 1%)
+
+exit=0

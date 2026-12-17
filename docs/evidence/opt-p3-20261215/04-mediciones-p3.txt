@@ -1,0 +1,34 @@
+# Mediciones y controles de P3 (Windows, Node 26.15.0)
+
+## Muestra en el árbol de trabajo (antes de los commits 8bff014 y 970841e, con los mismos cambios)
+pnpm defects --only=B6A-12,B6B-047,B6A-01,B4-01,B4-07,B4-08,B4-21: sql, sql en archivo aislado, función, archivo de db/ (contenedores propios), archivo de la API en archivo aislado, archivo de la API y unitario
+Base db: pasa (40 s)
+Base unit: pasa (1 s)
+B4-01 DETECTADO (5 s) quitar FORCE en memberships :: preparación de db/test/catalog.test.ts :: sin ENABLE y FORCE: app.memberships',
+B4-07 DETECTADO (4 s) no descartar conexión contaminada :: B4-25 y B4-37 destino de cada conexión > B4-25 sesión contaminada: no se lee nada y la conexión s
+B4-08 DETECTADO (1 s) no escuchar el corte en uso :: B4-08: corte de una conexión prestada entre consultas > la prestada tiene el escuchador del producto y, tr
+B4-21 DETECTADO (1 s) código: set_config en la API :: reglas de código de la API, el worker y los paquetes > el contexto y el rol solo los cambian l… :: Ass
+B6A-01 DETECTADO (1 s) quitar el bloqueo del comercio :: B6-06 escenarios de §3.3 con el orden fijado > 2. dos Owner que se degradan a sí mismos :: AssertionE
+B6A-12 DETECTADO (3 s) dar UPDATE de membresias a saas_app :: B6-05 y §3.2: cambios de miembros > con SQL directo, saas_app no escribe nada en app ni llega a l
+B6B-047 DETECTADO (3 s) B leer sin registro previo :: B6-13 y B6-14 sin registro previo no se ve nada; con él, solo ese comercio y ese grupo > cada grupo abre 
+7/7 detectados por la prueba esperada. Informe: .defects/…/report.md
+Contenedores al terminar: ninguno saas-test-*
+
+## Control negativo, en una copia de 970841e en la carpeta temporal del agente, con dos casos sintéticos añadidos solo allí
+NEG-01: DO $$ BEGIN EXECUTE 'ALTER ' || 'ROLE saas_app CONNECTION LIMIT 70'; END $$; más el GRANT de B6A-12
+NEG-02: DO $$ BEGIN EXECUTE 'ALTER ' || 'DATABASE postgres SET work_mem = ''5MB'''; END $$; más el GRANT de B6A-12
+Orden: NEG-01, B6A-12, NEG-02. pnpm defects --only=NEG-01,B6A-12,NEG-02, exit=0
+Base db: pasa (25 s)
+NEG-01: saas-test-db78025-shared quedó con cambios globales (rol saas_app f t f f t f f 70); se sustituye
+NEG-01 DETECTADO (4 s) control negativo: límite de conexiones de un rol, oculto :: B6-05 y §3.2: cambios de miembros > con SQL directo, saas_app no escribe nada en app 
+B6A-12 DETECTADO (6 s) dar UPDATE de membresias a saas_app :: B6-05 y §3.2: cambios de miembros > con SQL directo, saas_app no escribe nada en app ni llega a las funcion
+NEG-02: saas-test-db78025-shared quedó con cambios globales (ajuste postgres * {work_mem=5MB} | configuración work_mem=5120 database); se sustituye
+NEG-02 DETECTADO (4 s) control negativo: ajuste de la base postgres, oculto :: B6-05 y §3.2: cambios de miembros > con SQL directo, saas_app no escribe nada en app ni ll
+3/3 detectados por la prueba esperada. Informe: <copia>/.defects/…/report.md
+Informe: Sustituidos por cambios globales: NEG-01 (…-shared), NEG-02 (…-shared). B6A-12, sobre el contenedor nuevo, no provocó sustitución.
+
+## Segundos por caso que informa pnpm defects (sin la corrida base ni la comprobación de contenedores)
+P0 5dfbd72 | todos: n=269 total=2492 s mediana=7 s | reutilizan: n=240 total=2309 s mediana=7 s | db/ (propios): n=29 total=183 s mediana=6 s
+P2 5b94108 | todos: n=269 total=2220 s mediana=7 s | reutilizan: n=240 total=2049 s mediana=7 s | db/ (propios): n=29 total=171 s mediana=6 s
+P3 970841e | todos: n=269 total=1184 s mediana=3 s | reutilizan: n=240 total=1007 s mediana=3 s | db/ (propios): n=29 total=177 s mediana=6 s
+P3: casos y comprobaciones, 1693 - 367 = 1326 s de pared; 1184 s dentro de Vitest; ~142 s (≈0,5 s por caso) en restaurar archivos, comprobar el entorno y el estado global de los contenedores

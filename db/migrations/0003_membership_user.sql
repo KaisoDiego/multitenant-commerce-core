@@ -1,0 +1,3 @@
+-- Cada membresía pertenece a un usuario existente (diseño F1-B5, §6.2). Se detiene si alguna no lo tiene.
+-- @data-migration
+-- @foreign-key app.memberships memberships_user_id_fkey (user_id) references auth.users (id)

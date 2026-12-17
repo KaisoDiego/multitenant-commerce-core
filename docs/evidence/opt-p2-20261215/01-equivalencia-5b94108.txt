@@ -1,0 +1,41 @@
+# Equivalencia de P2 sobre una copia limpia de 5b94108 (Windows 11, Node 26.15.0, pnpm 12.29.0, Docker Desktop 29.1.3)
+# Precedida de pnpm preflight con código 0 (11 OK).
+
+2026-12-15 06:14:57 ref=5b94108 commit=5b94108dc7210c95fede932b39628079bcf3546f node=v26.15.0 pnpm=12.29.0 timing=no
+2026-12-15 06:14:57 arbol db/migrations 22fc8261adf35c1abfce8cb2ffff7366011b2f65
+2026-12-15 06:14:57 arbol db/admin 36bdc56717126fb1b7a827414d05e312ce38dba2
+2026-12-15 06:14:57 arbol db/src f55e327a66506fb1acaeaf5709f149b06289c24c
+2026-12-15 06:14:57 arbol apps 998599bac89e106d46a6f922f8c93d5547305e78
+2026-12-15 06:14:57 arbol packages d18cbaec92af3580c9b6e99e30892d7a2bbf96a9
+2026-12-15 06:14:57 arbol pnpm-lock.yaml c677d615ac844527bda6b2659c1cb741d61dc224
+2026-12-15 06:14:58 contenedores en marcha: 
+2026-12-15 06:14:58 == install
+2026-12-15 06:15:01 install exit=0 segundos=3
+2026-12-15 06:15:01 == check-windows
+2026-12-15 06:15:18 check-windows exit=0 segundos=17
+2026-12-15 06:15:18 == unit-json
+2026-12-15 06:15:26 unit-json exit=0 segundos=8
+2026-12-15 06:15:26 == test-db-1
+2026-12-15 06:21:49 test-db-1 exit=0 segundos=383
+2026-12-15 06:21:49 == test-db-2
+2026-12-15 06:28:09 test-db-2 exit=0 segundos=380
+2026-12-15 06:28:09 == test-db-3
+2026-12-15 06:34:25 test-db-3 exit=0 segundos=376
+2026-12-15 06:34:25 == defects
+2026-12-15 07:19:17 defects exit=0 segundos=2692
+2026-12-15 07:19:19 == test-audit
+2026-12-15 07:20:26 test-audit exit=0 segundos=67
+2026-12-15 07:20:27 == check-linux
+2026-12-15 07:21:31 check-linux exit=0 segundos=64
+2026-12-15 07:21:32 contenedores al final: saas-dev-pg18 deploy-api-1 deploy-ai-worker-1 deploy-web-1 deploy-db-1 deploy-ollama-1 
+2026-12-15 07:21:32 fin
+
+## Reloj (vigilante saas-opt-clock), últimas líneas
+resumen 2026-12-15T10:20:59.774Z muestras=800374 retrocesos=277 mayor=1480 ms deriva=-238460.6 ms
+
+## Eventos 4227 de Windows desde las 06:14: 0
+
+## Corrida base de pnpm defects
+Base db: pasa (374 s)
+Base unit: pasa (1 s)
+269/269 detectados por la prueba esperada. Informe: <copia>\.defects\2026-12-15T09-40-40-687Z\report.md

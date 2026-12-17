@@ -1,0 +1,23 @@
+# Punto 5: quién fija el contexto o el rol (búsqueda en todo el código de producción, no solo en el alcance de tests/boundaries)
+$ git grep -nIiE "set_config|current_setting|app\.tenant_id|\bset\s+(local\s+|session\s+)?(role|session\s+authorization)\b" 3993a60 -- apps packages db/src db/admin db/migrations ":(exclude)**/test/**"
+3993a60:db/admin/access-functions.sql:25:  IF coalesce(current_setting('app.tenant_id', true), '') <> '' THEN
+3993a60:db/admin/access-functions.sql:36:  PERFORM set_config('app.tenant_id', p_tenant_id::text, true);
+3993a60:db/admin/access-functions.sql:46:  IF coalesce(current_setting('app.tenant_id', true), '') <> '' THEN
+3993a60:db/admin/access-functions.sql:53:  PERFORM set_config('app.tenant_id', v_tenant_id::text, true);
+3993a60:db/admin/access-functions.sql:63:  IF coalesce(current_setting('app.tenant_id', true), '') <> '' THEN
+3993a60:db/admin/access-functions.sql:72:  PERFORM set_config('app.tenant_id', v_tenant_id::text, true);
+3993a60:db/admin/guard-functions.sql:26:  IF current_setting('transaction_isolation') <> 'read committed' THEN
+3993a60:db/admin/guard-functions.sql:35:DECLARE v_tenant text := coalesce(current_setting('app.tenant_id', true), '');
+3993a60:db/admin/guard-functions.sql:261:  UPDATE app.memberships m SET role = p_role, status = p_status, version = m.version + 1, updated_at = now()
+3993a60:db/admin/guard-functions.sql:367:  IF coalesce(current_setting('app.tenant_id', true), '') <> '' THEN
+3993a60:db/admin/guard-functions.sql:393:    UPDATE app.memberships m SET role = v_usable.role, status = 'active', version = m.version + 1, updated_at = now()
+3993a60:db/admin/guard-functions.sql:810:  IF current_setting('fsync') <> 'on' THEN RAISE EXCEPTION 'durable storage required' USING ERRCODE = 'GD015'; END IF;
+3993a60:db/admin/guard-functions.sql:811:  PERFORM set_config('synchronous_commit', 'on', true);
+3993a60:db/migrations/0001_tenancy.sql:6:  RETURN nullif(pg_catalog.current_setting('app.tenant_id', true), '')::uuid;
+3993a60:db/src/catalog.ts:69:    select 'contexto presente en una conexión nueva' where coalesce(current_setting('app.tenant_id', true), '') <> ''
+3993a60:db/src/data-migration.ts:98:      await sql`select set_config('app.tenant_id', ${t.tenantId}, true)`.execute(trx);
+3993a60:db/src/data-migration.ts:116:      await sql`select set_config('app.tenant_id', ${t.tenantId}, true)`.execute(trx);
+3993a60:db/src/data-migration.ts:128:  await sql`select set_config('app.tenant_id', '', true)`.execute(trx);
+3993a60:db/src/migrator.ts:53:      onCreateConnection: async (connection) => { await connection.executeQuery(CompiledQuery.raw("set role saas_owner")); },
+3993a60:db/src/migrator.ts:116:    const { rows } = await sql<{ v: string }>`select current_setting('server_version') v`.execute(db);
+3993a60:db/src/reviewed-functions.ts:104:      await client.query(`SET LOCAL ROLE ${REVIEWED_SCHEMAS[o.schema]}`);

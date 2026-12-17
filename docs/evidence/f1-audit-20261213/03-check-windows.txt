@@ -1,0 +1,17 @@
+== 2026-12-13T20:22:45-03:00 pnpm check (Windows) en 15c15ac
+$ pnpm lint && pnpm build && pnpm typecheck && pnpm test
+$ oxlint --type-aware --deny-warnings
+$ tsc -b tsconfig.build.json
+$ tsc -p tsconfig.json
+$ vitest run
+
+ RUN  v5.1.2 C:/saas-audit-f1
+
+
+ Test Files  10 passed (10)
+      Tests  106 passed | 3 skipped (109)
+   Start at  20:22:54
+   Duration  8.55s (tests 55%, import 35%, transform 9%, worker 1%)
+
+exit=0
+== fin 2026-12-13T20:23:03-03:00

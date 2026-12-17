@@ -1,0 +1,25 @@
+Cierre de ecf40f9 frente al de P4 O6 (d299c89). Comando: node scripts/compare-test-reports.ts vitest|defects <antes> <después>
+== test:db pasada 1
+Antes:   34 archivos, 726 pruebas (726 aprobadas)
+Después: 34 archivos, 726 pruebas (726 aprobadas)
+Equivalentes: sin diferencias.
+== test:db pasada 2
+Antes:   34 archivos, 726 pruebas (726 aprobadas)
+Después: 34 archivos, 726 pruebas (726 aprobadas)
+Equivalentes: sin diferencias.
+== test:db pasada 3
+Antes:   34 archivos, 726 pruebas (726 aprobadas)
+Después: 34 archivos, 726 pruebas (726 aprobadas)
+Equivalentes: sin diferencias.
+== test:audit
+Antes:   17 archivos, 182 pruebas (182 aprobadas)
+Después: 17 archivos, 182 pruebas (182 aprobadas)
+Equivalentes: sin diferencias.
+== unit (Windows)
+Antes:   11 archivos, 117 pruebas (111 aprobadas)
+Después: 11 archivos, 117 pruebas (111 aprobadas)
+Equivalentes: sin diferencias.
+== defects
+Antes:   270/270 detectados (d299c89326dea2370ac780229ee73d208825dfc7)
+Después: 270/270 detectados (ecf40f9658a29465361d0351ca051477dce2cd0d)
+Equivalentes: sin diferencias.

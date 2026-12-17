@@ -1,0 +1,12 @@
+# pnpm test:audit  2026-12-14T07:43:25Z  commit b0c470d + p5.audit.test.ts
+$ vitest run --config vitest.audit.config.ts
+
+ RUN  v5.1.2 C:/saas-audit-f1
+
+
+ Test Files  14 passed (14)
+      Tests  167 passed (167)
+   Start at  04:43:25
+   Duration  58.91s (tests 86%, import 13%, transform 1%)
+
+exit=0

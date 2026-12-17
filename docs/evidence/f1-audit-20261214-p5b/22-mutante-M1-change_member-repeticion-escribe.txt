@@ -1,0 +1,23 @@
+# Mutante M1-change_member-repeticion-escribe (docs/evidence/f1-audit-20261214-p5b/mutantes/M1-change_member-repeticion-escribe.sql) | commit d8d2400 | 2026-12-14T16:14:29-03:00
+$ DEFECT_SQL=<M1-change_member-repeticion-escribe> pnpm exec vitest run --config vitest.db.config.ts db/test/retry-authorization.test.ts -t "guard.change_member" --reporter=verbose
+ × db/test/retry-authorization.test.ts > guard.change_member: repetición con el mismo identificador de operación > sin revocar: devuelve el resultado original y, confirmada, no escribe otra vez 141ms
+ ✓ db/test/retry-authorization.test.ts > guard.change_member: repetición con el mismo identificador de operación > membresía revocada después de entrar: GD003, nada devuelto, sin segunda auditoría 66ms
+ ✓ db/test/retry-authorization.test.ts > guard.change_member: repetición con el mismo identificador de operación > usuario suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría 59ms
+ ✓ db/test/retry-authorization.test.ts > guard.change_member: repetición con el mismo identificador de operación > comercio suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría 41ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected 'audit_chains=91a1b82bc0185142db7d454f…' to be 'audit_chains=91a1b82bc0185142db7d454f…' // Object.is equality
+Expected: "audit_chains=91a1b82bc0185142db7d454f718d4b34 audit_logs=b9c98418fe8043df7fc77e8fedf14c04 catalog_skus=- categories=- integrations=- inventory=- inventory_availability_changes=- inventory_movements=- invitations=- memberships=5a913b39eecc071736fa53fb8de65a58 product_variants=- products=- support_accesses=- support_grants=-"
+Received: "audit_chains=91a1b82bc0185142db7d454f718d4b34 audit_logs=b9c98418fe8043df7fc77e8fedf14c04 catalog_skus=- categories=- integrations=- inventory=- inventory_availability_changes=- inventory_movements=- invitations=- memberships=8ef7c2a1b3eed7f4afb60caf68cfb299 product_variants=- products=- support_accesses=- support_grants=-"
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed | 77 skipped (81)
+$ DEFECT_SQL=<M1-change_member-repeticion-escribe> pnpm exec vitest run --config vitest.audit.config.ts db/test/audit/p5.audit.test.ts -t "guard.change_member" --reporter=verbose
+ × db/test/audit/p5.audit.test.ts > guard.change_member: repetición con el mismo identificador (commit) > control sin revocar: mismo resultado; nada escrito tras confirmar; registro original intacto 111ms
+ ✓ db/test/audit/p5.audit.test.ts > guard.change_member: repetición con el mismo identificador (commit) > membresía revocada en la ventana del reintento: los cinco puntos de B9-06 96ms
+ ✓ db/test/audit/p5.audit.test.ts > guard.change_member: repetición con el mismo identificador (commit) > usuario suspendido en la ventana del reintento: los cinco puntos de B9-06 58ms
+ ✓ db/test/audit/p5.audit.test.ts > guard.change_member: repetición con el mismo identificador (commit) > comercio suspendido en la ventana del reintento: los cinco puntos de B9-06 52ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected false to be true // Object.is equality
+- Expected
++ Received
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed | 81 skipped (85)

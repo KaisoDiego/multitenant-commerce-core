@@ -1,0 +1,2 @@
+B9-27 DETECTADO (5 s) frenar solo los correos con cuenta :: B5-13 no revela si un correo existe > misma respuesta con correo inexistente y con contraseña equivocada, también al frenar :: AssertionError: expected [ [ 401, …(6) ], [ 401, …(6) ], …(5) ] to deeply equal [ [ 401, …(6) ], [ 401, …(6) ], …(5) ]
+B9-28 DETECTADO (4 s) Retry-After 2 s mayor si el correo tiene cuenta :: B5-13 no revela si un correo existe > misma respuesta con correo inexistente y con contraseña equivocada, también al frenar :: AssertionError: expected 2 to be less than or equal to 1

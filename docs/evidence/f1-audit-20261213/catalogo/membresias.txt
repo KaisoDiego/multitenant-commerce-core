@@ -1,0 +1,3 @@
+# membresias
+# select g.rolname as rol, m.rolname as miembro, a.inherit_option, a.set_option, a.admin_option, gr.rolname as concedido_por from pg_auth_members a join pg_roles g on g.oid = a.roleid join pg_roles m on m.oid = a.member join pg_roles gr on gr.oid = a.grantor where m.rolname !~ '^pg_' order by 1, 2
+saas_owner | saas_migrator | false | true | false | postgres

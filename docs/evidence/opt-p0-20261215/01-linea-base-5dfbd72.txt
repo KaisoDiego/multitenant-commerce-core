@@ -1,0 +1,31 @@
+# Línea base: copia limpia de main (5dfbd72), Windows 11, Node 26.15.0, pnpm 12.29.0, Docker Desktop (WSL2, 8 CPU, 6,8 GiB), postgres:18-alpine
+2026-12-15 00:05:12 ref=5dfbd72 commit=5dfbd7277a9481b4fe1105716c03b022bf78287f node=v26.15.0 pnpm=12.29.0 timing=no
+2026-12-15 00:05:12 arbol db/migrations 22fc8261adf35c1abfce8cb2ffff7366011b2f65
+2026-12-15 00:05:12 arbol db/admin 36bdc56717126fb1b7a827414d05e312ce38dba2
+2026-12-15 00:05:12 arbol db/src f55e327a66506fb1acaeaf5709f149b06289c24c
+2026-12-15 00:05:12 arbol apps 7a7967afa335c0d16efc6b9752a290147caf8d3d
+2026-12-15 00:05:12 arbol packages d18cbaec92af3580c9b6e99e30892d7a2bbf96a9
+2026-12-15 00:05:13 arbol pnpm-lock.yaml c677d615ac844527bda6b2659c1cb741d61dc224
+2026-12-15 00:05:13 contenedores en marcha: 
+2026-12-15 00:05:13 == install
+2026-12-15 00:05:16 install exit=0 segundos=3
+2026-12-15 00:05:16 == check-windows
+2026-12-15 00:05:33 check-windows exit=0 segundos=17
+2026-12-15 00:05:33 == unit-json
+2026-12-15 00:05:42 unit-json exit=0 segundos=9
+2026-12-15 00:05:42 == test-db-1
+2026-12-15 00:14:32 test-db-1 exit=0 segundos=530
+2026-12-15 00:14:32 == test-db-2
+2026-12-15 00:24:18 test-db-2 exit=0 segundos=586
+2026-12-15 00:24:18 == test-db-3
+2026-12-15 00:34:09 test-db-3 exit=0 segundos=591
+2026-12-15 00:34:09 == defects
+2026-12-15 01:27:35 defects exit=0 segundos=3206
+2026-12-15 01:27:38 == test-audit
+2026-12-15 01:29:05 test-audit exit=0 segundos=87
+2026-12-15 01:29:06 == check-linux
+2026-12-15 01:29:55 check-linux exit=0 segundos=49
+2026-12-15 01:29:57 contenedores al final: saas-dev-pg18 deploy-api-1 deploy-ai-worker-1 deploy-web-1 deploy-db-1 deploy-ollama-1 
+2026-12-15 01:29:57 fin
+
+resumen 2026-12-15T04:29:41.394Z muestras=1002566 retrocesos=341 mayor=708 ms deriva=-152320.3 ms

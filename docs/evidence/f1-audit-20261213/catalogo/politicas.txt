@@ -1,0 +1,46 @@
+# politicas
+# select n.nspname, c.relname, p.polname, case when p.polpermissive then 'PERMISSIVE' else 'RESTRICTIVE' end tipo, p.polcmd, array(select case when r = 0 then 'PUBLIC' else pg_get_userbyid(r)::text end from unnest(p.polroles) r order by 1)::text[] roles, pg_get_expr(p.polqual, p.polrelid) usando, pg_get_expr(p.polwithcheck, p.polrelid) comprobando from pg_policy p join pg_class c on c.oid = p.polrelid join pg_namespace n on n.oid = c.relnamespace order by 1, 2, 3
+app | account_operations | guard_access | PERMISSIVE | * | ["saas_guard"] | true | true
+app | audit_chains | guard_access | PERMISSIVE | * | ["saas_guard"] | true | true
+app | audit_checkpoints | guard_access | PERMISSIVE | * | ["saas_guard"] | true | true
+app | audit_logs | guard_access | PERMISSIVE | * | ["saas_guard"] | true | true
+app | audit_logs | support_read | PERMISSIVE | r | ["saas_support"] | (tenant_id = ( SELECT app.support_tenant('audit'::text) AS support_tenant)) | ∅
+app | audit_logs | tenant_isolation | PERMISSIVE | r | ["saas_app"] | (tenant_id = app.current_tenant()) | ∅
+app | catalog_skus | guard_access | PERMISSIVE | * | ["saas_guard"] | true | true
+app | catalog_skus | tenant_isolation | PERMISSIVE | r | ["saas_app"] | (tenant_id = app.current_tenant()) | ∅
+app | categories | guard_access | PERMISSIVE | * | ["saas_guard"] | true | true
+app | categories | tenant_isolation | PERMISSIVE | r | ["saas_app"] | (tenant_id = app.current_tenant()) | ∅
+app | currencies | reference_read | PERMISSIVE | r | ["saas_guard"] | true | ∅
+app | integrations | resolver_lookup | PERMISSIVE | r | ["saas_resolver"] | true | ∅
+app | integrations | support_read | PERMISSIVE | r | ["saas_support"] | (tenant_id = ( SELECT app.support_tenant('integrations'::text) AS support_tenant)) | ∅
+app | integrations | tenant_isolation | PERMISSIVE | * | ["saas_app"] | (tenant_id = app.current_tenant()) | (tenant_id = app.current_tenant())
+app | inventory | guard_access | PERMISSIVE | * | ["saas_guard"] | true | true
+app | inventory | tenant_isolation | PERMISSIVE | r | ["saas_app"] | (tenant_id = app.current_tenant()) | ∅
+app | inventory_availability_changes | guard_access | PERMISSIVE | * | ["saas_guard"] | true | true
+app | inventory_availability_changes | tenant_isolation | PERMISSIVE | r | ["saas_app"] | (tenant_id = app.current_tenant()) | ∅
+app | inventory_movements | guard_access | PERMISSIVE | * | ["saas_guard"] | true | true
+app | inventory_movements | tenant_isolation | PERMISSIVE | r | ["saas_app"] | (tenant_id = app.current_tenant()) | ∅
+app | invitations | guard_access | PERMISSIVE | * | ["saas_guard"] | true | true
+app | invitations | tenant_isolation | PERMISSIVE | r | ["saas_app"] | (tenant_id = app.current_tenant()) | ∅
+app | memberships | guard_access | PERMISSIVE | * | ["saas_guard"] | true | true
+app | memberships | resolver_lookup | PERMISSIVE | r | ["saas_resolver"] | true | ∅
+app | memberships | support_read | PERMISSIVE | r | ["saas_support"] | (tenant_id = ( SELECT app.support_tenant('members'::text) AS support_tenant)) | ∅
+app | memberships | tenant_isolation | PERMISSIVE | * | ["saas_app"] | (tenant_id = app.current_tenant()) | (tenant_id = app.current_tenant())
+app | platform_admins | guard_access | PERMISSIVE | * | ["saas_guard"] | true | true
+app | platform_admins | platform_read | PERMISSIVE | r | ["saas_platform"] | true | ∅
+app | product_variants | guard_access | PERMISSIVE | * | ["saas_guard"] | true | true
+app | product_variants | tenant_isolation | PERMISSIVE | r | ["saas_app"] | (tenant_id = app.current_tenant()) | ∅
+app | products | guard_access | PERMISSIVE | * | ["saas_guard"] | true | true
+app | products | tenant_isolation | PERMISSIVE | r | ["saas_app"] | (tenant_id = app.current_tenant()) | ∅
+app | support_accesses | guard_access | PERMISSIVE | * | ["saas_guard"] | true | true
+app | support_accesses | resolver_lookup | PERMISSIVE | r | ["saas_resolver"] | true | ∅
+app | support_grants | guard_access | PERMISSIVE | * | ["saas_guard"] | true | true
+app | support_grants | resolver_lookup | PERMISSIVE | r | ["saas_resolver"] | true | ∅
+app | support_grants | tenant_isolation | PERMISSIVE | r | ["saas_app"] | (tenant_id = app.current_tenant()) | ∅
+app | tenants | guard_access | PERMISSIVE | * | ["saas_guard"] | true | true
+app | tenants | platform_read | PERMISSIVE | r | ["saas_platform"] | true | ∅
+app | tenants | resolver_lookup | PERMISSIVE | r | ["saas_resolver"] | true | ∅
+app | tenants | support_read | PERMISSIVE | r | ["saas_support"] | (id = ( SELECT app.support_tenant('settings'::text) AS support_tenant)) | ∅
+app | tenants | tenant_isolation | PERMISSIVE | * | ["saas_app"] | (id = app.current_tenant()) | (id = app.current_tenant())
+app | user_states | guard_access | PERMISSIVE | * | ["saas_guard"] | true | true
+app | user_states | resolver_lookup | PERMISSIVE | r | ["saas_resolver"] | true | ∅

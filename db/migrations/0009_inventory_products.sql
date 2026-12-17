@@ -1,0 +1,16 @@
+-- Inventario simple y disponible de cada producto directo que aún no lo tenga (diseño F1-B8, §3.5 y §3.5.1,
+-- decisión 2). Va por el procedimiento de datos con @insert: el archivo no contiene SQL; el procedimiento
+-- construye la única instrucción, la ejecuta comercio por comercio y compara insertadas con esperadas.
+-- @data-migration
+-- @insert app.inventory
+-- @source app.products
+-- @pending
+-- s.sale_mode = 'direct'
+-- @columns
+-- id = gen_random_uuid()
+-- product_id = s.id
+-- product_mode = s.sale_mode
+-- quantity_scale = s.quantity_scale
+-- is_available = true
+-- @match
+-- product_id = s.id

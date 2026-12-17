@@ -1,0 +1,10 @@
+$ vitest run --config vitest.audit.config.ts
+
+ RUN  v5.1.2 C:/saas-cierre-f1-p5
+
+
+ Test Files  17 passed (17)
+      Tests  182 passed (182)
+   Start at  23:13:16
+   Duration  73.32s (tests 86%, import 13%, transform 1%)
+

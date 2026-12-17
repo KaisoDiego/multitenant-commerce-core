@@ -1,0 +1,16 @@
+# pnpm test:db x3 | commit 69b50ed (código = 42cad5b) | node v26.15.0 | pnpm 12.29.0 | Docker 29.1.3
+## Pasada 1 2026-12-14T20:03:04-03:00
+ Test Files  33 passed (33)
+      Tests  722 passed (722)
+   Duration  483.31s (tests 96%, import 3%)
+exit=0 segundos=484
+## Pasada 2 2026-12-14T20:11:08-03:00
+ Test Files  33 passed (33)
+      Tests  722 passed (722)
+   Duration  475.20s (tests 96%, import 4%)
+exit=0 segundos=476
+## Pasada 3 2026-12-14T20:19:04-03:00
+ Test Files  33 passed (33)
+      Tests  722 passed (722)
+   Duration  478.89s (tests 96%, import 4%)
+exit=0 segundos=480

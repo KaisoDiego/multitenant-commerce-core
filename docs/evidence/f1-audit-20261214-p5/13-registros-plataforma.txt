@@ -1,0 +1,8 @@
+# Punto 7: registros de plataforma
+cadena de plataforma 105 → 107 | denegación=true | comercio creado=true
+  registro nuevo en la cadena de plataforma: access.denied | tenant_id=null
+  registro nuevo en la cadena de plataforma: tenant.chain_created | tenant_id=null
+verify_chains(true): 0 cadenas con problemas
+registro de plataforma → cadena del comercio | foráneas: aceptado (1 filas) | aplicado; verify_chains: missing_record,missing_record
+registro del comercio → cadena de plataforma, comercio a nulo | foráneas: aceptado (1 filas) | aplicado; verify_chains: missing_record,missing_record
+registro del comercio → comercio a nulo, misma cadena | foráneas: aceptado (1 filas) | aplicado; verify_chains: altered_record

@@ -1,0 +1,26 @@
+2026-12-17 03:50:57 ref=8e2a79e commit=8e2a79e521fa793c3d5998d394f748a6e000a4c9 node=v26.15.0 pnpm=12.29.0 timing=no
+2026-12-17 03:50:57 arbol db/migrations 22fc8261adf35c1abfce8cb2ffff7366011b2f65
+2026-12-17 03:50:57 arbol db/admin 36bdc56717126fb1b7a827414d05e312ce38dba2
+2026-12-17 03:50:57 arbol db/src f55e327a66506fb1acaeaf5709f149b06289c24c
+2026-12-17 03:50:58 arbol apps 6e8515dd6109095f33035c24253d337d93c8f7e2
+2026-12-17 03:50:58 arbol packages 3bb9f5f9de42cfed0350d58b42abdd09b0083ea4
+2026-12-17 03:50:58 arbol pnpm-lock.yaml c677d615ac844527bda6b2659c1cb741d61dc224
+2026-12-17 03:50:58 contenedores en marcha: 
+2026-12-17 03:50:59 == install
+2026-12-17 03:51:01 install exit=0 segundos=2
+2026-12-17 03:51:01 == check-windows
+2026-12-17 03:51:18 check-windows exit=0 segundos=17
+2026-12-17 03:51:18 == unit-json
+2026-12-17 03:51:27 unit-json exit=0 segundos=9
+2026-12-17 03:51:27 == test-db-1
+2026-12-17 03:54:15 test-db-1 exit=0 segundos=168
+2026-12-17 03:54:15 == test-db-2
+2026-12-17 03:56:53 test-db-2 exit=0 segundos=158
+2026-12-17 03:56:53 == defects
+2026-12-17 04:08:00 defects exit=0 segundos=667
+2026-12-17 04:08:00 == test-audit
+2026-12-17 04:09:09 test-audit exit=0 segundos=69
+2026-12-17 04:09:10 == check-linux
+2026-12-17 04:09:42 check-linux exit=0 segundos=32
+2026-12-17 04:09:43 contenedores al final: saas-dev-pg18 deploy-api-1 deploy-ai-worker-1 deploy-web-1 deploy-db-1 deploy-ollama-1 
+2026-12-17 04:09:43 fin

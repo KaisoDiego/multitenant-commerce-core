@@ -1,0 +1,27 @@
+## defects: original (5dfbd72) frente a actual en estado limpio (c720ee9)
+Antes:   269/269 detectados (5dfbd7277a9481b4fe1105716c03b022bf78287f)
+Después: 272/272 detectados (c720ee97d78368ce72bec8862cc5d104862bb24a)
+3 diferencias:
+Caso solo después: B9-26
+Caso solo después: B9-27
+Caso solo después: B9-28
+
+## test-db-1: actual en estado limpio frente al cierre de 1d07ced
+Antes:   34 archivos, 726 pruebas (726 aprobadas)
+Después: 34 archivos, 726 pruebas (726 aprobadas)
+Equivalentes: sin diferencias.
+
+## test-db-2: actual en estado limpio frente al cierre de 1d07ced
+Antes:   34 archivos, 726 pruebas (726 aprobadas)
+Después: 34 archivos, 726 pruebas (726 aprobadas)
+Equivalentes: sin diferencias.
+
+## test-db-3: actual en estado limpio frente al cierre de 1d07ced
+Antes:   34 archivos, 726 pruebas (726 aprobadas)
+Después: 34 archivos, 726 pruebas (726 aprobadas)
+Equivalentes: sin diferencias.
+
+## test-audit: actual en estado limpio frente al cierre de 1d07ced
+Antes:   17 archivos, 182 pruebas (182 aprobadas)
+Después: 17 archivos, 182 pruebas (182 aprobadas)
+Equivalentes: sin diferencias.

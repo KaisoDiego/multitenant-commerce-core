@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": { "composite": false, "sourceMap": false, "noEmit": true, "allowImportingTsExtensions": true, "customConditions": ["source"] },
+  "include": ["apps/*/src", "apps/*/test", "packages/*/src", "packages/*/test", "db/src", "db/test", "defects", "scripts", "tests", "vitest.config.ts", "vitest.db.config.ts", "vitest.audit.config.ts"]
+}

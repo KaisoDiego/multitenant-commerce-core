@@ -1,0 +1,19 @@
+vitest exit=0 segundos=189
+total | 270286 | 317.3 s ejecución
+select 1 / triviales | 26788 | 
+top SELECT $2 FROM ONLY "app"."tenants" x WHERE "id" OPERATOR(pg_catalog.=) $1 FOR K | 6741 | 0.1 s
+top SELECT $2 FROM ONLY "auth"."users" x WHERE "id" OPERATOR(pg_catalog.=) $1 FOR KE | 3036 | 0.1 s
+top reset role | 2168 | 0.0 s
+top SELECT guard.require_read_committed() | 2007 | 0.0 s
+top SELECT sha256(convert_to(string_agg( CASE WHEN f.value IS NULL THEN $2 ELSE octe | 2006 | 0.1 s
+top SELECT DISTINCT u FROM unnest(ARRAY[$1 /*, ... */]) u WHERE u IS NOT NULL ORDER  | 1957 | 0.0 s
+top INSERT INTO app.user_states (user_id, status) VALUES (v_user, $5) ON CONFLICT (u | 1957 | 14.5 s
+top SELECT $5 FROM app.user_states s WHERE s.user_id = v_user FOR SHARE | 1956 | 0.1 s
+top select * from access.enter_as_member($1, $2) | 1709 | 0.5 s
+top SELECT m.role FROM app.memberships m JOIN app.tenants t ON t.id = m.tenant_id WH | 1709 | 0.2 s
+top SELECT v_role | 1708 | 0.0 s
+top SELECT set_config($3, p_tenant_id::text, $4) | 1708 | 0.0 s
+top begin isolation level read committed | 1699 | 0.0 s
+top SELECT guard.lock_users(p_actor, $2) | 1695 | 14.7 s
+top SELECT $5 FROM app.tenants t WHERE t.id = v_tenant FOR NO KEY UPDATE | 1695 | 24.6 s
+sesiones (bases vivas)|381

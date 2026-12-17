@@ -1,0 +1,26 @@
+Cierre con el protocolo nuevo (d299c89) frente al último con el anterior (62e1eb4, protocolo de D-KIT-034). La pasada 3 nueva es baseline-db.json de pnpm defects. Comando: node scripts/compare-test-reports.ts vitest|defects <antes> <después>
+== test:db pasada 1
+Antes:   34 archivos, 726 pruebas (726 aprobadas)
+Después: 34 archivos, 726 pruebas (726 aprobadas)
+Equivalentes: sin diferencias.
+== test:db pasada 2
+Antes:   34 archivos, 726 pruebas (726 aprobadas)
+Después: 34 archivos, 726 pruebas (726 aprobadas)
+Equivalentes: sin diferencias.
+== test:db pasada 3
+Antes:   34 archivos, 726 pruebas (726 aprobadas)
+Después: 34 archivos, 726 pruebas (726 aprobadas)
+Equivalentes: sin diferencias.
+== test:audit
+Antes:   17 archivos, 182 pruebas (182 aprobadas)
+Después: 17 archivos, 182 pruebas (182 aprobadas)
+Equivalentes: sin diferencias.
+== unit (Windows)
+Antes:   11 archivos, 117 pruebas (111 aprobadas)
+Después: 11 archivos, 117 pruebas (111 aprobadas)
+Equivalentes: sin diferencias.
+== defects
+Antes:   270/270 detectados (62e1eb46f688d77bcb8963a1e50c89b008314775)
+Después: 270/270 detectados (d299c89326dea2370ac780229ee73d208825dfc7)
+Equivalentes: sin diferencias.
+== --only sin cambios (árbol de trabajo): pnpm defects --only=B9-26 -> Base db: pasa (1 archivos, 2 pruebas; 4 s); 1/1 detectados

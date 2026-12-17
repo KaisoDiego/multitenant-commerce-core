@@ -1,0 +1,19 @@
+# Punto 6 y 8: plataforma, soporte y cuenta
+X lee su solicitud aprobada de B (settings) | 200 
+Y lee con la solicitud de X | 404 not_found
+X lee con la solicitud de Y | 404 not_found
+X lee su solicitud pendiente de A | 409 transition_not_allowed
+X lee members con su solicitud de settings/audit | 403 permission_denied
+X lee audit con cursor 999999 | 200 
+Y cierra la solicitud de X | 404 not_found
+X lee después del intento de Y | 200 
+Owner A lista comercios en la plataforma | 403 permission_denied
+Owner A suspende el comercio B | 403 permission_denied
+Owner A crea un comercio | 403 permission_denied
+Owner A pide soporte para B | 403 permission_denied
+cookie del panel en la plataforma | 401 not_authenticated
+cookie de la plataforma en el panel | 401 not_authenticated
+X (panel) pide el comercio B | 404 not_found
+Owner A selecciona el comercio B | 404 not_found
+Owner A revoca la sesión de B | 404 session_not_found
+sesión de B tras el intento | 200

@@ -1,0 +1,87 @@
+# Corridas de cierre sobre 3b122a1, copia limpia, 2026-12-14 13:09-13:48. Dos fallos (D-KIT-057)
+
+== linux
+Mon Dec 14 13:09:31 HSP 2026
+linux exit 0
+install exit 0
+== check
+Mon Dec 14 13:11:53 HSP 2026
+check exit 1
+== test:db 1
+Mon Dec 14 13:12:16 HSP 2026
+test:db 1 exit 0
+== test:db 2
+Mon Dec 14 13:20:41 HSP 2026
+test:db 2 exit 0
+== test:db 3
+Mon Dec 14 13:30:07 HSP 2026
+test:db 3 exit 0
+== defects
+Mon Dec 14 13:39:00 HSP 2026
+defects exit 1
+== test:audit
+Mon Dec 14 13:47:24 HSP 2026
+test:audit exit 0
+Mon Dec 14 13:48:36 HSP 2026
+
+## pnpm check en Linux
+ Test Files  10 passed (10)
+      Tests  109 passed (109)
+
+## pnpm check en Windows: fallo
+FAIL  tests/processes.test.ts > procesos compilados > api no arranca con configuración inválida ni muestra secretos
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+TestTimeoutError: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/processes.test.ts:36:38
+     34|
+     35| describe("procesos compilados", () => {
+     36|   it.each(["api", "worker"] as const)("%s no arranca con configuración…
+       |                                      ^
+     38|     expect(await p.exit).toBe(1);
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 105 passed | 3 skipped (109)
+
+## pnpm test:db
+      Tests  722 passed (722)
+   Duration  503.57s (tests 96%, import 4%)
+      Tests  722 passed (722)
+   Duration  565.33s (tests 96%, import 4%)
+      Tests  722 passed (722)
+   Duration  531.76s (tests 97%, import 3%)
+
+## pnpm defects: corrida base
+290 casos clasificados; anclajes y clases correctos.
+Base db: FALLA (503 s)
+ FAIL  apps/api/test/db/operations.test.ts > B6-38 operaciones de Better Auth, que no comparten transacción > cortada después de escribirla: completada
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   "account.second_factor_activated: completed",
+    "account.backup_codes_regenerated: completed",
++   "account.second_factor_activated: completed",
+  ]
+
+ ❯ apps/api/test/db/operations.test.ts:195:33
+    193|     broken = {};
+    194|     expect(await api.auth.reconcile(0)).toBe(1);
+    195|     expect(await operations(a)).toEqual(["account.second_factor_activa…
+       |                                 ^
+    196|   });
+    197|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 30 passed (31)
+      Tests  1 failed | 710 passed (711)
+   Start at  13:39:01
+   Duration  501.77s (tests 97%, import 3%)
+
+## pnpm test:audit
+      Tests  169 passed (169)

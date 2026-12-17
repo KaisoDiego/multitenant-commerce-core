@@ -1,0 +1,4 @@
+== pnpm defects --check 2026-12-13T20:49:28-03:00
+$ node defects/run.ts --check
+269 casos clasificados; anclajes y clases correctos.
+exit=0

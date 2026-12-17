@@ -1,0 +1,37 @@
+# pnpm check en copia limpia, node:26.15.0-alpine, 2026-12-13
+
+Linux 6.18.58.1-microsoft-standard-WSL2 x86_64
+v26.15.0
+# 390800a test(db): expect the catalogue migrations when upgrading older databases
+Done in 3m 21.9s using pnpm v12.29.0
+$ pnpm lint && pnpm build && pnpm typecheck && pnpm test
+$ oxlint --type-aware --deny-warnings
+Found 0 warnings and 0 errors.
+Finished in 2.0s on 122 files with 172 rules using 8 threads.
+$ tsc -b tsconfig.build.json
+$ tsc -p tsconfig.json
+$ vitest run
+ RUN  v5.1.2 /w
+ ✓ packages/domain/test/permissions.test.ts (2 tests) 18ms
+ ✓ packages/db/test/types.test.ts (1 test) 12ms
+ ✓ packages/application/test/application.test.ts (5 tests) 78ms
+ ✓ tests/boundaries.test.ts (19 tests) 73ms
+ ✓ apps/worker/test/worker.test.ts (8 tests) 222ms
+ ✓ apps/api/test/config.test.ts (18 tests) 38ms
+ ✓ apps/platform/test/config.test.ts (15 tests) 25ms
+ ✓ apps/api/test/app.test.ts (15 tests) 291ms
+ ✓ tests/processes.test.ts (10 tests) 5697ms
+   ✓ procesos compilados (10)
+     ✓ api no arranca con configuración inválida ni muestra secretos 751ms
+     ✓ worker no arranca con configuración inválida ni muestra secretos 323ms
+     ✓ la API arranca sin base de datos: viva, pero no disponible 720ms
+     ✓ la plataforma solo escucha en el propio equipo, y no arranca con la credencial de la API 1181ms
+     ✓ api no arranca con las credenciales de la plataforma ni de soporte 512ms
+     ✓ el worker arranca sin base de datos y lo informa 303ms
+     ✓ api se cierra de forma ordenada con SIGTERM 669ms
+     ✓ platform se cierra de forma ordenada con SIGTERM 670ms
+     ✓ worker se cierra de forma ordenada con SIGTERM 314ms
+ Test Files  9 passed (9)
+      Tests  93 passed (93)
+   Start at  05:09:23
+   Duration  6.00s (tests 63%, import 25%, transform 10%, worker 1%)

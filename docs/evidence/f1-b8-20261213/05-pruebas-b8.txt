@@ -1,0 +1,53 @@
+# Pruebas del bloque 8 con su nombre, 0ba7adf, Windows 11 contra PostgreSQL 18, 2026-12-13
+✓ db/test/inventory-concurrency.test.ts > B8-15 a B8-18 ajustes concurrentes > B8-15 veinte sumas y restas a la vez sobre 50: nada se pierde, cadena continua, reconciliación vacía 534ms
+✓ db/test/inventory-concurrency.test.ts > B8-15 a B8-18 ajustes concurrentes > B8-16 diez restas de 1 a la vez sobre 5: cinco pasan, cinco GD017, queda 0 68ms
+✓ db/test/inventory-concurrency.test.ts > B8-15 a B8-18 ajustes concurrentes > B8-17 recuento con la versión leída antes de un ajuste: GD004; el ajuste no se pierde 40ms
+✓ db/test/inventory-concurrency.test.ts > B8-15 a B8-18 ajustes concurrentes > B8-18 la misma clave a la vez: confirmada la primera, la segunda devuelve el original; revertida, la segunda lo crea 78ms
+✓ db/test/inventory-concurrency.test.ts > B8-19 ciclos de §5.1 y bloqueos reales > lock_inventory toma la fila con FOR NO KEY UPDATE: otra conexión no la bloquea, pero sí la referencia 51ms
+✓ db/test/inventory-concurrency.test.ts > B8-19 ciclos de §5.1 y bloqueos reales > pares en ambos sentidos: cada uno termina o recibe un conflicto, y la espera ocurre en la fila del comercio 2837ms
+✓ db/test/inventory-concurrency.test.ts > B8-19 ciclos de §5.1 y bloqueos reales > carga mezclada en dos comercios, ocho conexiones, 500 operaciones por semilla: sin bloqueos mutuos y reconciliación vacía 13170ms
+✓ apps/api/test/db/inventory.test.ts > B8-10 a B8-14 por la ruta > B8-10 el alta crea el inventario simple y disponible del producto directo y de la variante; el producto con variantes no tiene 15ms
+✓ apps/api/test/db/inventory.test.ts > B8-10 a B8-14 por la ruta > B8-11 modalidad: a cuantificado con 10, repetido 409, anticuada 409, decimales no admitidos 400, y vuelta a simple 109ms
+✓ apps/api/test/db/inventory.test.ts > B8-10 a B8-14 por la ruta > B8-12 ajustes y recuentos: antes, diferencia y después; exceso 409 sin cambios; simple 409; anticuada 409; sin cambio, diferencia 0 133ms
+✓ apps/api/test/db/inventory.test.ts > B8-10 a B8-14 por la ruta > B8-13 disponibilidad simple: cambia con registro y auditoría, sin movimiento; mismo valor sin registro; cuantificado 409 86ms
+✓ apps/api/test/db/inventory.test.ts > B8-10 a B8-14 por la ruta > B8-14 idempotencia: misma clave y contenido, mismo movimiento; otra cantidad 409; sin cabecera 400; otro actor, otra operación 92ms
+✓ apps/api/test/db/inventory.test.ts > B8-10 a B8-14 por la ruta > B8-05 PATCH con otra escala: 409 sin cambios; con la misma, pasa 44ms
+✓ apps/api/test/db/inventory.test.ts > B8-20 matriz de permisos de cada ruta > Owner y Admin escriben, Operator lee y no ajusta; sin sesión 401; ajeno 404; los denegados no cambian nada 1690ms
+✓ apps/api/test/db/inventory.test.ts > B8-20 matriz de permisos de cada ruta > Owner sin segundo factor, membresía, usuario o comercio suspendidos: denegado y sin cambios 1227ms
+✓ apps/api/test/db/inventory.test.ts > B8-22 y B8-28 identificadores ajenos, listas y contratos > B8-22 inventario, movimiento o cursor de B en las rutas de A: 404 o nada de B, sin cambios 71ms
+✓ apps/api/test/db/inventory.test.ts > B8-22 y B8-28 identificadores ajenos, listas y contratos > B8-28 paginación y filtros de inventario y movimientos; cursor mal formado 400 121ms
+✓ apps/api/test/db/inventory.test.ts > B8-22 y B8-28 identificadores ajenos, listas y contratos > B8-28 contratos estrictos: campos desconocidos, cantidad como número, tipos erróneos; nada cambia 57ms
+✓ db/test/inventory-data.test.ts > B8-01 esquema del inventario > disparadores: definición, momento, condición WHEN y modo diferible; activos y los únicos 8ms
+✓ db/test/inventory-data.test.ts > B8-01 esquema del inventario > sus funciones son SECURITY INVOKER, con search_path fijo y sin variables de sesión 5ms
+✓ db/test/inventory-data.test.ts > B8-01 esquema del inventario > restricciones con su definición, foráneas no diferibles, e índices 11ms
+✓ db/test/inventory-data.test.ts > B8-02, B8-03 y B8-29 RLS > B8-02 saas_app solo ve su comercio, sin contexto nada, y no escribe 33ms
+✓ db/test/inventory-data.test.ts > B8-02, B8-03 y B8-29 RLS > B8-03 FORCE alcanza al dueño: no ve filas ni inserta 26ms
+✓ db/test/inventory-data.test.ts > B8-02, B8-03 y B8-29 RLS > B8-29 soporte y plataforma no leen el inventario, ni con una autorización activa de cada grupo 129ms
+✓ db/test/inventory-data.test.ts > B8-04 y B8-05 relaciones y escala > B8-04 ninguna relación cruza comercios ni modalidades; no se reasigna ni se borra 76ms
+✓ db/test/inventory-data.test.ts > B8-04 y B8-05 relaciones y escala > B8-05 decimales y foráneas de escala; con FORCE, la sonda sin política en products pasa la comprobación (P1) 27ms
+✓ db/test/inventory-data.test.ts > B8-04 y B8-05 relaciones y escala > B8-05 opción C: la escala no cambia, ni como saas_guard, ni con permiso, ni por las funciones 84ms
+✓ db/test/inventory-data.test.ts > B8-06 disparadores bajo los roles reales y sin depender del contexto > saas_guard con el contexto vacío, con el de B y con un valor arbitrario; y el superusuario: el mismo resultado 264ms
+✓ db/test/inventory-data.test.ts > B8-06 disparadores bajo los roles reales y sin depender del contexto > saas_app que cambia el contexto no altera el resultado: ni opera en A desde B, ni evita el disparador al confirmar 33ms
+✓ db/test/inventory-data.test.ts > B8-06 disparadores bajo los roles reales y sin depender del contexto > una sonda que no ve la fila que el disparador necesita falla cerrada, aunque los datos sean correctos 75ms
+✓ db/test/inventory-data.test.ts > B8-07, B8-08 y B8-09 forma de las filas > B8-07 modalidades y cantidades: cada fila mal formada, error de CHECK 18ms
+✓ db/test/inventory-data.test.ts > B8-07, B8-08 y B8-09 forma de las filas > B8-08 los registros no cambian ni se borran: saas_guard sin permiso; con permiso, el disparador 45ms
+✓ db/test/inventory-data.test.ts > B8-07, B8-08 y B8-09 forma de las filas > B8-09 cada celda de la forma de los registros, error de CHECK, NOT NULL o índice único 133ms
+✓ db/test/inventory-data.test.ts > B8-31 trazabilidad obligatoria > D1 y D2: alta solo simple y en la versión 1; cada cambio sube la versión exactamente en 1 21ms
+✓ db/test/inventory-data.test.ts > B8-31 trazabilidad obligatoria > D3 y D4 al confirmar: registro ausente, incoherente, en la tabla equivocada o sin cambio; dos cambios correctos pasan 128ms
+✓ db/test/inventory-data.test.ts > B8-31 trazabilidad obligatoria > dos conexiones registran a la vez la misma versión, una en cada tabla: la segunda espera en D4 y falla al confirmar 63ms
+✓ db/test/inventory-data.test.ts > B8-20, B8-21, B8-23 y B8-24 permisos y auditoría en las funciones > B8-20 en las funciones, sin la comprobación de la API: el operador recibe GD003 en cada acción, sin cambios 25ms
+✓ db/test/inventory-data.test.ts > B8-20, B8-21, B8-23 y B8-24 permisos y auditoría en las funciones > B8-21 suspender membresía, usuario o comercio después de entrar y antes de la función: GD003, sin cambios 95ms
+✓ db/test/inventory-data.test.ts > B8-20, B8-21, B8-23 y B8-24 permisos y auditoría en las funciones > B8-23 un registro por acción, sin cantidades, con from y to en modalidad y disponibilidad 67ms
+✓ db/test/inventory-data.test.ts > B8-20, B8-21, B8-23 y B8-24 permisos y auditoría en las funciones > B8-24 si el registro de auditoría falla, ninguna acción del inventario cambia nada 52ms
+✓ db/test/inventory-data.test.ts > B8-27 reconciliación > sin diferencias, nada; cada tipo de §5.5 aparece solo, con su inventario y su versión; nada se corrige 267ms
+✓ db/test/inventory-data.test.ts > B8-27 reconciliación > el comando: sin diferencias, código 0; con una, su línea y código 1; con argumentos u otra credencial, se niega 2792ms
+✓ db/test/inventory-migration.test.ts > B8-25 relleno de los elementos existentes > un inventario simple y disponible por elemento vendible, en cada comercio, también el suspendido; con evidencia por comercio 1539ms
+✓ db/test/inventory-migration.test.ts > B8-25 relleno de los elementos existentes > comercios sin elementos: cero esperadas y cero insertadas en cada uno 1342ms
+✓ db/test/inventory-migration.test.ts > B8-26 contrato de @insert > solo los dos archivos reales se aceptan; los mal formados se rechazan antes de ejecutar 5ms
+✓ db/test/inventory-migration.test.ts > B8-26 contrato de @insert > al ejecutar > una columna de origen inexistente: se rechaza antes de escribir 172ms
+✓ db/test/inventory-migration.test.ts > B8-26 contrato de @insert > al ejecutar > insertadas distintas de esperadas, provocado con un disparador de prueba: se revierte entera 260ms
+✓ db/test/inventory-migration.test.ts > B8-26 contrato de @insert > al ejecutar > @pending que intenta mirar otro comercio: dentro del comercio en curso no ve nada de los demás (T4) y la diferencia revierte 252ms
+✓ db/test/inventory-migration.test.ts > B8-26 contrato de @insert > al ejecutar > los archivos reales se aplican; repetidos con otro nombre, cero insertadas 963ms
+
+ Test Files  4 passed (4)
+      Tests  49 passed (49)

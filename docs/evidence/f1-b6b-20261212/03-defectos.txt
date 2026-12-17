@@ -1,0 +1,117 @@
+# 104 defectos introducidos a propósito, 2026-12-12
+# 0 a 46: los de 6A, repetidos. 47 a 103: nuevos de 6B. Cada ejecución se detiene en el primer fallo.
+
+## Tanda completa
+
+0 DETECTADO (1) quitar la capacidad :: B6-02 cada ruta con cada rol, sin membresía y en otro comercio > solo lo permitido, y lo ajeno no existe
+ 1 DETECTADO (1) quitar el bloqueo del comercio :: B6-06 escenarios de §3.3 con el orden fijado > 2. dos Owner que se degradan a sí mismos
+ 2 DETECTADO (1) quitar el bloqueo de la membresia :: B6-06 escenarios de §3.3 con el orden fijado > D14: una membresía bloqueada por el administrador también se espera y se vuelve a leer
+ 3 DETECTADO (1) invertir dos bloqueos :: B6-06 escenarios de §3.3 con el orden fijado > 200 repeticiones al azar: siempre queda un Owner y ningún bloqueo mutuo
+ 4 DETECTADO (1) quitar la regla del ultimo Owner :: B6-05 y §3.2: cambios de miembros > el último Owner no se puede degradar, suspender ni revocar; tampoco si el otro está suspendido en toda la plataforma
+ 5 DETECTADO (1) quitar la comprobacion del correo invitado :: B6-07 invitaciones que no valen > vencida, revocada, usada, de otro correo, inexistente o conociendo solo la huella
+ 6 DETECTADO (1) quitar la del Owner que invito :: B6-07 invitaciones que no valen > Owner que invitó, expulsado
+ 7 DETECTADO (1) fijar el contexto al aceptar :: B6-23 aceptar no da acceso hasta la transacción siguiente > antes, durante y después de la función no se ve nada del comercio
+ 8 DETECTADO (1) quitar el estado en auth al autenticar :: B6-27 iniciar sesión a la vez que se suspende > ninguna sesión sirve mientras esté suspendido
+ 9 DETECTADO (1) quitar el estado en auth al entrar :: B6-09 usuario suspendido > al entrar, la misma respuesta que con la contraseña equivocada, también con segundo factor y al frenar
+10 DETECTADO (1) quitar el estado en app :: B6-26 suspensión contra una operación sensible, con el orden fijado > entre la autenticación y la entrada: denegada en todos sus comercios, y no aparece ninguno
+11 DETECTADO (1) quitar el bloqueo del estado :: B6-26 suspensión contra una operación sensible, con el orden fijado > primero change, con operaciones previas: true. La operación anterior termina; la posterior se rechaza
+12 DETECTADO (1) dar UPDATE de membresias a saas_app :: B6-05 y §3.2: cambios de miembros > con SQL directo, saas_app no escribe nada en app ni llega a las funciones internas
+13 DETECTADO (1) omitir un campo de la huella :: B6-32 la misma huella en PostgreSQL y en Node > registros reales, con todos los campos, nulos y microsegundos
+14 DETECTADO (1) no verificar antes de publicar :: B6-18 y B6-43 alteraciones hechas por el administrador > cambiar version
+15 DETECTADO (1) confirmar un checkpoint sin leerlo :: B6-33 a B6-35 checkpoints > una respuesta correcta sin el objeto guardado, o con otro contenido, no confirma
+16 DETECTADO (1) no borrar la confirmacion al cambiar la contraseña :: B6-37 cuándo deja de valer > cambiar la contraseña la borra también en la sesión que se conserva
+17 DETECTADO (1) quitar la marca abandonada :: B6-16 y B6-38 cambiar la contraseña, cortada en cada paso > 5. el proceso cae tras la intención: no aplicada. Si en realidad era lento, su cambio ya no puede entrar
+18 DETECTADO (1) C1 admitir otro aislamiento :: C1 y C2: condiciones de entrada de las funciones > ninguna función que cambia datos trabaja en repeatable read
+19 DETECTADO (1) C2 membresia de cualquier comercio :: C1 y C2: condiciones de entrada de las funciones > una membresía o una invitación de otro comercio no existe
+20 DETECTADO (1) C3 no marcar la reactivacion sustituida :: C3 reactivar y suspender, en todos los órdenes y con cortes > una reactivación anterior nunca anula una suspensión posterior, y ambas bases coinciden
+21 DETECTADO (1) C3 suspension repetida sin mirar la fila :: C3 reactivar y suspender, en todos los órdenes y con cortes > repetir un paso ya terminado no cambia nada
+22 DETECTADO (1) C3 reactivar primero en app :: C3 reactivar y suspender, en todos los órdenes y con cortes > el cambio de la reactivación sigue abierto cuando llega la suspensión: espera, y queda suspendido
+23 DETECTADO (1) C4 no comprobar el correo al crear la cuenta :: invitaciones por las rutas (B6-07, B6-23, B6-41 y C4) > C4: enlace válido con otro correo, o correo que ya tiene cuenta: misma respuesta y ninguna cuenta nueva
+24 DETECTADO (1) C4 responder distinto si ya hay cuenta :: invitaciones por las rutas (B6-07, B6-23, B6-41 y C4) > C4: enlace válido con otro correo, o correo que ya tiene cuenta: misma respuesta y ninguna cuenta nueva
+25 DETECTADO (1) C5 lanzar la discrepancia como error :: B6-18 y B6-43 alteraciones hechas por el administrador > cambiar version
+26 DETECTADO (1) no exigir la identidad confirmada :: B6-08 operaciones que exigen identidad confirmada > sin confirmarla, o ya vencida, no cambia nada; leer sí se puede
+27 DETECTADO (1) confirmar toda la cuenta y no la sesion :: B6-37 cuándo deja de valer > generar códigos nuevos la borra en todas las sesiones de la cuenta, y en ninguna otra
+28 DETECTADO (1) no volver a comprobar la contraseña al guardar :: B6-37 cuándo deja de valer > nunca queda confirmada con la contraseña anterior
+29 DETECTADO (1) no volver a comprobar el factor al guardar :: B6-37 cuándo deja de valer > ni si el factor o sus códigos cambian entretanto
+30 DETECTADO (1) no exigir el codigo :: B6-36 la confirmación es de una sesión y la decide el servidor > con factor hace falta el código, aunque la contraseña sea buena; sin factor, no se admite
+31 DETECTADO (1) plazo de 20 minutos :: B6-37 cuándo deja de valer > a los 9 minutos vale y a los 11 no
+32 DETECTADO (1) regenerar codigos no borra la confirmacion :: B6-37 cuándo deja de valer > generar códigos nuevos la borra en todas las sesiones de la cuenta, y en ninguna otra
+33 DETECTADO (1) 403 para lo ajeno :: B6-02 cada ruta con cada rol, sin membresía y en otro comercio > solo lo permitido, y lo ajeno no existe
+34 DETECTADO (1) no comprobar la version :: B6-05 y §3.2: cambios de miembros > B6-21 versión anticuada: conflicto sin cambios
+35 DETECTADO (1) If-Match opcional :: B6-05, B6-21 y configuración, por la ruta > sin versión, mal escrita o anticuada: sin cambios
+36 DETECTADO (1) no anotar denegaciones :: B6-02 cada ruta con cada rol, sin membresía y en otro comercio > las denegaciones quedan en la auditoría de la plataforma, una por persona y comercio
+37 DETECTADO (1) no reconocer la conexion rota :: B6-25 la conexión se pierde justo al confirmar > cada cambio se aplica una vez, con un solo registro, y quien llama recibe el resultado
+38 DETECTADO (1) decir denegado cuando no se sabe :: B6-25 la conexión se pierde justo al confirmar > si el corte le quitó a uno mismo el permiso, dice que no puede confirmarlo, no que fue denegado
+39 DETECTADO (1) repetir aplica dos veces :: B6-25 la conexión se pierde justo al confirmar > cada cambio se aplica una vez, con un solo registro, y quien llama recibe el resultado
+40 DETECTADO (1) invitar levanta una suspension :: B6-07 invitaciones que no valen > a quien ya es miembro no le cambia nada; a quien fue revocado lo reactiva con el rol nuevo
+41 DETECTADO (1) correo en la auditoria :: B5-11 respuestas y registros de todos los flujos > B6-19 miembros, invitaciones, confirmación y suspensión: tampoco, ni en la auditoría
+42 DETECTADO (1) reactivar conserva sesiones :: B6-27 iniciar sesión a la vez que se suspende > el peor caso sin azar: sesión creada después del borrado. No sirve, y desaparece al reactivar
+43 DETECTADO (1) operar sobre la cuenta de otro :: la API no puede hacer lo que es de la plataforma > ni anotar operaciones de otra persona o de otra lista, ni cambiar estados
+44 DETECTADO (1) dar por completada la de Better Auth :: B6-38 operaciones de Better Auth, que no comparten transacción > cortada antes de escribir su fila: resultado desconocido, nunca completada ni no aplicada
+45 DETECTADO (1) probar codigos llena la auditoria :: B6-38 operaciones de Better Auth, que no comparten transacción > probar códigos sin límite no llena la auditoría
+46 DETECTADO (1) ejecutar sin anotar la intencion :: B6-16 y B6-38 cambiar la contraseña, cortada en cada paso > 1. no se puede anotar la intención: no se ejecuta
+47 DETECTADO (1) B leer sin registro previo :: B6-13 y B6-14 sin registro previo no se ve nada; con él, solo ese comercio y ese grupo > cada grupo abre su tabla y ninguna otra
+48 DETECTADO (1) B volver al contexto por variable (A1) :: B6-13 y B6-14 sin registro previo no se ve nada; con él, solo ese comercio y ese grupo > cada grupo abre su tabla y ninguna otra
+49 DETECTADO (1) B un grupo abre otra tabla :: B6-13 y B6-14 sin registro previo no se ve nada; con él, solo ese comercio y ese grupo > cada grupo abre su tabla y ninguna otra
+50 DETECTADO (1) B intento valido en otra transaccion :: B6-13 y B6-14 sin registro previo no se ve nada; con él, solo ese comercio y ese grupo > cada grupo abre su tabla y ninguna otra
+51 NO DETECTADO (0) B intento valido en otra conexion ::
+52 DETECTADO (1) B intento sin caducidad de 30 s :: B6-29 un intento sirve para una sola transacción > ni otra transacción de la misma conexión, ni otra conexión, ni pasados 30 segundos
+53 DETECTADO (1) B leer tras revocar :: B6-13 y B6-14 sin registro previo no se ve nada; con él, solo ese comercio y ese grupo > autorización revocada por el Owner: no se abre otro intento, y el ya abierto deja de ver en la consulta siguiente
+54 DETECTADO (1) B leer tras vencer :: B6-13 y B6-14 sin registro previo no se ve nada; con él, solo ese comercio y ese grupo > autorización vencida: no se abre otro intento, y el ya abierto deja de ver en la consulta siguiente
+55 DETECTADO (1) B leer con el comercio suspendido :: B6-13 y B6-14 sin registro previo no se ve nada; con él, solo ese comercio y ese grupo > autorización de un comercio suspendido: no se abre otro intento, y el ya abierto deja de ver en la consulta siguiente
+56 DETECTADO (1) B leer con el solicitante suspendido :: B6-13 y B6-14 sin registro previo no se ve nada; con él, solo ese comercio y ese grupo > autorización de una persona suspendida: no se abre otro intento, y el ya abierto deja de ver en la consulta siguie
+57 DETECTADO (1) B entrar con el intento de otra persona :: B6-29 un intento sirve para una sola transacción > B6-42 intento de otra persona, o segundo intento en la misma transacción
+58 DETECTADO (1) B abrir sin autorizacion vigente :: B6-13 y B6-14 sin registro previo no se ve nada; con él, solo ese comercio y ese grupo > autorización vencida: no se abre otro intento, y el ya abierto deja de ver en la consulta siguiente
+59 DETECTADO (1) B abrir un grupo no autorizado :: B6-13 y B6-14 sin registro previo no se ve nada; con él, solo ese comercio y ese grupo > B6-14 grupo no autorizado, o comercio y autorización que no son suyos
+60 DETECTADO (1) B abrir con la autorizacion de otro :: B6-13 y B6-14 denegaciones por la ruta real > rechazada, revocada, vencida, caducada sin responder o de otra persona
+61 DETECTADO (1) B abrir sin ser administrador :: B6-13 y B6-14 sin registro previo no se ve nada; con él, solo ese comercio y ese grupo > autorización de una persona suspendida: no se abre otro intento, y el ya abierto deja de ver en la consulta siguiente
+62 DETECTADO (1) B confirmacion asincrona :: B6-30 y B6-31 registro durable y resultado > B6-31 aunque la sesión pida confirmación asíncrona, la del registro es síncrona
+63 DETECTADO (1) B aceptar fsync apagado :: B6-30 y B6-31 registro durable y resultado > B6-31 sin fsync en el servidor, no se registra ni se lee
+64 DETECTADO (1) B abrir con la auditoria en duda :: B6-30 y B6-31 registro durable y resultado > B6-43 con la cadena del comercio en duda, soporte queda detenido
+65 NO DETECTADO (0) B abrir sin bloquear comercio ni autorizacion ::
+66 DETECTADO (1) B abrir sin auditoria :: B6-15 y B6-44 nadie reúne pedir, aprobar y leer > A3: cada persona ve solo lo suyo, con el estado real, y nada si ya no es administradora
+67 DETECTADO (1) B cambiar un resultado ya anotado :: B6-30 y B6-31 registro durable y resultado > el resultado se anota una vez; repetirlo devuelve el primero
+68 DETECTADO (1) B desconocido antes de cinco minutos :: B6-30 y B6-31 registro durable y resultado > el resultado se anota una vez; repetirlo devuelve el primero
+69 DETECTADO (1) B entregar sin resultado anotado :: B6-30 registro previo y fallos > si no se puede anotar el resultado, los datos no se entregan; a los cinco minutos, resultado desconocido
+70 DETECTADO (1) B no anotar la lectura fallida :: B6-30 registro previo y fallos > si la lectura falla, el intento queda con su resultado
+71 DETECTADO (1) B aprobar la propia solicitud :: B6-15 y B6-44 nadie reúne pedir, aprobar y leer > quien pide no puede aprobar, aunque sea Owner; otro Owner sí
+72 DETECTADO (1) B decide cualquier miembro :: B6-15 y B6-44 nadie reúne pedir, aprobar y leer > quien pide no puede aprobar, aunque sea Owner; otro Owner sí
+73 DETECTADO (1) B decidir la de otro comercio :: B6-13 y B6-14 denegaciones por la ruta real > un grupo no autorizado, y un comercio ajeno para quien aprueba
+74 DETECTADO (1) B aprobar una caducada :: B6-13 y B6-14 sin registro previo no se ve nada; con él, solo ese comercio y ese grupo > solicitud sin responder, rechazada o caducada: no abre
+75 DETECTADO (1) B aprobar dos veces renueva el plazo :: B6-13 y B6-14 denegaciones por la ruta real > solo un Owner con la identidad confirmada decide; ni Admin ni Operador ven las solicitudes
+76 DETECTADO (1) B varias solicitudes abiertas :: B6-15 y B6-44 nadie reúne pedir, aprobar y leer > la solicitud fija límites: grupos conocidos, de 1 minuto a 4 horas, motivo sin correos, y una a la vez
+77 DETECTADO (1) B pedir sin ser administrador :: B6-15 y B6-44 nadie reúne pedir, aprobar y leer > la solicitud fija límites: grupos conocidos, de 1 minuto a 4 horas, motivo sin correos, y una a la vez
+78 DETECTADO (1) B crear comercio sin ser administrador :: B6-10 la plataforma crea comercio y Owner juntos, y no puede tocar uno existente > sin Owner válido, sin ser administrador o con datos no válidos: no queda nada a medias
+79 DETECTADO (1) B dueño suspendido :: B6-10 la plataforma crea comercio y Owner juntos, y no puede tocar uno existente > sin Owner válido, sin ser administrador o con datos no válidos: no queda nada a medias
+80 DETECTADO (1) B crear sin registro :: B6-10 la plataforma crea comercio y Owner juntos, y no puede tocar uno existente > quedan el comercio activo, un solo Owner y el registro en ambas cadenas
+81 DETECTADO (1) B suspender comercio sin ser administrador :: B6-12 suspender y reactivar un comercio > solo un administrador activo; con comercio inexistente o estado desconocido, error
+82 DETECTADO (1) B suspender no cierra el soporte :: B6-12 suspender y reactivar un comercio > suspender cierra el soporte vigente y pendiente; reactivar no lo devuelve
+83 DETECTADO (1) B suspender sin bloquear el comercio :: B6-12 suspender y reactivar un comercio > a la vez que una operación sensible, primero suspend
+84 DETECTADO (1) B actor cualquiera suspende usuarios :: administradores de plataforma > operaciones de cuenta con actor: exigen ser administrador y solo crear, suspender y reactivar
+85 DETECTADO (1) B actor cualquiera crea cuentas :: administradores de plataforma > operaciones de cuenta con actor: exigen ser administrador y solo crear, suspender y reactivar
+86 DETECTADO (1) B la plataforma restablece contraseñas :: administradores de plataforma > operaciones de cuenta con actor: exigen ser administrador y solo crear, suspender y reactivar
+87 DETECTADO (1) B cuenta creada sin motivo :: administradores de plataforma > operaciones de cuenta con actor: exigen ser administrador y solo crear, suspender y reactivar
+88 DETECTADO (1) B plataforma escribe membresias :: catálogo del producto: B4-01, 02, 14, 17, 18, 24 y 31 > privileges coincide con la lista cerrada
+89 DETECTADO (1) B plataforma lee miembros :: catálogo del producto: B4-01, 02, 14, 17, 18, 24 y 31 > privileges coincide con la lista cerrada
+90 DETECTADO (1) B plataforma aprueba soporte :: catálogo del producto: B4-01, 02, 14, 17, 18, 24 y 31 > privileges coincide con la lista cerrada
+91 NO DETECTADO (0) B plataforma nombra administradores ::
+92 DETECTADO (1) B soporte escribe :: catálogo del producto: B4-01, 02, 14, 17, 18, 24 y 31 > privileges coincide con la lista cerrada
+93 DETECTADO (1) B soporte lee credenciales :: catálogo del producto: B4-01, 02, 14, 17, 18, 24 y 31 > privileges coincide con la lista cerrada
+94 DETECTADO (1) B soporte alcanza auth :: catálogo del producto: B4-01, 02, 14, 17, 18, 24 y 31 > privileges coincide con la lista cerrada
+95 DETECTADO (1) B sin exigir segundo factor :: B6-11 quién entra en la plataforma > sin sesión, con la del panel, sin segundo factor o sin ser administrador: nada
+96 DETECTADO (1) B sin comprobar administrador :: B6-11 quién entra en la plataforma > sin sesión, con la del panel, sin segundo factor o sin ser administrador: nada
+97 DETECTADO (1) B sin exigir identidad confirmada :: B6-11 quién entra en la plataforma > lo sensible exige identidad confirmada; lo demás, no
+98 DETECTADO (1) B pedir soporte sin identidad confirmada :: B6-11 quién entra en la plataforma > lo sensible exige identidad confirmada; lo demás, no
+99 DETECTADO (1) B crear comercio sin identidad confirmada :: B6-11 quién entra en la plataforma > lo sensible exige identidad confirmada; lo demás, no
+100 DETECTADO (1) B sesion del panel vale en la plataforma :: B6-11 quién entra en la plataforma > sin sesión, con la del panel, sin segundo factor o sin ser administrador: nada
+101 DETECTADO (1) B sin comprobar el origen :: B6-11 quién entra en la plataforma > toda escritura exige un origen permitido, con cookie o sin ella
+102 DETECTADO (1) B correo en el registro :: B6-19 respuestas, registros y auditoría > sin contraseñas, códigos, correos ni secretos, salvo la entrega única
+103 DETECTADO (1) B contraseña en el registro :: B6-19 respuestas, registros y auditoría > sin contraseñas, códigos, correos ni secretos, salvo la entrega única
+sin detectar: ['B intento valido en otra conexion', 'B abrir sin bloquear comercio ni autorizacion', 'B plataforma nombra administradores']
+
+## Los tres no detectados, tras corregir la prueba del 51 y los defectos 65 y 91
+
+51 DETECTADO (1) B intento valido en otra conexion :: B6-29 un intento sirve para una sola transacción > la misma hora de inicio en otro proceso no basta: cuentan los dos datos
+65 DETECTADO (1) B abrir sin bloquear comercio ni autorizacion :: concurrencia > revocar a la vez que se abre un intento: en ningún orden se lee después de la revocación
+91 DETECTADO (1) B plataforma nombra administradores :: catálogo del producto: B4-01, 02, 14, 17, 18, 24 y 31 > privileges coincide con la lista cerrada
+sin detectar: []

@@ -1,0 +1,520 @@
+
+ RUN  v5.1.2 C:/saas-comercios
+
+ ❯ db/test/retry-authorization.test.ts (76 tests | 57 failed) 4872ms
+   ❯ guard.change_member: repetición con el mismo identificador de operación (4)
+     × membresía revocada después de entrar: GD003, nada devuelto, sin segunda auditoría 69ms
+     × usuario suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría 60ms
+     × comercio suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría 41ms
+   ❯ guard.update_tenant: repetición con el mismo identificador de operación (4)
+     × membresía revocada después de entrar: GD003, nada devuelto, sin segunda auditoría 61ms
+     × usuario suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría 62ms
+     × comercio suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría 68ms
+   ❯ guard.create_invitation: repetición con el mismo identificador de operación (4)
+     × membresía revocada después de entrar: GD003, nada devuelto, sin segunda auditoría 36ms
+     × usuario suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría 31ms
+     × comercio suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría 31ms
+   ❯ guard.revoke_invitation: repetición con el mismo identificador de operación (4)
+     × membresía revocada después de entrar: GD003, nada devuelto, sin segunda auditoría 39ms
+     × usuario suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría 38ms
+     × comercio suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría 35ms
+   ❯ guard.decide_support: repetición con el mismo identificador de operación (4)
+     × membresía revocada después de entrar: GD003, nada devuelto, sin segunda auditoría 38ms
+     × usuario suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría 33ms
+     × comercio suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría 34ms
+   ❯ guard.create_category: repetición con el mismo identificador de operación (4)
+     × membresía revocada después de entrar: GD003, nada devuelto, sin segunda auditoría 35ms
+     × usuario suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría 29ms
+     × comercio suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría 31ms
+   ❯ guard.update_category: repetición con el mismo identificador de operación (4)
+     × membresía revocada después de entrar: GD003, nada devuelto, sin segunda auditoría 40ms
+     × usuario suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría 35ms
+     × comercio suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría 35ms
+   ❯ guard.set_category_state: repetición con el mismo identificador de operación (4)
+     × membresía revocada después de entrar: GD003, nada devuelto, sin segunda auditoría 38ms
+     × usuario suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría 34ms
+     × comercio suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría 35ms
+   ❯ guard.create_product: repetición con el mismo identificador de operación (4)
+     × membresía revocada después de entrar: GD003, nada devuelto, sin segunda auditoría 34ms
+     × usuario suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría 29ms
+     × comercio suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría 30ms
+   ❯ guard.update_product: repetición con el mismo identificador de operación (4)
+     × membresía revocada después de entrar: GD003, nada devuelto, sin segunda auditoría 40ms
+     × usuario suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría 36ms
+     × comercio suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría 36ms
+   ❯ guard.set_product_state: repetición con el mismo identificador de operación (4)
+     × membresía revocada después de entrar: GD003, nada devuelto, sin segunda auditoría 40ms
+     × usuario suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría 35ms
+     × comercio suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría 35ms
+   ❯ guard.set_product_publication: repetición con el mismo identificador de operación (4)
+     × membresía revocada después de entrar: GD003, nada devuelto, sin segunda auditoría 39ms
+     × usuario suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría 35ms
+     × comercio suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría 37ms
+   ❯ guard.create_variant: repetición con el mismo identificador de operación (4)
+     × membresía revocada después de entrar: GD003, nada devuelto, sin segunda auditoría 40ms
+     × usuario suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría 36ms
+     × comercio suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría 36ms
+   ❯ guard.update_variant: repetición con el mismo identificador de operación (4)
+     × membresía revocada después de entrar: GD003, nada devuelto, sin segunda auditoría 45ms
+     × usuario suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría 41ms
+     × comercio suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría 42ms
+   ❯ guard.set_variant_state: repetición con el mismo identificador de operación (4)
+     × membresía revocada después de entrar: GD003, nada devuelto, sin segunda auditoría 44ms
+     × usuario suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría 41ms
+     × comercio suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría 41ms
+   ❯ guard.set_tenant_visibility: repetición con el mismo identificador de operación (4)
+     × membresía revocada después de entrar: GD003, nada devuelto, sin segunda auditoría 32ms
+     × usuario suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría 28ms
+     × comercio suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría 29ms
+   ❯ guard.adjust_inventory: repetición con el mismo identificador de operación (4)
+     × membresía revocada después de entrar: GD003, nada devuelto, sin segunda auditoría 47ms
+     × usuario suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría 44ms
+     × comercio suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría 44ms
+   ❯ guard.set_inventory_tracking: repetición con el mismo identificador de operación (4)
+     × membresía revocada después de entrar: GD003, nada devuelto, sin segunda auditoría 41ms
+     × usuario suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría 37ms
+     × comercio suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría 37ms
+   ❯ guard.set_inventory_availability: repetición con el mismo identificador de operación (4)
+     × membresía revocada después de entrar: GD003, nada devuelto, sin segunda auditoría 41ms
+     × usuario suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría 37ms
+     × comercio suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría 54ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 57 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  db/test/retry-authorization.test.ts > guard.change_member: repetición con el mismo identificador de operación > membresía revocada después de entrar: GD003, nada devuelto, sin segunda auditoría
+ FAIL  db/test/retry-authorization.test.ts > guard.change_member: repetición con el mismo identificador de operación > usuario suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría
+ FAIL  db/test/retry-authorization.test.ts > guard.change_member: repetición con el mismo identificador de operación > comercio suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría
+ FAIL  db/test/retry-authorization.test.ts > guard.update_tenant: repetición con el mismo identificador de operación > membresía revocada después de entrar: GD003, nada devuelto, sin segunda auditoría
+ FAIL  db/test/retry-authorization.test.ts > guard.update_tenant: repetición con el mismo identificador de operación > usuario suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría
+ FAIL  db/test/retry-authorization.test.ts > guard.update_tenant: repetición con el mismo identificador de operación > comercio suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría
+ FAIL  db/test/retry-authorization.test.ts > guard.update_category: repetición con el mismo identificador de operación > membresía revocada después de entrar: GD003, nada devuelto, sin segunda auditoría
+ FAIL  db/test/retry-authorization.test.ts > guard.update_category: repetición con el mismo identificador de operación > usuario suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría
+ FAIL  db/test/retry-authorization.test.ts > guard.update_category: repetición con el mismo identificador de operación > comercio suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría
+ FAIL  db/test/retry-authorization.test.ts > guard.set_category_state: repetición con el mismo identificador de operación > membresía revocada después de entrar: GD003, nada devuelto, sin segunda auditoría
+ FAIL  db/test/retry-authorization.test.ts > guard.set_category_state: repetición con el mismo identificador de operación > usuario suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría
+ FAIL  db/test/retry-authorization.test.ts > guard.set_category_state: repetición con el mismo identificador de operación > comercio suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría
+ FAIL  db/test/retry-authorization.test.ts > guard.update_product: repetición con el mismo identificador de operación > membresía revocada después de entrar: GD003, nada devuelto, sin segunda auditoría
+ FAIL  db/test/retry-authorization.test.ts > guard.update_product: repetición con el mismo identificador de operación > usuario suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría
+ FAIL  db/test/retry-authorization.test.ts > guard.update_product: repetición con el mismo identificador de operación > comercio suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría
+ FAIL  db/test/retry-authorization.test.ts > guard.set_product_state: repetición con el mismo identificador de operación > membresía revocada después de entrar: GD003, nada devuelto, sin segunda auditoría
+ FAIL  db/test/retry-authorization.test.ts > guard.set_product_state: repetición con el mismo identificador de operación > usuario suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría
+ FAIL  db/test/retry-authorization.test.ts > guard.set_product_state: repetición con el mismo identificador de operación > comercio suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría
+ FAIL  db/test/retry-authorization.test.ts > guard.set_product_publication: repetición con el mismo identificador de operación > membresía revocada después de entrar: GD003, nada devuelto, sin segunda auditoría
+ FAIL  db/test/retry-authorization.test.ts > guard.set_product_publication: repetición con el mismo identificador de operación > usuario suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría
+ FAIL  db/test/retry-authorization.test.ts > guard.set_product_publication: repetición con el mismo identificador de operación > comercio suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría
+ FAIL  db/test/retry-authorization.test.ts > guard.update_variant: repetición con el mismo identificador de operación > membresía revocada después de entrar: GD003, nada devuelto, sin segunda auditoría
+ FAIL  db/test/retry-authorization.test.ts > guard.update_variant: repetición con el mismo identificador de operación > usuario suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría
+ FAIL  db/test/retry-authorization.test.ts > guard.update_variant: repetición con el mismo identificador de operación > comercio suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría
+ FAIL  db/test/retry-authorization.test.ts > guard.set_variant_state: repetición con el mismo identificador de operación > membresía revocada después de entrar: GD003, nada devuelto, sin segunda auditoría
+ FAIL  db/test/retry-authorization.test.ts > guard.set_variant_state: repetición con el mismo identificador de operación > usuario suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría
+ FAIL  db/test/retry-authorization.test.ts > guard.set_variant_state: repetición con el mismo identificador de operación > comercio suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría
+ FAIL  db/test/retry-authorization.test.ts > guard.set_tenant_visibility: repetición con el mismo identificador de operación > membresía revocada después de entrar: GD003, nada devuelto, sin segunda auditoría
+ FAIL  db/test/retry-authorization.test.ts > guard.set_tenant_visibility: repetición con el mismo identificador de operación > usuario suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría
+ FAIL  db/test/retry-authorization.test.ts > guard.set_tenant_visibility: repetición con el mismo identificador de operación > comercio suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría
+ FAIL  db/test/retry-authorization.test.ts > guard.set_inventory_tracking: repetición con el mismo identificador de operación > membresía revocada después de entrar: GD003, nada devuelto, sin segunda auditoría
+ FAIL  db/test/retry-authorization.test.ts > guard.set_inventory_tracking: repetición con el mismo identificador de operación > usuario suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría
+ FAIL  db/test/retry-authorization.test.ts > guard.set_inventory_tracking: repetición con el mismo identificador de operación > comercio suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría
+ FAIL  db/test/retry-authorization.test.ts > guard.set_inventory_availability: repetición con el mismo identificador de operación > membresía revocada después de entrar: GD003, nada devuelto, sin segunda auditoría
+ FAIL  db/test/retry-authorization.test.ts > guard.set_inventory_availability: repetición con el mismo identificador de operación > usuario suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría
+ FAIL  db/test/retry-authorization.test.ts > guard.set_inventory_availability: repetición con el mismo identificador de operación > comercio suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría
+AssertionError: expected { result: 'ok', returned: 2 } to deeply equal { Object (result, returned) }
+
+- Expected
++ Received
+
+  {
+-   "result": "GD003",
+-   "returned": undefined,
++   "result": "ok",
++   "returned": 2,
+  }
+
+ ❯ db/test/retry-authorization.test.ts:130:19
+    128|     const { w, call } = await prepared(role, setup);
+    129|     const again = await repeat(w, call, () => revoke(w, c));
+    130|     expect(again).toEqual({ result: "GD003", returned: undefined });
+       |                   ^
+    131|     expect(await auditsOf(operationOf(call))).toBe(1);
+    132|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/17]⎯
+
+ FAIL  db/test/retry-authorization.test.ts > guard.create_invitation: repetición con el mismo identificador de operación > membresía revocada después de entrar: GD003, nada devuelto, sin segunda auditoría
+AssertionError: expected { result: 'ok', …(1) } to deeply equal { Object (result, returned) }
+
+- Expected
++ Received
+
+  {
+-   "result": "GD003",
+-   "returned": undefined,
++   "result": "ok",
++   "returned": "c60def3e-38b9-4cee-a9c6-90f8489c1837",
+  }
+
+ ❯ db/test/retry-authorization.test.ts:130:19
+    128|     const { w, call } = await prepared(role, setup);
+    129|     const again = await repeat(w, call, () => revoke(w, c));
+    130|     expect(again).toEqual({ result: "GD003", returned: undefined });
+       |                   ^
+    131|     expect(await auditsOf(operationOf(call))).toBe(1);
+    132|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/17]⎯
+
+ FAIL  db/test/retry-authorization.test.ts > guard.create_invitation: repetición con el mismo identificador de operación > usuario suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría
+AssertionError: expected { result: 'ok', …(1) } to deeply equal { Object (result, returned) }
+
+- Expected
++ Received
+
+  {
+-   "result": "GD003",
+-   "returned": undefined,
++   "result": "ok",
++   "returned": "d2537507-c312-4ea5-8af2-817765c44359",
+  }
+
+ ❯ db/test/retry-authorization.test.ts:130:19
+    128|     const { w, call } = await prepared(role, setup);
+    129|     const again = await repeat(w, call, () => revoke(w, c));
+    130|     expect(again).toEqual({ result: "GD003", returned: undefined });
+       |                   ^
+    131|     expect(await auditsOf(operationOf(call))).toBe(1);
+    132|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/17]⎯
+
+ FAIL  db/test/retry-authorization.test.ts > guard.create_invitation: repetición con el mismo identificador de operación > comercio suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría
+AssertionError: expected { result: 'ok', …(1) } to deeply equal { Object (result, returned) }
+
+- Expected
++ Received
+
+  {
+-   "result": "GD003",
+-   "returned": undefined,
++   "result": "ok",
++   "returned": "8c9c77c7-45c3-456b-b094-164540781dac",
+  }
+
+ ❯ db/test/retry-authorization.test.ts:130:19
+    128|     const { w, call } = await prepared(role, setup);
+    129|     const again = await repeat(w, call, () => revoke(w, c));
+    130|     expect(again).toEqual({ result: "GD003", returned: undefined });
+       |                   ^
+    131|     expect(await auditsOf(operationOf(call))).toBe(1);
+    132|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/17]⎯
+
+ FAIL  db/test/retry-authorization.test.ts > guard.revoke_invitation: repetición con el mismo identificador de operación > membresía revocada después de entrar: GD003, nada devuelto, sin segunda auditoría
+ FAIL  db/test/retry-authorization.test.ts > guard.revoke_invitation: repetición con el mismo identificador de operación > usuario suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría
+ FAIL  db/test/retry-authorization.test.ts > guard.revoke_invitation: repetición con el mismo identificador de operación > comercio suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría
+ FAIL  db/test/retry-authorization.test.ts > guard.decide_support: repetición con el mismo identificador de operación > membresía revocada después de entrar: GD003, nada devuelto, sin segunda auditoría
+ FAIL  db/test/retry-authorization.test.ts > guard.decide_support: repetición con el mismo identificador de operación > usuario suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría
+ FAIL  db/test/retry-authorization.test.ts > guard.decide_support: repetición con el mismo identificador de operación > comercio suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría
+AssertionError: expected { result: 'ok', returned: '' } to deeply equal { Object (result, returned) }
+
+- Expected
++ Received
+
+  {
+-   "result": "GD003",
+-   "returned": undefined,
++   "result": "ok",
++   "returned": "",
+  }
+
+ ❯ db/test/retry-authorization.test.ts:130:19
+    128|     const { w, call } = await prepared(role, setup);
+    129|     const again = await repeat(w, call, () => revoke(w, c));
+    130|     expect(again).toEqual({ result: "GD003", returned: undefined });
+       |                   ^
+    131|     expect(await auditsOf(operationOf(call))).toBe(1);
+    132|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/17]⎯
+
+ FAIL  db/test/retry-authorization.test.ts > guard.create_category: repetición con el mismo identificador de operación > membresía revocada después de entrar: GD003, nada devuelto, sin segunda auditoría
+AssertionError: expected { result: 'ok', …(1) } to deeply equal { Object (result, returned) }
+
+- Expected
++ Received
+
+  {
+-   "result": "GD003",
+-   "returned": undefined,
++   "result": "ok",
++   "returned": "75004c8f-8a16-446a-94f9-76cba70ff669",
+  }
+
+ ❯ db/test/retry-authorization.test.ts:130:19
+    128|     const { w, call } = await prepared(role, setup);
+    129|     const again = await repeat(w, call, () => revoke(w, c));
+    130|     expect(again).toEqual({ result: "GD003", returned: undefined });
+       |                   ^
+    131|     expect(await auditsOf(operationOf(call))).toBe(1);
+    132|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/17]⎯
+
+ FAIL  db/test/retry-authorization.test.ts > guard.create_category: repetición con el mismo identificador de operación > usuario suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría
+AssertionError: expected { result: 'ok', …(1) } to deeply equal { Object (result, returned) }
+
+- Expected
++ Received
+
+  {
+-   "result": "GD003",
+-   "returned": undefined,
++   "result": "ok",
++   "returned": "4fafdad6-4bbe-4ff2-9e01-edbd18598650",
+  }
+
+ ❯ db/test/retry-authorization.test.ts:130:19
+    128|     const { w, call } = await prepared(role, setup);
+    129|     const again = await repeat(w, call, () => revoke(w, c));
+    130|     expect(again).toEqual({ result: "GD003", returned: undefined });
+       |                   ^
+    131|     expect(await auditsOf(operationOf(call))).toBe(1);
+    132|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/17]⎯
+
+ FAIL  db/test/retry-authorization.test.ts > guard.create_category: repetición con el mismo identificador de operación > comercio suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría
+AssertionError: expected { result: 'ok', …(1) } to deeply equal { Object (result, returned) }
+
+- Expected
++ Received
+
+  {
+-   "result": "GD003",
+-   "returned": undefined,
++   "result": "ok",
++   "returned": "580be7c9-5c3f-4cf0-8fd1-7816f6dfd8f7",
+  }
+
+ ❯ db/test/retry-authorization.test.ts:130:19
+    128|     const { w, call } = await prepared(role, setup);
+    129|     const again = await repeat(w, call, () => revoke(w, c));
+    130|     expect(again).toEqual({ result: "GD003", returned: undefined });
+       |                   ^
+    131|     expect(await auditsOf(operationOf(call))).toBe(1);
+    132|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/17]⎯
+
+ FAIL  db/test/retry-authorization.test.ts > guard.create_product: repetición con el mismo identificador de operación > membresía revocada después de entrar: GD003, nada devuelto, sin segunda auditoría
+AssertionError: expected { result: 'ok', …(1) } to deeply equal { Object (result, returned) }
+
+- Expected
++ Received
+
+  {
+-   "result": "GD003",
+-   "returned": undefined,
++   "result": "ok",
++   "returned": "23b07ae1-1dcc-4ed3-92b4-d83ca4a0efb8",
+  }
+
+ ❯ db/test/retry-authorization.test.ts:130:19
+    128|     const { w, call } = await prepared(role, setup);
+    129|     const again = await repeat(w, call, () => revoke(w, c));
+    130|     expect(again).toEqual({ result: "GD003", returned: undefined });
+       |                   ^
+    131|     expect(await auditsOf(operationOf(call))).toBe(1);
+    132|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/17]⎯
+
+ FAIL  db/test/retry-authorization.test.ts > guard.create_product: repetición con el mismo identificador de operación > usuario suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría
+AssertionError: expected { result: 'ok', …(1) } to deeply equal { Object (result, returned) }
+
+- Expected
++ Received
+
+  {
+-   "result": "GD003",
+-   "returned": undefined,
++   "result": "ok",
++   "returned": "acaa63e6-c24a-46c2-a087-9f2eacf216b2",
+  }
+
+ ❯ db/test/retry-authorization.test.ts:130:19
+    128|     const { w, call } = await prepared(role, setup);
+    129|     const again = await repeat(w, call, () => revoke(w, c));
+    130|     expect(again).toEqual({ result: "GD003", returned: undefined });
+       |                   ^
+    131|     expect(await auditsOf(operationOf(call))).toBe(1);
+    132|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/17]⎯
+
+ FAIL  db/test/retry-authorization.test.ts > guard.create_product: repetición con el mismo identificador de operación > comercio suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría
+AssertionError: expected { result: 'ok', …(1) } to deeply equal { Object (result, returned) }
+
+- Expected
++ Received
+
+  {
+-   "result": "GD003",
+-   "returned": undefined,
++   "result": "ok",
++   "returned": "8baf1ba6-d07f-4fdf-acdc-5e51e1bc5a3f",
+  }
+
+ ❯ db/test/retry-authorization.test.ts:130:19
+    128|     const { w, call } = await prepared(role, setup);
+    129|     const again = await repeat(w, call, () => revoke(w, c));
+    130|     expect(again).toEqual({ result: "GD003", returned: undefined });
+       |                   ^
+    131|     expect(await auditsOf(operationOf(call))).toBe(1);
+    132|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/17]⎯
+
+ FAIL  db/test/retry-authorization.test.ts > guard.create_variant: repetición con el mismo identificador de operación > membresía revocada después de entrar: GD003, nada devuelto, sin segunda auditoría
+AssertionError: expected { result: 'ok', …(1) } to deeply equal { Object (result, returned) }
+
+- Expected
++ Received
+
+  {
+-   "result": "GD003",
+-   "returned": undefined,
++   "result": "ok",
++   "returned": "5fad3d5f-fd5d-4f09-8c6e-cd653131e176",
+  }
+
+ ❯ db/test/retry-authorization.test.ts:130:19
+    128|     const { w, call } = await prepared(role, setup);
+    129|     const again = await repeat(w, call, () => revoke(w, c));
+    130|     expect(again).toEqual({ result: "GD003", returned: undefined });
+       |                   ^
+    131|     expect(await auditsOf(operationOf(call))).toBe(1);
+    132|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/17]⎯
+
+ FAIL  db/test/retry-authorization.test.ts > guard.create_variant: repetición con el mismo identificador de operación > usuario suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría
+AssertionError: expected { result: 'ok', …(1) } to deeply equal { Object (result, returned) }
+
+- Expected
++ Received
+
+  {
+-   "result": "GD003",
+-   "returned": undefined,
++   "result": "ok",
++   "returned": "b224b6b1-0c3b-4d46-be88-313233b4b638",
+  }
+
+ ❯ db/test/retry-authorization.test.ts:130:19
+    128|     const { w, call } = await prepared(role, setup);
+    129|     const again = await repeat(w, call, () => revoke(w, c));
+    130|     expect(again).toEqual({ result: "GD003", returned: undefined });
+       |                   ^
+    131|     expect(await auditsOf(operationOf(call))).toBe(1);
+    132|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/17]⎯
+
+ FAIL  db/test/retry-authorization.test.ts > guard.create_variant: repetición con el mismo identificador de operación > comercio suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría
+AssertionError: expected { result: 'ok', …(1) } to deeply equal { Object (result, returned) }
+
+- Expected
++ Received
+
+  {
+-   "result": "GD003",
+-   "returned": undefined,
++   "result": "ok",
++   "returned": "be9cb2b8-147e-475d-8783-1f108461f06b",
+  }
+
+ ❯ db/test/retry-authorization.test.ts:130:19
+    128|     const { w, call } = await prepared(role, setup);
+    129|     const again = await repeat(w, call, () => revoke(w, c));
+    130|     expect(again).toEqual({ result: "GD003", returned: undefined });
+       |                   ^
+    131|     expect(await auditsOf(operationOf(call))).toBe(1);
+    132|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/17]⎯
+
+ FAIL  db/test/retry-authorization.test.ts > guard.adjust_inventory: repetición con el mismo identificador de operación > membresía revocada después de entrar: GD003, nada devuelto, sin segunda auditoría
+AssertionError: expected { result: 'ok', …(1) } to deeply equal { Object (result, returned) }
+
+- Expected
++ Received
+
+  {
+-   "result": "GD003",
+-   "returned": undefined,
++   "result": "ok",
++   "returned": "c3731f22-0d8d-4f9f-ae10-a737ec3a31cb",
+  }
+
+ ❯ db/test/retry-authorization.test.ts:130:19
+    128|     const { w, call } = await prepared(role, setup);
+    129|     const again = await repeat(w, call, () => revoke(w, c));
+    130|     expect(again).toEqual({ result: "GD003", returned: undefined });
+       |                   ^
+    131|     expect(await auditsOf(operationOf(call))).toBe(1);
+    132|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/17]⎯
+
+ FAIL  db/test/retry-authorization.test.ts > guard.adjust_inventory: repetición con el mismo identificador de operación > usuario suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría
+AssertionError: expected { result: 'ok', …(1) } to deeply equal { Object (result, returned) }
+
+- Expected
++ Received
+
+  {
+-   "result": "GD003",
+-   "returned": undefined,
++   "result": "ok",
++   "returned": "9e612636-7842-443b-a39d-b11304e5f206",
+  }
+
+ ❯ db/test/retry-authorization.test.ts:130:19
+    128|     const { w, call } = await prepared(role, setup);
+    129|     const again = await repeat(w, call, () => revoke(w, c));
+    130|     expect(again).toEqual({ result: "GD003", returned: undefined });
+       |                   ^
+    131|     expect(await auditsOf(operationOf(call))).toBe(1);
+    132|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/17]⎯
+
+ FAIL  db/test/retry-authorization.test.ts > guard.adjust_inventory: repetición con el mismo identificador de operación > comercio suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría
+AssertionError: expected { result: 'ok', …(1) } to deeply equal { Object (result, returned) }
+
+- Expected
++ Received
+
+  {
+-   "result": "GD003",
+-   "returned": undefined,
++   "result": "ok",
++   "returned": "ec01fbbc-2a81-44e1-9efb-963ff83974d8",
+  }
+
+ ❯ db/test/retry-authorization.test.ts:130:19
+    128|     const { w, call } = await prepared(role, setup);
+    129|     const again = await repeat(w, call, () => revoke(w, c));
+    130|     expect(again).toEqual({ result: "GD003", returned: undefined });
+       |                   ^
+    131|     expect(await auditsOf(operationOf(call))).toBe(1);
+    132|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/17]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  57 failed | 19 passed (76)
+   Start at  00:06:58
+   Duration  8.42s (tests 93%, import 6%, transform 1%)
+

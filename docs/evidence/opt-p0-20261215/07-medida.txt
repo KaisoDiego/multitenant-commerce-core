@@ -1,0 +1,95 @@
+# Corrida medida en la copia de la rama (35d239b), SAAS_TEST_TIMING definida; no es corrida de equivalencia
+2026-12-15 03:09:31 commit=35d239b62ae2314cc3412458717b93ef74a9988f status=[]
+2026-12-15 03:19:12 test-db medida exit=0 segundos=581
+2026-12-15 03:26:10 defects muestra exit=0 segundos=418
+2026-12-15 03:27:22 bench exit=0 segundos=68
+2026-12-15 03:33:21 N=2 pared=358 s
+  trabajador 10479 exit=0 trabajador 10480 exit=0  Test Files  17 passed (17)       Tests  345 passed (345)  Test Files  16 passed (16)       Tests  377 passed (377) 
+2026-12-15 03:38:31 N=3 pared=309 s
+  trabajador 10760 exit=0 trabajador 10761 exit=0 trabajador 10762 exit=0  Test Files  11 passed (11)       Tests  223 passed (223)  Test Files  11 passed (11)       Tests  151 passed (151)  Test Files  11 passed (11)       Tests  348 passed (348) 
+2026-12-15 03:38:32 status final=[] contenedores: saas-dev-pg18 deploy-api-1 deploy-ai-worker-1 deploy-web-1 deploy-db-1 deploy-ollama-1 
+2026-12-15 03:38:32 fin
+
+## Fases (<scratchpad>/medida-35d239b/timing-test-db.jsonl)
+| Fase | N | Total s | Mediana ms | p90 ms |
+|---|---|---|---|---|
+| db.migrate | 94 | 177.3 | 1909.0 | 2037.5 |
+| db.drop | 159 | 13.1 | 59.1 | 77.8 |
+| db.install-guard | 95 | 10.0 | 103.0 | 114.1 |
+| db.create | 159 | 9.5 | 54.8 | 73.4 |
+| server.kill-restart | 3 | 8.7 | 2778.8 | 3219.8 |
+| db.passwords | 159 | 8.2 | 50.6 | 56.1 |
+| db.install-access | 95 | 5.8 | 61.2 | 68.6 |
+| db.roles | 159 | 4.4 | 26.7 | 32.1 |
+| server.wait | 1 | 2.6 | 2593.3 | 2593.3 |
+| server.run | 1 | 0.5 | 473.0 | 473.0 |
+| server.teardown | 1 | 0.5 | 450.7 | 450.7 |
+| server.rm | 1 | 0.1 | 64.2 | 64.2 |
+| db.close-pools | 159 | 0.0 | 0.2 | 0.4 |
+
+## Preparación por archivo (bases y segundos)
+| db/test/audit.test.ts | 48 | 109.2 s |
+| db/test/functions-install.test.ts | 15 | 30.5 s |
+| db/test/auth-schema.test.ts | 8 | 9.7 s |
+| db/test/data-migrations.test.ts | 46 | 9.0 s |
+| db/test/inventory-data.test.ts | 2 | 5.1 s |
+| db/test/catalog-data.test.ts | 2 | 3.1 s |
+| apps/api/test/db/members.test.ts | 1 | 3.0 s |
+| db/test/platform.test.ts | 1 | 2.6 s |
+| apps/api/test/db/operations.test.ts | 1 | 2.5 s |
+| apps/platform/test/db/administration.test.ts | 1 | 2.5 s |
+| apps/platform/test/db/support-access.test.ts | 1 | 2.5 s |
+| apps/api/test/db/abuse.test.ts | 1 | 2.4 s |
+| db/test/retry-authorization.test.ts | 1 | 2.4 s |
+| apps/api/test/db/catalog.test.ts | 1 | 2.4 s |
+| db/test/retries.test.ts | 1 | 2.4 s |
+Total bases: 159; preparación total 228.3 s
+
+## Muestra de defectos
+## Fases (<scratchpad>/medida-35d239b/timing-defects.jsonl)
+| Fase | N | Total s | Mediana ms | p90 ms |
+|---|---|---|---|---|
+| db.migrate | 32 | 59.9 | 1932.6 | 2034.0 |
+| server.wait | 14 | 36.3 | 2592.8 | 2601.5 |
+| server.teardown | 14 | 5.6 | 406.3 | 435.7 |
+| server.run | 14 | 5.3 | 381.2 | 399.5 |
+| db.drop | 32 | 4.2 | 97.9 | 122.7 |
+| db.install-guard | 31 | 3.2 | 102.3 | 112.0 |
+| server.kill-restart | 1 | 3.2 | 3198.4 | 3198.4 |
+| db.create | 33 | 3.1 | 99.0 | 116.0 |
+| db.install-access | 31 | 1.9 | 61.3 | 67.6 |
+| db.passwords | 33 | 1.7 | 51.1 | 56.1 |
+| db.roles | 33 | 1.0 | 29.7 | 32.3 |
+| server.rm | 14 | 0.8 | 61.6 | 65.6 |
+| db.defect | 9 | 0.1 | 7.2 | 8.1 |
+| db.close-pools | 32 | 0.0 | 0.3 | 0.6 |
+
+## Preparación por archivo (bases y segundos)
+
+## Microensayo (copia desechable, db/test/zz-bench.test.ts temporal)
+BENCH durable createProduct mediana 2125 ms [2270, 2095, 2117, 2145, 2119, 2125, 2147, 2068]; close mediana 58 ms
+BENCH copia de plantilla file_copy mediana 584 ms [1303, 584, 580, 583, 582, 584, 588, 599]
+BENCH copia de plantilla wal_log mediana 71 ms [85, 68, 65, 69, 71, 72, 72, 71]
+BENCH full_page_writes=off createProduct mediana 2145 ms [2145, 2225, 2158, 2130, 2145, 2122, 2118, 2098]; close mediana 59 ms
+BENCH durable otra vez createProduct mediana 2127 ms [2118, 2127, 2121, 2122, 2300, 2286, 2140, 2106]; close mediana 58 ms
+
+## Paralelismo
+archivos: 33
+trabajador 10479 exit=0
+trabajador 10480 exit=0
+N=2 pared=358 s
+ Test Files  17 passed (17)
+      Tests  345 passed (345)
+ Test Files  16 passed (16)
+      Tests  377 passed (377)
+archivos: 33
+trabajador 10760 exit=0
+trabajador 10761 exit=0
+trabajador 10762 exit=0
+N=3 pared=309 s
+ Test Files  11 passed (11)
+      Tests  223 passed (223)
+ Test Files  11 passed (11)
+      Tests  151 passed (151)
+ Test Files  11 passed (11)
+      Tests  348 passed (348)

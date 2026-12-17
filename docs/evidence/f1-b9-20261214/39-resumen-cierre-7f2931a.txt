@@ -1,0 +1,23 @@
+== linux
+Mon Dec 14 22:01:21 HSP 2026
+linux exit 0
+install exit 0
+== check
+Mon Dec 14 22:02:12 HSP 2026
+check exit 0
+== test:db 1
+Mon Dec 14 22:02:28 HSP 2026
+test:db 1 exit 0
+== test:db 2
+Mon Dec 14 22:10:28 HSP 2026
+test:db 2 exit 0
+== test:db 3
+Mon Dec 14 22:18:31 HSP 2026
+test:db 3 exit 0
+== defects
+Mon Dec 14 22:26:28 HSP 2026
+defects exit 0
+== test:audit
+Mon Dec 14 23:13:16 HSP 2026
+test:audit exit 0
+Mon Dec 14 23:14:30 HSP 2026

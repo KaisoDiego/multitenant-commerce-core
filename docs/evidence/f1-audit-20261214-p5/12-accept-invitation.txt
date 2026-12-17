@@ -1,0 +1,8 @@
+# accept_invitation: repetición tras revocar
+usuario suspendido | repetición (mismo identificador)=true | aceptación nueva=false (la invitación ya está consumida: no informa del estado) | sin mutación=true | membresía queda=active
+membresía revocada | repetición (mismo identificador)=true | aceptación nueva=false (la invitación ya está consumida: no informa del estado) | sin mutación=true | membresía queda=revoked
+membresía suspendida | repetición (mismo identificador)=true | aceptación nueva=false (la invitación ya está consumida: no informa del estado) | sin mutación=true | membresía queda=suspended
+comercio suspendido | repetición (mismo identificador)=true | aceptación nueva=false (la invitación ya está consumida: no informa del estado) | sin mutación=true | membresía queda=active
+control sin revocar | repetición=true | sin mutación=true
+primera aceptación, usuario suspendido antes | resultado=false | membresías creadas=0
+primera aceptación, comercio suspendido antes | resultado=false | membresías creadas=0

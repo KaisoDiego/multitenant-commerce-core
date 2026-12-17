@@ -1,0 +1,61 @@
+# Mutante M3-accept_invitation-repeticion-escribe (docs/evidence/f1-audit-20261214-p5b/mutantes/M3-accept_invitation-repeticion-escribe.sql) | commit d8d2400 | 2026-12-14T16:14:57-03:00
+$ DEFECT_SQL=<M3-accept_invitation-repeticion-escribe> pnpm exec vitest run --config vitest.db.config.ts db/test/retry-authorization.test.ts -t "accept_invitation" --reporter=verbose
+ × db/test/retry-authorization.test.ts > guard.accept_invitation: repetición con el mismo identificador de operación (A-05) > sin cambios: devuelve true y no escribe otra vez 183ms
+ × db/test/retry-authorization.test.ts > guard.accept_invitation: repetición con el mismo identificador de operación (A-05) > usuario suspendido después de aceptar: false, sin escribir 154ms
+ × db/test/retry-authorization.test.ts > guard.accept_invitation: repetición con el mismo identificador de operación (A-05) > membresía revocada después de aceptar: false, sin escribir 111ms
+ × db/test/retry-authorization.test.ts > guard.accept_invitation: repetición con el mismo identificador de operación (A-05) > membresía suspendida después de aceptar: false, sin escribir 119ms
+ × db/test/retry-authorization.test.ts > guard.accept_invitation: repetición con el mismo identificador de operación (A-05) > comercio suspendido después de aceptar: false, sin escribir 118ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected 'audit_chains=18c5e4463d41835e243dd077…' to be 'audit_chains=18c5e4463d41835e243dd077…' // Object.is equality
+Expected: "audit_chains=18c5e4463d41835e243dd077c4787cf9 audit_logs=7c0a34aed98829f5e32a84f89674a887 catalog_skus=- categories=- integrations=- inventory=- inventory_availability_changes=- inventory_movements=- invitations=9384e405d90fc0520abb002286befa80 memberships=40216985a3cc014b1c852e2e123854d0 product_variants=- products=- support_accesses=- support_grants=-"
+Received: "audit_chains=18c5e4463d41835e243dd077c4787cf9 audit_logs=7c0a34aed98829f5e32a84f89674a887 catalog_skus=- categories=- integrations=- inventory=- inventory_availability_changes=- inventory_movements=- invitations=9384e405d90fc0520abb002286befa80 memberships=4573b05dfade2fed3273f746600d4376 product_variants=- products=- support_accesses=- support_grants=-"
+AssertionError: expected 'audit_chains=9e1be081d8fb47a3c41e8e4c…' to be 'audit_chains=9e1be081d8fb47a3c41e8e4c…' // Object.is equality
+Expected: "audit_chains=9e1be081d8fb47a3c41e8e4c8c1dbf1d audit_logs=9169816d9d43ab31c23511938ea53353 catalog_skus=- categories=- integrations=- inventory=- inventory_availability_changes=- inventory_movements=- invitations=f33fd7c98d91e805cd3e8935177a8787 memberships=403d912b86f87212d5564478ae4314ca product_variants=- products=- support_accesses=- support_grants=-"
+Received: "audit_chains=9e1be081d8fb47a3c41e8e4c8c1dbf1d audit_logs=9169816d9d43ab31c23511938ea53353 catalog_skus=- categories=- integrations=- inventory=- inventory_availability_changes=- inventory_movements=- invitations=f33fd7c98d91e805cd3e8935177a8787 memberships=343bea3e0b262ae73a4329f5f525d2ae product_variants=- products=- support_accesses=- support_grants=-"
+AssertionError: expected 'audit_chains=ea91f3e3f072ee4cf8371836…' to be 'audit_chains=ea91f3e3f072ee4cf8371836…' // Object.is equality
+Expected: "audit_chains=ea91f3e3f072ee4cf83718362c282131 audit_logs=098ae5e7c5691a5ef9e6afbd0a2f4514 catalog_skus=- categories=- integrations=- inventory=- inventory_availability_changes=- inventory_movements=- invitations=f5c9806370a59e0cf31c75c71708aa81 memberships=02ac1b0b9d5793dd007506c36fbcc8ea product_variants=- products=- support_accesses=- support_grants=-"
+Received: "audit_chains=ea91f3e3f072ee4cf83718362c282131 audit_logs=098ae5e7c5691a5ef9e6afbd0a2f4514 catalog_skus=- categories=- integrations=- inventory=- inventory_availability_changes=- inventory_movements=- invitations=f5c9806370a59e0cf31c75c71708aa81 memberships=ee646503ea0eb7b81211e37f494a9ef8 product_variants=- products=- support_accesses=- support_grants=-"
+AssertionError: expected 'audit_chains=bf03cfdb5b20a03210c09771…' to be 'audit_chains=bf03cfdb5b20a03210c09771…' // Object.is equality
+Expected: "audit_chains=bf03cfdb5b20a03210c09771a6d8c8de audit_logs=a5b647beb7069a11e9cd09e490f3c8f3 catalog_skus=- categories=- integrations=- inventory=- inventory_availability_changes=- inventory_movements=- invitations=b9c57201253d9a2b1a13b29102a2b8c6 memberships=e7f6a1a62586ad8be0f84da6461021d7 product_variants=- products=- support_accesses=- support_grants=-"
+Received: "audit_chains=bf03cfdb5b20a03210c09771a6d8c8de audit_logs=a5b647beb7069a11e9cd09e490f3c8f3 catalog_skus=- categories=- integrations=- inventory=- inventory_availability_changes=- inventory_movements=- invitations=b9c57201253d9a2b1a13b29102a2b8c6 memberships=cb46b04206a791ab4887743a35a621bd product_variants=- products=- support_accesses=- support_grants=-"
+AssertionError: expected 'audit_chains=adedf57b9da70d9cdf57bcd3…' to be 'audit_chains=adedf57b9da70d9cdf57bcd3…' // Object.is equality
+Expected: "audit_chains=adedf57b9da70d9cdf57bcd3d32453b3 audit_logs=c43f1a031019b3d946176cbf861a0916 catalog_skus=- categories=- integrations=- inventory=- inventory_availability_changes=- inventory_movements=- invitations=6fbfddb87dd8e60fc7b9329e57c5f440 memberships=4ea492ca781d3f4455ff364b683b879a product_variants=- products=- support_accesses=- support_grants=-"
+Received: "audit_chains=adedf57b9da70d9cdf57bcd3d32453b3 audit_logs=c43f1a031019b3d946176cbf861a0916 catalog_skus=- categories=- integrations=- inventory=- inventory_availability_changes=- inventory_movements=- invitations=6fbfddb87dd8e60fc7b9329e57c5f440 memberships=0bd754c4cc76c74704b80f9045a9ad0c product_variants=- products=- support_accesses=- support_grants=-"
+ Test Files  1 failed (1)
+      Tests  5 failed | 76 skipped (81)
+$ DEFECT_SQL=<M3-accept_invitation-repeticion-escribe> pnpm exec vitest run --config vitest.audit.config.ts db/test/audit/p5.audit.test.ts -t "accept_invitation" --reporter=verbose
+ × db/test/audit/p5.audit.test.ts > accept_invitation: repetición después de revocar (decisión 8, sin regla decidida para esta función) > usuario suspendido: resultado de la repetición y de una aceptación nueva; sin mutación 122ms
+ × db/test/audit/p5.audit.test.ts > accept_invitation: repetición después de revocar (decisión 8, sin regla decidida para esta función) > membresía revocada: resultado de la repetición y de una aceptación nueva; sin mutación 53ms
+ × db/test/audit/p5.audit.test.ts > accept_invitation: repetición después de revocar (decisión 8, sin regla decidida para esta función) > membresía suspendida: resultado de la repetición y de una aceptación nueva; sin mutación 53ms
+ × db/test/audit/p5.audit.test.ts > accept_invitation: repetición después de revocar (decisión 8, sin regla decidida para esta función) > comercio suspendido: resultado de la repetición y de una aceptación nueva; sin mutación 60ms
+ × db/test/audit/p5.audit.test.ts > accept_invitation: repetición después de revocar (decisión 8, sin regla decidida para esta función) > control: sin revocar, la repetición devuelve true y no escribe 42ms
+ ✓ db/test/audit/p5.audit.test.ts > accept_invitation: repetición después de revocar (decisión 8, sin regla decidida para esta función) > primera aceptación con el usuario ya suspendido o el comercio suspendido: false (la comprobación existe fuera de la repetición) 73ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected false to be true // Object.is equality
+- Expected
++ Received
+AssertionError: expected '34767b94e3477e0175f779d73afba1ab' to be '5aea681b47351e1a3c77e3d50121ddd4' // Object.is equality
+Expected: "5aea681b47351e1a3c77e3d50121ddd4"
+Received: "34767b94e3477e0175f779d73afba1ab"
+ Test Files  1 failed (1)
+      Tests  5 failed | 1 passed | 79 skipped (85)
+$ DEFECT_SQL=<M3-accept_invitation-repeticion-escribe> pnpm exec vitest run --config vitest.audit.config.ts db/test/audit/p5b.audit.test.ts -t "A-05" --reporter=verbose
+ ✓ db/test/audit/p5b.audit.test.ts > A-05: aceptación nueva > true, membresía activa con el rol invitado, invitación aceptada, un registro y cadenas sin problemas 107ms
+ × db/test/audit/p5b.audit.test.ts > A-05: repetición con el mismo identificador después de aceptar > usuario suspendido: false, sin escribir nada 96ms
+ × db/test/audit/p5b.audit.test.ts > A-05: repetición con el mismo identificador después de aceptar > membresía revocada: false, sin escribir nada 62ms
+ × db/test/audit/p5b.audit.test.ts > A-05: repetición con el mismo identificador después de aceptar > membresía suspendida: false, sin escribir nada 59ms
+ × db/test/audit/p5b.audit.test.ts > A-05: repetición con el mismo identificador después de aceptar > comercio suspendido: false, sin escribir nada 63ms
+ × db/test/audit/p5b.audit.test.ts > A-05: repetición con el mismo identificador después de aceptar > control sin cambios: true, sin escribir nada 48ms
+ × db/test/audit/p5b.audit.test.ts > A-05: repetición con el mismo identificador después de aceptar > reactivación con otra invitación: la repetición original sigue el estado vigente 88ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected false to be true // Object.is equality
+- Expected
++ Received
+AssertionError: expected false to be true // Object.is equality
+- Expected
++ Received
+AssertionError: expected [ 'false', 'true', 'active', …(4) ] to deeply equal [ 'false', 'true', 'active', …(4) ]
+- Expected
++ Received
+ Test Files  1 failed (1)
+      Tests  6 failed | 1 passed (7)

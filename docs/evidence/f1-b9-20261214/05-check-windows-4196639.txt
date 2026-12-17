@@ -1,0 +1,14 @@
+$ pnpm lint && pnpm build && pnpm typecheck && pnpm test
+$ oxlint --type-aware --deny-warnings
+$ tsc -b tsconfig.build.json
+$ tsc -p tsconfig.json
+$ vitest run
+
+ RUN  v5.1.2 C:/saas-cierre-f1-p5
+
+
+ Test Files  10 passed (10)
+      Tests  106 passed | 3 skipped (109)
+   Start at  01:41:17
+   Duration  8.43s (tests 59%, import 33%, transform 8%)
+

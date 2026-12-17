@@ -1,0 +1,50 @@
+# P1: equivalencia en copia limpia de la rama test/opt-p1 (e320a12), Windows 11, Node 26.15.0, pnpm 12.29.0, Docker Desktop 29.1.3
+# Antes: pnpm preflight, código 0
+$ node scripts/preflight-closing.ts
+OK     Node                                      v26.15.0; exige v26.15.0
+OK     pnpm                                      12.29.0; exige 12.29.0
+OK     Git                                       limpio en e320a12
+OK     Docker                                    29.1.3; 8 CPU; 6936 MiB
+OK     Contenedores de prueba previos            ninguno
+OK     Contenedores ajenos en marcha             ninguno
+OK     Memoria disponible en la máquina virtual  5963 MiB; mínimo 2048
+OK     Reloj de la máquina virtual               0 retrocesos en 5 s (mayor 0 ms). Riesgo R-RELOJ aceptado: solo informa
+OK     Memoria libre del equipo                  2611 MiB
+OK     Puertos en TIME_WAIT                      556; máximo 4000. Si falla, espera unos minutos sin pruebas
+OK     Evento 4227 de Windows                    0 en los últimos 30 min (agotamiento de puertos)
+
+El entorno permite empezar el cierre.
+
+2026-12-15 04:06:57 ref=e320a12 commit=e320a12643a29e5ecefd71f5a4b36c4fa477e012 node=v26.15.0 pnpm=12.29.0 timing=no
+2026-12-15 04:06:58 arbol db/migrations 22fc8261adf35c1abfce8cb2ffff7366011b2f65
+2026-12-15 04:06:58 arbol db/admin 36bdc56717126fb1b7a827414d05e312ce38dba2
+2026-12-15 04:06:58 arbol db/src f55e327a66506fb1acaeaf5709f149b06289c24c
+2026-12-15 04:06:58 arbol apps 998599bac89e106d46a6f922f8c93d5547305e78
+2026-12-15 04:06:58 arbol packages d18cbaec92af3580c9b6e99e30892d7a2bbf96a9
+2026-12-15 04:06:58 arbol pnpm-lock.yaml c677d615ac844527bda6b2659c1cb741d61dc224
+2026-12-15 04:06:59 contenedores en marcha: 
+2026-12-15 04:06:59 == install
+2026-12-15 04:07:04 install exit=0 segundos=5
+2026-12-15 04:07:04 == check-windows
+2026-12-15 04:07:28 check-windows exit=0 segundos=24
+2026-12-15 04:07:28 == unit-json
+2026-12-15 04:07:40 unit-json exit=0 segundos=12
+2026-12-15 04:07:41 == test-db-1
+2026-12-15 04:17:21 test-db-1 exit=0 segundos=581
+2026-12-15 04:17:21 == test-db-2
+2026-12-15 04:27:14 test-db-2 exit=0 segundos=593
+2026-12-15 04:27:14 == test-db-3
+2026-12-15 04:37:03 test-db-3 exit=0 segundos=589
+2026-12-15 04:37:03 == defects
+2026-12-15 05:30:56 defects exit=0 segundos=3233
+2026-12-15 05:30:59 == test-audit
+2026-12-15 05:32:29 test-audit exit=0 segundos=90
+2026-12-15 05:32:30 == check-linux
+2026-12-15 05:33:18 check-linux exit=0 segundos=48
+2026-12-15 05:33:19 contenedores al final: saas-dev-pg18 deploy-api-1 deploy-ai-worker-1 deploy-web-1 deploy-db-1 deploy-ollama-1 
+2026-12-15 05:33:19 fin
+Base db: pasa (583 s)
+Base unit: pasa (1 s)
+269/269 detectados por la prueba esperada. Informe: C:\saas-opt-p1\.defects\2026-12-15T07-46-48-307Z\report.md
+resumen 2026-12-15T08:32:32.670Z muestras=1025249 retrocesos=356 mayor=1553 ms deriva=-267357.5 ms
+Eventos 4227 en las 2 h siguientes al inicio: 0

@@ -1,0 +1,61 @@
+# pnpm check en copia limpia de 4196639, node:26.15.0-alpine, sin el socket de Docker, 2026-12-14
+# Espejo de Alpine: dl-cdn.alpinelinux.org por HTTP (apk verifica las firmas; el intento por HTTPS dio errores TLS). Dependencias descargadas con el lockfile tal como está (D-KIT-054, punto 4).
+
+Linux 6.18.58.1-microsoft-standard-WSL2 x86_64
+v26.15.0
+Note: switching to '4196639b2214fd7f7afc08a4aa7afb7df2f30b24'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+4196639 test(db): align block 6 repeat and upgrade tests with the block 9 fixes
+socket de Docker no montado
+Done in 1m 40.4s using pnpm v12.29.0
+$ pnpm lint && pnpm build && pnpm typecheck && pnpm test
+$ oxlint --type-aware --deny-warnings
+Found 0 warnings and 0 errors.
+Finished in 2.0s on 159 files with 172 rules using 8 threads.
+$ tsc -b tsconfig.build.json
+$ tsc -p tsconfig.json
+$ vitest run
+
+ RUN  v5.1.2 /w
+
+ ✓ packages/domain/test/permissions.test.ts (2 tests) 8ms
+ ✓ packages/db/test/types.test.ts (1 test) 4ms
+ ✓ packages/application/test/application.test.ts (5 tests) 80ms
+ ✓ tests/boundaries.test.ts (19 tests) 76ms
+ ✓ tests/local-target.test.ts (16 tests) 19ms
+ ✓ apps/worker/test/worker.test.ts (8 tests) 217ms
+ ✓ apps/api/test/config.test.ts (18 tests) 35ms
+ ✓ apps/platform/test/config.test.ts (15 tests) 21ms
+ ✓ apps/api/test/app.test.ts (15 tests) 276ms
+ ✓ tests/processes.test.ts (10 tests) 5995ms
+   ✓ procesos compilados (10)
+     ✓ api no arranca con configuración inválida ni muestra secretos 754ms
+     ✓ worker no arranca con configuración inválida ni muestra secretos 312ms
+     ✓ la API arranca sin base de datos: viva, pero no disponible 786ms
+     ✓ la plataforma solo escucha en el propio equipo, y no arranca con la credencial de la API 1267ms
+     ✓ api no arranca con las credenciales de la plataforma ni de soporte 561ms
+     ✓ el worker arranca sin base de datos y lo informa 304ms
+     ✓ api se cierra de forma ordenada con SIGTERM 734ms
+     ✓ platform se cierra de forma ordenada con SIGTERM 681ms
+     ✓ worker se cierra de forma ordenada con SIGTERM 320ms
+
+ Test Files  10 passed (10)
+      Tests  109 passed (109)
+   Start at  04:40:59
+   Duration  6.33s (tests 64%, import 24%, transform 11%, worker 1%)
+

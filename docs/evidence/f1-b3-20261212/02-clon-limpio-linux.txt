@@ -1,0 +1,33 @@
+# f82ccc9
+# Linux 6.18.58.1-microsoft-standard-WSL2 x86_64, node v26.15.0, pnpm 12.29.0
+
+Done in 2m 9s using pnpm v12.29.0
+$ pnpm lint && pnpm build && pnpm typecheck && pnpm test
+$ oxlint --type-aware --deny-warnings
+Found 0 warnings and 0 errors.
+Finished in 596ms on 24 files with 173 rules using 8 threads.
+$ tsc -b tsconfig.build.json
+$ tsc -p tsconfig.json
+$ vitest run
+
+ RUN  v5.1.2 /app
+
+ ✓ packages/application/test/application.test.ts (5 tests) 78ms
+ ✓ tests/boundaries.test.ts (8 tests) 48ms
+ ✓ apps/api/test/config.test.ts (3 tests) 23ms
+ ✓ apps/worker/test/worker.test.ts (2 tests) 213ms
+ ✓ apps/api/test/app.test.ts (15 tests) 213ms
+ ✓ tests/processes.test.ts (6 tests) 2331ms
+   ✓ procesos compilados (6)
+     ✓ api no arranca con configuración inválida ni muestra secretos 456ms
+     ✓ la API arranca sin base de datos: viva, pero no disponible 526ms
+     ✓ el worker arranca sin base de datos y lo informa 304ms
+     ✓ api se cierra de forma ordenada con SIGTERM 469ms
+     ✓ worker se cierra de forma ordenada con SIGTERM 311ms
+
+ Test Files  6 passed (6)
+      Tests  39 passed (39)
+   Start at  07:52:57
+   Duration  2.68s (tests 66%, import 18%, transform 14%, worker 2%)
+
+codigo 0

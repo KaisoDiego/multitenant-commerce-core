@@ -1,0 +1,87 @@
+# 51 defectos introducidos a propósito, 2026-12-13, Windows 11, PostgreSQL 18 en contenedor
+# Ejecutor: cada defecto se aplica (SQL, función de guard o app.* sustituida con su dueño, o archivo
+# de db/src modificado y restaurado), se ejecutan solo sus pruebas con --bail=1 y se deshace.
+# En los de esquema se excluye B8-01 (lista cerrada) para que los detecte el comportamiento.
+# Código sobre el que se ejecutó: el de d90394a, 3e3ee85 y 0ba7adf antes de añadir las dos pruebas nuevas.
+
+## Tanda 1: los 51
+ 0 DETECTADO (1) quitar FORCE en inventory :: B8-02, B8-03 y B8-29 RLS > B8-03 FORCE alcanza al dueño: no ve filas ni inserta
+ 1 DETECTADO (1) quitar la politica de saas_app en movimientos :: B8-02, B8-03 y B8-29 RLS > B8-02 saas_app solo ve su comercio, sin contexto nada, y no escribe
+ 2 DETECTADO (1) aflojar el CHECK de no negativos :: B8-07, B8-08 y B8-09 forma de las filas > B8-07 modalidades y cantidades: cada fila mal formada, error de CHECK
+ 3 DETECTADO (1) quitar el CHECK de reservado 0 :: B8-07, B8-08 y B8-09 forma de las filas > B8-07 modalidades y cantidades: cada fila mal formada, error de CHECK
+ 4 DETECTADO (1) ajuste de 0 admitido :: B8-07, B8-08 y B8-09 forma de las filas > B8-09 cada celda de la forma de los registros, error de CHECK, NOT NULL o índice único
+ 5 DETECTADO (1) quitar el CHECK de disponibilidad distinta :: B8-07, B8-08 y B8-09 forma de las filas > B8-09 cada celda de la forma de los registros, error de CHECK, NOT NULL o índice único
+ 6 DETECTADO (1) quitar D1 :: B8-31 trazabilidad obligatoria > D1 y D2: alta solo simple y en la versión 1; cada cambio sube la versión exactamente en 1
+ 7 DETECTADO (1) quitar D2 :: B8-04 y B8-05 relaciones y escala > B8-04 ninguna relación cruza comercios ni modalidades; no se reasigna ni se borra
+ 8 NO DETECTADO (0) quitar D3 :: (ver nota)
+ 9 DETECTADO (1) desactivar D3 :: B8-06 disparadores bajo los roles reales y sin depender del contexto > saas_guard con el contexto vacío, con el de B y con un valor arbitrario; y el superusuario: el mismo resultado
+10 DETECTADO (1) quitar D4 en movimientos :: B8-31 trazabilidad obligatoria > D3 y D4 al confirmar: registro ausente, incoherente, en la tabla equivocada o sin cambio; dos cambios correctos pasan
+11 DETECTADO (1) quitar D4 en disponibilidad :: B8-06 disparadores bajo los roles reales y sin depender del contexto > saas_guard con el contexto vacío, con el de B y con un valor arbitrario; y el superusuario: el mismo resultado
+12 DETECTADO (1) quitar require_inventory en productos :: B8-06 disparadores bajo los roles reales y sin depender del contexto > saas_guard con el contexto vacío, con el de B y con un valor arbitrario; y el superusuario: el mismo resultado
+13 DETECTADO (1) quitar require_inventory en variantes :: B8-06 disparadores bajo los roles reales y sin depender del contexto > saas_guard con el contexto vacío, con el de B y con un valor arbitrario; y el superusuario: el mismo resultado
+14 DETECTADO (1) quitar reject_inventory_removal por fila :: B8-04 y B8-05 relaciones y escala > B8-04 ninguna relación cruza comercios ni modalidades; no se reasigna ni se borra
+15 DETECTADO (1) quitar reject_inventory_removal por instruccion :: B8-04 y B8-05 relaciones y escala > B8-04 ninguna relación cruza comercios ni modalidades; no se reasigna ni se borra
+16 DETECTADO (1) quitar reject_record_change en movimientos :: B8-07, B8-08 y B8-09 forma de las filas > B8-08 los registros no cambian ni se borran: saas_guard sin permiso; con permiso, el disparador
+17 DETECTADO (1) quitar reject_record_change en disponibilidad :: B8-07, B8-08 y B8-09 forma de las filas > B8-08 los registros no cambian ni se borran: saas_guard sin permiso; con permiso, el disparador
+18 DETECTADO (1) quitar reject_scale_change en productos :: B8-04 y B8-05 relaciones y escala > B8-05 opción C: la escala no cambia, ni como saas_guard, ni con permiso, ni por las funciones
+19 DETECTADO (1) D3 no compara quantity_before :: B8-31 trazabilidad obligatoria > D3 y D4 al confirmar: registro ausente, incoherente, en la tabla equivocada o sin cambio; dos cambios correctos pasan
+20 NO DETECTADO (0) D3 no compara available_before :: (ver nota)
+21 NO DETECTADO (0) D3 no mira la otra tabla :: (ver nota)
+22 DETECTADO (1) D4 no bloquea el inventario :: B8-31 trazabilidad obligatoria > dos conexiones registran a la vez la misma versión, una en cada tabla: la segunda espera en D4 y falla al confirmar
+23 NO DETECTADO (0) D3 SECURITY DEFINER de saas_owner :: (ver nota)
+24 DETECTADO (1) disparador que lee current_setting :: B8-06 disparadores bajo los roles reales y sin depender del contexto > saas_guard con el contexto vacío, con el de B y con un valor arbitrario; y el superusuario: el mismo resultado
+25 DETECTADO (1) conceder DELETE de movimientos :: B8-07, B8-08 y B8-09 forma de las filas > B8-08 los registros no cambian ni se borran: saas_guard sin permiso; con permiso, el disparador
+26 DETECTADO (1) conceder UPDATE de disponibilidad :: B8-07, B8-08 y B8-09 forma de las filas > B8-08 los registros no cambian ni se borran: saas_guard sin permiso; con permiso, el disparador
+27 DETECTADO (1) conceder UPDATE (product_id) del inventario :: B8-04 y B8-05 relaciones y escala > B8-04 ninguna relación cruza comercios ni modalidades; no se reasigna ni se borra
+28 DETECTADO (1) conceder UPDATE (quantity_scale) de productos :: B8-04 y B8-05 relaciones y escala > B8-05 opción C: la escala no cambia, ni como saas_guard, ni con permiso, ni por las funciones
+29 NO DETECTADO (0) quitar el bloqueo del inventario :: (ver nota)
+30 DETECTADO (1) saltarse la comprobacion de existencias :: B8-15 a B8-18 ajustes concurrentes > B8-16 diez restas de 1 a la vez sobre 5: cinco pasan, cinco GD017, queda 0
+31 DETECTADO (1) saltarse la clave de idempotencia :: B8-10 a B8-14 por la ruta > B8-14 idempotencia: misma clave y contenido, mismo movimiento; otra cantidad 409; sin cabecera 400; otro actor, otra operación
+32 DETECTADO (1) saltarse la comparacion de la huella :: B8-10 a B8-14 por la ruta > B8-14 idempotencia: misma clave y contenido, mismo movimiento; otra cantidad 409; sin cabecera 400; otro actor, otra operación
+33 DETECTADO (1) saltarse la version del recuento :: B8-15 a B8-18 ajustes concurrentes > B8-17 recuento con la versión leída antes de un ajuste: GD004; el ajuste no se pierde
+34 DETECTADO (1) update_product acepta otra escala :: B8-04 y B8-05 relaciones y escala > B8-05 opción C: la escala no cambia, ni como saas_guard, ni con permiso, ni por las funciones
+35 NO DETECTADO (0) quitar require_role al ajustar :: (ver nota)
+36 NO DETECTADO (0) quitar require_role en la disponibilidad :: (ver nota)
+37 DETECTADO (1) auditar el ajuste fuera de la transaccion :: B8-21, B8-23 y B8-24 permisos y auditoría en las funciones > B8-24 si el registro de auditoría falla, ninguna acción del inventario cambia nada
+38 DETECTADO (1) la reconciliacion ignora la aritmetica :: B8-27 reconciliación > sin diferencias, nada; cada tipo de §5.5 aparece solo, con su inventario y su versión; nada se corrige
+39 DETECTADO (1) @insert no comprueba los pendientes :: B8-25 relleno de los elementos existentes > un inventario simple y disponible por elemento vendible, en cada comercio, también el suspendido; con evidencia por comercio
+40 DETECTADO (1) @insert no fija el comercio :: B8-25 relleno de los elementos existentes > un inventario simple y disponible por elemento vendible, en cada comercio, también el suspendido; con evidencia por comercio
+41 DETECTADO (1) @insert no compara esperadas con insertadas :: B8-26 contrato de @insert > al ejecutar > insertadas distintas de esperadas, provocado con un disparador de prueba: se revierte entera
+42 DETECTADO (1) @insert acepta otro destino :: B8-26 contrato de @insert > solo los dos archivos reales se aceptan; los mal formados se rechazan antes de ejecutar
+43 NO DETECTADO (0) create_product sin inventario :: (ver nota)
+44 NO DETECTADO (0) create_variant sin inventario :: (ver nota)
+45 DETECTADO (1) create_product sin require_role :: B7-20, B7-21 y B7-29 permisos y suspensión en las funciones > Operator no escribe ni publica; la plataforma no tiene permiso; con la membresía suspendida no entra
+46 DETECTADO (1) update_product sin version :: B7-22 a B7-26 concurrencia > B7-22 dos cambios con la misma versión: el segundo, GD004, sin sobrescribir
+47 DETECTADO (1) update_variant de otro producto :: B7-18 y B7-19 en las funciones, sin la comprobación previa de la API > variante bajo otro producto, y categoría, producto o variante de otro comercio: GD006, sin cambios
+48 DETECTADO (1) update_variant acepta otra escala :: B8-04 y B8-05 relaciones y escala > B8-05 opción C: la escala no cambia, ni como saas_guard, ni con permiso, ni por las funciones
+49 DETECTADO (1) procedimiento de datos no compara las cambiadas :: B4-23 migración de datos > omite el comercio a: se revierte
+50 DETECTADO (1) procedimiento de datos sin limite al comercio :: B4-23 migración de datos > completa: cambia todos los comercios, también el suspendido, y no deja rastro
+sin detectar: ['quitar D3', 'D3 no compara available_before', 'D3 no mira la otra tabla', 'D3 SECURITY DEFINER de saas_owner', 'quitar el bloqueo del inventario', 'quitar require_role al ajustar', 'quitar require_role en la disponibilidad', 'create_product sin inventario', 'create_variant sin inventario']
+
+## Tanda 2: los 7 pendientes, tras las correcciones
+# 8: el defecto borraba el disparador y rompía SET CONSTRAINTS en las funciones; ahora anula su comprobación.
+# 23, 43, 44: el defecto hacía fallar la preparación (beforeAll) con el error que se espera: IN001 o
+#   'sellable item without inventory'. El ejecutor lo contaba como no detectado; ahora lo cuenta si el error es ese.
+# 35, 36: la API comprueba el rol antes y tapaba la función; prueba nueva B8-20 en las funciones (inventory-data).
+# 29: el bloqueo del comercio tapa el del inventario; prueba nueva directa de lock_inventory (inventory-concurrency).
+ 8 DETECTADO (1) quitar D3 :: B8-06 disparadores bajo los roles reales y sin depender del contexto > saas_guard con el contexto vacío, con el de B y con un valor arbitrario; y el superusuario: el mismo resultado
+23 DETECTADO (1) D3 SECURITY DEFINER de saas_owner :: :694:17
+29 NO DETECTADO (0) quitar el bloqueo del inventario :: 
+35 DETECTADO (1) quitar require_role al ajustar :: B8-06 disparadores bajo los roles reales y sin depender del contexto > saas_app que cambia el contexto no altera el resultado: ni opera en A desde B, ni evita el disparador al con
+36 DETECTADO (1) quitar require_role en la disponibilidad :: B8-20, B8-21, B8-23 y B8-24 permisos y auditoría en las funciones > B8-20 en las funciones, sin la comprobación de la API: el operador recibe GD003 en cada acción, si
+43 DETECTADO (1) create_product sin inventario :: uration  5.82s (tests 84%, import 14%, transform 2%)
+44 DETECTADO (1) create_variant sin inventario :: uration  5.82s (tests 84%, import 13%, transform 2%)
+sin detectar: ['quitar el bloqueo del inventario']
+29 DETECTADO (1) quitar el bloqueo del inventario :: B8-19 ciclos de §5.1 y bloqueos reales > lock_inventory toma la fila con FOR NO KEY UPDATE: otra conexión no la bloquea, pero sí la referencia
+# 23 repetido con la salida completa: 'error: inventory version 2 has no consistent record' (IN001) en beforeAll.
+
+## Equivalentes (no detectables por diseño)
+# 20 D3 no compara available_before: con un CHECK que exige available_before <> available_after y ambos NOT NULL,
+#    comprobar available_after = NEW.is_available ya fija available_before.
+# 21 D3 no mira la otra tabla (rama cuantificada): D4 rechaza al confirmar cualquier registro con la misma
+#    versión en la otra tabla; las dos comprobaciones cubren lo mismo.
+
+## Resultado: 49 de 51 detectados; 2 equivalentes.
+
+# Corrección posterior (D-KIT-044): el 20 no era equivalente y se detecta con un caso nuevo; el 21 sí lo es.
+# D3 y D4 pasaron a 0011 y sus defectos se repitieron sobre esa versión. Ver 07-correccion-hallazgo-12.txt.

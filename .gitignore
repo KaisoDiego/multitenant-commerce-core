@@ -1,0 +1,27 @@
+# Dependencias y resultados generados
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+*.log
+
+# Secretos y configuración local
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.claude/settings.local.json
+
+# Registros y restauración de `pnpm defects`
+.defects/
+
+# Destino local que simula el almacenamiento externo de checkpoints
+.checkpoints/
+
+# Sistema y editor
+.DS_Store
+Thumbs.db
+*.tmp

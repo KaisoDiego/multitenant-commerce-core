@@ -1,0 +1,17 @@
+# pnpm check Windows  2026-12-14T15:31:58Z  commit b0c470d + db/test/audit/p5.audit.test.ts (sin seguimiento; lo recorre el linter)
+# Primer intento: falló el linter en p5.audit.test.ts (aserciones de tipo); corregido con nth()
+$ pnpm lint && pnpm build && pnpm typecheck && pnpm test
+$ oxlint --type-aware --deny-warnings
+$ tsc -b tsconfig.build.json
+$ tsc -p tsconfig.json
+$ vitest run
+
+ RUN  v5.1.2 C:/saas-audit-f1
+
+
+ Test Files  10 passed (10)
+      Tests  106 passed | 3 skipped (109)
+   Start at  12:32:03
+   Duration  10.40s (tests 50%, import 42%, transform 6%, worker 1%)
+
+exit=0

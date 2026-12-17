@@ -1,0 +1,36 @@
+contexto | detecta=true | await sql`select set_config('app.tenant_id', ${id}, true)`.execute(db);
+contexto | detecta=true | await sql`SET ROLE saas_guard`.execute(trx);
+contexto | detecta=true | await sql`set session authorization postgres`.execute(trx);
+contexto | detecta=true | await sql`SET LOCAL app.tenant_id = '1'`.execute(trx);
+contexto | detecta=true | const t = sql`select current_setting('app.tenant_id')`;
+sql-texto | detecta=true | sql.raw(`select * from ${table}`)
+sql-texto | detecta=true | sql.lit(userInput)
+sql-texto | detecta=true | await pool.query(`select * from x where id = '${id}'`)
+sql-texto | detecta=true | await db.executeQuery(CompiledQuery.raw(text))
+sql-texto | detecta=true | client.query (text)
+no-ve? sql-texto | detecta=false | client['query'](text)
+no-ve? sql-texto | detecta=false | sql.ref(userColumn)
+no-ve? sql-texto | detecta=false | sql.id(userIdentifier)
+no-ve? sql-texto | detecta=false | sql.table(userTable)
+no-ve? sql-texto | detecta=false | db.dynamic.ref(userColumn)
+no-ve? sql-texto | detecta=false | const q = 'que' + 'ry'; client[q + ''](text)
+no-ve? sql-texto | detecta=false | await sql`SET  ROLE x`.execute(trx)
+no-ve? contexto | detecta=true | await sql`SET  ROLE x`.execute(trx)
+no-ve? contexto | detecta=true | await sql`select pg_catalog.set_config(${'app.tenant'}||'_id', ${id}, true)`
+archivos de src fuera del recorrido: 16
+  fuera: db/src/audit-cli.ts | sql-texto=false | contexto=false
+  fuera: db/src/audit-format.ts | sql-texto=false | contexto=false
+  fuera: db/src/audit-verify.ts | sql-texto=true | contexto=false
+  fuera: db/src/catalog.ts | sql-texto=false | contexto=true
+  fuera: db/src/checkpoints.ts | sql-texto=true | contexto=false
+  fuera: db/src/cli.ts | sql-texto=false | contexto=false
+  fuera: db/src/data-migration-file.ts | sql-texto=false | contexto=false
+  fuera: db/src/data-migration.ts | sql-texto=true | contexto=true
+  fuera: db/src/inventory-cli.ts | sql-texto=false | contexto=false
+  fuera: db/src/local-target.ts | sql-texto=false | contexto=false
+  fuera: db/src/local.ts | sql-texto=true | contexto=false
+  fuera: db/src/migration-files.ts | sql-texto=false | contexto=false
+  fuera: db/src/migrator.ts | sql-texto=true | contexto=true
+  fuera: db/src/platform-admin-cli.ts | sql-texto=true | contexto=false
+  fuera: db/src/reviewed-files.ts | sql-texto=false | contexto=false
+  fuera: db/src/reviewed-functions.ts | sql-texto=true | contexto=true

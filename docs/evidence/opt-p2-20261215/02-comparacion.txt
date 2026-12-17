@@ -1,0 +1,49 @@
+# scripts/compare-test-reports.ts: línea base de P0 (main 5dfbd72) frente a P2 (5b94108)
+
+## test:db pasada 1
+Antes:   33 archivos, 722 pruebas (722 aprobadas)
+Después: 34 archivos, 725 pruebas (725 aprobadas)
+4 diferencias:
+Archivo solo después: db/test/template.test.ts
+Prueba solo después: db/test/template.test.ts :: plantilla de las pruebas > la copia viene de la plantilla y la otra base, del camino completo
+Prueba solo después: db/test/template.test.ts :: plantilla de las pruebas > el esquema, las funciones, las políticas y los permisos son los mismos
+Prueba solo después: db/test/template.test.ts :: plantilla de las pruebas > los datos que dejan las migraciones son los mismos
+exit=1
+
+## test:db pasada 2
+Antes:   33 archivos, 722 pruebas (722 aprobadas)
+Después: 34 archivos, 725 pruebas (725 aprobadas)
+4 diferencias:
+Archivo solo después: db/test/template.test.ts
+Prueba solo después: db/test/template.test.ts :: plantilla de las pruebas > la copia viene de la plantilla y la otra base, del camino completo
+Prueba solo después: db/test/template.test.ts :: plantilla de las pruebas > el esquema, las funciones, las políticas y los permisos son los mismos
+Prueba solo después: db/test/template.test.ts :: plantilla de las pruebas > los datos que dejan las migraciones son los mismos
+exit=1
+
+## test:db pasada 3
+Antes:   33 archivos, 722 pruebas (722 aprobadas)
+Después: 34 archivos, 725 pruebas (725 aprobadas)
+4 diferencias:
+Archivo solo después: db/test/template.test.ts
+Prueba solo después: db/test/template.test.ts :: plantilla de las pruebas > la copia viene de la plantilla y la otra base, del camino completo
+Prueba solo después: db/test/template.test.ts :: plantilla de las pruebas > el esquema, las funciones, las políticas y los permisos son los mismos
+Prueba solo después: db/test/template.test.ts :: plantilla de las pruebas > los datos que dejan las migraciones son los mismos
+exit=1
+
+## test:audit
+Antes:   17 archivos, 182 pruebas (182 aprobadas)
+Después: 17 archivos, 182 pruebas (182 aprobadas)
+Equivalentes: sin diferencias.
+exit=0
+
+## unitarias (pnpm check)
+Antes:   10 archivos, 109 pruebas (106 aprobadas)
+Después: 10 archivos, 109 pruebas (106 aprobadas)
+Equivalentes: sin diferencias.
+exit=0
+
+## pnpm defects, caso a caso
+Antes:   269/269 detectados (5dfbd7277a9481b4fe1105716c03b022bf78287f)
+Después: 269/269 detectados (5b94108dc7210c95fede932b39628079bcf3546f)
+Equivalentes: sin diferencias.
+exit=0

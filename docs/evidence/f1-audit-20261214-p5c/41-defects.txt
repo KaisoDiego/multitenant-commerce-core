@@ -1,0 +1,7 @@
+# pnpm defects | commit 69b50ed (código = 42cad5b) | node v26.15.0 | pnpm 12.29.0 | Docker 29.1.3
+## pnpm defects 2026-12-14T20:27:04-03:00
+291 casos clasificados; anclajes y clases correctos.
+Base db: pasa (480 s)
+Base unit: pasa (1 s)
+265/265 detectados por la prueba esperada. Informe: C:\saas-audit-f1\.defects\2026-12-14T23-35-06-050Z\report.md
+exit=0 segundos=2636

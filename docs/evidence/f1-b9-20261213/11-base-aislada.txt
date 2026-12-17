@@ -1,0 +1,46 @@
+# Prueba del mecanismo de D-KIT-052 (base aislada y desechable) — salida filtrada: sin líneas con URL de postgres ni password
+
+# Prueba del mecanismo de D-KIT-052, commit 3993a60, 2026-12-13T18:54:59-03:00
+== 1. Por defecto, árbol principal: pnpm build y pnpm db:local up
+$ tsc -b tsconfig.build.json
+$ node db/dist/local.js up
+Base actualizada.
+EXIT 0
+copia limpia en 3993a60, sin .env: 1
+== 2. Copia limpia con LOCAL_DB_NAME=saas-b9prueba-pg18 LOCAL_DB_PORT=55435
+-- pnpm db:local up
+$ node db/dist/local.js up
+Base lista en 127.0.0.1:55435. Credenciales en .env, .env.worker, .env.migrator, .env.auth, .env.platform, .env.support, .env.admin.
+EXIT 0
+-- pnpm db:check
+$ node --env-file-if-exists=.env.migrator db/dist/cli.js check
+Sin problemas.
+EXIT 0
+-- pnpm inventory:reconcile
+$ node --env-file-if-exists=.env.admin db/dist/inventory-cli.js
+{"time":"2026-12-13T21:55:16.112Z","service":"inventory","command":"reconcile","outcome":"ok","discrepancies":0}
+EXIT 0
+-- pnpm audit:check
+$ node --env-file-if-exists=.env.platform db/dist/audit-cli.js check
+{"time":"2026-12-13T21:55:16.480Z","service":"audit","command":"check","outcome":"ok","chains":0,"problems":[]}
+EXIT 0
+-- archivos .env generados en la copia (solo nombres): .env .env.admin .env.auth .env.example .env.migrator .env.platform .env.support .env.worker 
+-- segunda vez: pnpm db:local up
+$ node db/dist/local.js up
+Base actualizada.
+EXIT 0
+== 3. Árbol principal (con los .env de saas-dev-pg18) apuntando a la base aislada: debe negarse
+$ node db/dist/local.js up
+.env.admin es de otra base local, no de la del puerto 55435. No se cambia nada
+[ELIFECYCLE] Command failed with exit code 1.
+EXIT 1
+== 4. Nombre no válido
+$ node db/dist/local.js up
+LOCAL_DB_NAME no válido: debe empezar por «saas-», usar minúsculas, cifras y guiones, y no ser saas-test-pg18
+[ELIFECYCLE] Command failed with exit code 2.
+EXIT 2
+== 5. saas-dev-pg18 sin reiniciar ni cambiar: sí
+== 6. Limpieza
+contenedor, volumen y copia borrados
+saas-dev-pg18 deploy-api-1 deploy-ai-worker-1 deploy-web-1 deploy-db-1 deploy-ollama-1 
+0

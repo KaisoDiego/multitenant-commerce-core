@@ -1,0 +1,14 @@
+# Punto 7: intento real por relación (fila de A apuntada a un padre de B)
+audit_logs_chain_id_fkey | app.audit_logs(chain_id) -> app.audit_chains(id) | ACEPTADO (1 fila); verify_chains: missing_record,missing_record
+catalog_skus_product_fkey | app.catalog_skus(tenant_id,product_id,product_mode) -> app.products(tenant_id,id,sale_mode) | 23503 catalog_skus_product_fkey
+catalog_skus_variant_fkey | app.catalog_skus(tenant_id,variant_id) -> app.product_variants(tenant_id,id) | 23503 catalog_skus_variant_fkey
+inventory_availability_changes_inventory_fkey | app.inventory_availability_changes(tenant_id,inventory_id) -> app.inventory(tenant_id,id) | 23503 inventory_availability_changes_inventory_fkey
+inventory_movements_inventory_fkey | app.inventory_movements(tenant_id,inventory_id) -> app.inventory(tenant_id,id) | 23503 inventory_movements_inventory_fkey
+inventory_product_fkey | app.inventory(tenant_id,product_id,product_mode) -> app.products(tenant_id,id,sale_mode) | 23503 inventory_product_fkey
+inventory_product_scale_fkey | app.inventory(tenant_id,product_id,quantity_scale) -> app.products(tenant_id,id,quantity_scale) | 23503 inventory_product_fkey
+inventory_variant_fkey | app.inventory(tenant_id,variant_id) -> app.product_variants(tenant_id,id) | 23503 inventory_variant_fkey
+inventory_variant_scale_fkey | app.inventory(tenant_id,variant_id,quantity_scale) -> app.product_variants(tenant_id,id,quantity_scale) | 23503 inventory_variant_fkey
+invitations_tenant_id_invited_by_fkey | app.invitations(tenant_id,invited_by) -> app.memberships(tenant_id,user_id) | 23503 invitations_tenant_id_invited_by_fkey
+product_variants_product_fkey | app.product_variants(tenant_id,product_id,sale_mode) -> app.products(tenant_id,id,sale_mode) | 23503 product_variants_product_fkey
+products_category_fkey | app.products(tenant_id,category_id) -> app.categories(tenant_id,id) | 23503 products_category_fkey
+support_accesses_tenant_id_grant_id_fkey | app.support_accesses(tenant_id,grant_id) -> app.support_grants(tenant_id,id) | 23503 support_accesses_tenant_id_grant_id_fkey

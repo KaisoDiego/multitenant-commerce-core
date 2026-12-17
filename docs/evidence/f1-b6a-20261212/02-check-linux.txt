@@ -1,0 +1,243 @@
+# pnpm check en copia limpia, node:26.15.0-alpine, 2026-12-12
+
+## Antes de corregir la prueba del cierre: cada commit de código
+
+Linux 6.18.58.1-microsoft-standard-WSL2 x86_64
+v26.15.0
+# f1b6255 test(db): prove the user state lock and the limits of function owners
+Done in 1m 19.6s using pnpm v12.29.0
+$ pnpm lint && pnpm build && pnpm typecheck && pnpm test
+$ oxlint --type-aware --deny-warnings
+Found 0 warnings and 0 errors.
+Finished in 2.1s on 93 files with 172 rules using 8 threads.
+$ tsc -b tsconfig.build.json
+$ tsc -p tsconfig.json
+$ vitest run
+
+ RUN  v5.1.2 /w
+
+ ✓ packages/domain/test/permissions.test.ts (2 tests) 19ms
+ ✓ packages/db/test/types.test.ts (1 test) 26ms
+ ✓ packages/application/test/application.test.ts (5 tests) 86ms
+ ✓ tests/boundaries.test.ts (16 tests) 86ms
+ ✓ apps/api/test/config.test.ts (17 tests) 60ms
+ ✓ apps/worker/test/worker.test.ts (7 tests) 236ms
+ ✓ apps/api/test/app.test.ts (15 tests) 373ms
+ ❯ tests/processes.test.ts (6 tests | 1 failed) 8857ms
+   ❯ procesos compilados (6)
+     ✓ api no arranca con configuración inválida ni muestra secretos 987ms
+     ✓ worker no arranca con configuración inválida ni muestra secretos 397ms
+     ✓ la API arranca sin base de datos: viva, pero no disponible 1070ms
+     ✓ el worker arranca sin base de datos y lo informa 407ms
+     ✓ api se cierra de forma ordenada con SIGTERM 979ms
+     × worker se cierra de forma ordenada con SIGTERM 5012ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/processes.test.ts > procesos compilados > worker se cierra de forma ordenada con SIGTERM
+TestTimeoutError: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/processes.test.ts:49:115
+     47|
+     48|   // Windows no entrega SIGTERM: termina el proceso sin avisar. Se com…
+     49|   it.skipIf(process.platform === "win32").each([["api", "Server listen…
+       |                                                                                                                   ^
+     50|     "%s se cierra de forma ordenada con SIGTERM",
+     51|     async (app, started) => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 7 passed (8)
+      Tests  1 failed | 68 passed (69)
+   Start at  23:29:59
+   Duration  9.32s (tests 76%, import 14%, transform 9%, worker 1%)
+
+[ELIFECYCLE] Test failed. See above for more details.
+[ELIFECYCLE] Command failed with exit code 1.
+FALLA
+# 3d56669 feat(api): add members, invitations, identity confirmation and user suspension
+Done in 319ms using pnpm v12.29.0
+$ pnpm lint && pnpm build && pnpm typecheck && pnpm test
+$ oxlint --type-aware --deny-warnings
+Found 0 warnings and 0 errors.
+Finished in 2.5s on 93 files with 172 rules using 8 threads.
+$ tsc -b tsconfig.build.json
+$ tsc -p tsconfig.json
+$ vitest run
+
+ RUN  v5.1.2 /w
+
+ ✓ packages/domain/test/permissions.test.ts (2 tests) 12ms
+ ✓ packages/db/test/types.test.ts (1 test) 15ms
+ ✓ packages/application/test/application.test.ts (5 tests) 82ms
+ ✓ tests/boundaries.test.ts (16 tests) 62ms
+ ✓ apps/api/test/config.test.ts (17 tests) 44ms
+ ✓ apps/worker/test/worker.test.ts (7 tests) 232ms
+ ✓ apps/api/test/app.test.ts (15 tests) 338ms
+ ❯ tests/processes.test.ts (6 tests | 1 failed) 8430ms
+   ❯ procesos compilados (6)
+     ✓ api no arranca con configuración inválida ni muestra secretos 951ms
+     ✓ worker no arranca con configuración inválida ni muestra secretos 384ms
+     ✓ la API arranca sin base de datos: viva, pero no disponible 953ms
+     ✓ el worker arranca sin base de datos y lo informa 354ms
+     ✓ api se cierra de forma ordenada con SIGTERM 774ms
+     × worker se cierra de forma ordenada con SIGTERM 5009ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/processes.test.ts > procesos compilados > worker se cierra de forma ordenada con SIGTERM
+TestTimeoutError: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/processes.test.ts:49:115
+     47|
+     48|   // Windows no entrega SIGTERM: termina el proceso sin avisar. Se com…
+     49|   it.skipIf(process.platform === "win32").each([["api", "Server listen…
+       |                                                                                                                   ^
+     50|     "%s se cierra de forma ordenada con SIGTERM",
+     51|     async (app, started) => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 7 passed (8)
+      Tests  1 failed | 68 passed (69)
+   Start at  23:30:20
+   Duration  8.85s (tests 76%, import 14%, transform 9%, worker 1%)
+
+[ELIFECYCLE] Test failed. See above for more details.
+[ELIFECYCLE] Command failed with exit code 1.
+FALLA
+# aafc58a feat(domain): add the role capability matrix from ENT-006
+Done in 9.5s using pnpm v12.29.0
+$ pnpm lint && pnpm build && pnpm typecheck && pnpm test
+$ oxlint --type-aware --deny-warnings
+Found 0 warnings and 0 errors.
+Finished in 1.4s on 78 files with 172 rules using 8 threads.
+$ tsc -b tsconfig.build.json
+$ tsc -p tsconfig.json
+$ vitest run
+
+ RUN  v5.1.2 /w
+
+ ✓ packages/domain/test/permissions.test.ts (2 tests) 22ms
+ ✓ packages/db/test/types.test.ts (1 test) 9ms
+ ✓ packages/application/test/application.test.ts (5 tests) 91ms
+ ✓ apps/api/test/config.test.ts (14 tests) 57ms
+ ✓ tests/boundaries.test.ts (16 tests) 87ms
+ ✓ apps/worker/test/worker.test.ts (2 tests) 235ms
+ ✓ apps/api/test/app.test.ts (15 tests) 350ms
+ ✓ tests/processes.test.ts (6 tests) 4041ms
+   ✓ procesos compilados (6)
+     ✓ api no arranca con configuración inválida ni muestra secretos 1077ms
+     ✓ worker no arranca con configuración inválida ni muestra secretos 456ms
+     ✓ la API arranca sin base de datos: viva, pero no disponible 908ms
+     ✓ el worker arranca sin base de datos y lo informa 356ms
+     ✓ api se cierra de forma ordenada con SIGTERM 876ms
+     ✓ worker se cierra de forma ordenada con SIGTERM 365ms
+
+ Test Files  8 passed (8)
+      Tests  61 passed (61)
+   Start at  23:30:47
+   Duration  4.53s (tests 60%, import 22%, transform 16%, worker 1%)
+
+# c56c4f9 feat(db): verify audit chains and publish external checkpoints
+Done in 245ms using pnpm v12.29.0
+$ pnpm lint && pnpm build && pnpm typecheck && pnpm test
+$ oxlint --type-aware --deny-warnings
+Found 0 warnings and 0 errors.
+Finished in 1.4s on 76 files with 172 rules using 8 threads.
+$ tsc -b tsconfig.build.json
+$ tsc -p tsconfig.json
+$ vitest run
+
+ RUN  v5.1.2 /w
+
+ ✓ packages/db/test/types.test.ts (1 test) 16ms
+ ✓ packages/application/test/application.test.ts (5 tests) 96ms
+ ✓ tests/boundaries.test.ts (16 tests) 99ms
+ ✓ apps/api/test/config.test.ts (14 tests) 52ms
+ ✓ apps/worker/test/worker.test.ts (2 tests) 226ms
+ ✓ apps/api/test/app.test.ts (15 tests) 287ms
+ ✓ tests/processes.test.ts (6 tests) 4338ms
+   ✓ procesos compilados (6)
+     ✓ api no arranca con configuración inválida ni muestra secretos 960ms
+     ✓ worker no arranca con configuración inválida ni muestra secretos 380ms
+     ✓ la API arranca sin base de datos: viva, pero no disponible 1076ms
+     ✓ el worker arranca sin base de datos y lo informa 408ms
+     ✓ api se cierra de forma ordenada con SIGTERM 987ms
+     ✓ worker se cierra de forma ordenada con SIGTERM 523ms
+
+ Test Files  7 passed (7)
+      Tests  59 passed (59)
+   Start at  23:31:01
+   Duration  4.83s (tests 64%, import 22%, transform 13%, worker 1%)
+
+# 6ee6af3 feat(db): add reviewed guard functions as the only write path
+Done in 292ms using pnpm v12.29.0
+$ pnpm lint && pnpm build && pnpm typecheck && pnpm test
+$ oxlint --type-aware --deny-warnings
+Found 0 warnings and 0 errors.
+Finished in 1.4s on 71 files with 172 rules using 8 threads.
+$ tsc -b tsconfig.build.json
+$ tsc -p tsconfig.json
+$ vitest run
+
+ RUN  v5.1.2 /w
+
+ ✓ packages/db/test/types.test.ts (1 test) 12ms
+ ✓ packages/application/test/application.test.ts (5 tests) 100ms
+ ✓ tests/boundaries.test.ts (16 tests) 69ms
+ ✓ apps/api/test/config.test.ts (14 tests) 66ms
+ ✓ apps/worker/test/worker.test.ts (2 tests) 229ms
+ ✓ apps/api/test/app.test.ts (15 tests) 394ms
+ ✓ tests/processes.test.ts (6 tests) 4184ms
+   ✓ procesos compilados (6)
+     ✓ api no arranca con configuración inválida ni muestra secretos 989ms
+     ✓ worker no arranca con configuración inválida ni muestra secretos 515ms
+     ✓ la API arranca sin base de datos: viva, pero no disponible 1019ms
+     ✓ el worker arranca sin base de datos y lo informa 407ms
+     ✓ api se cierra de forma ordenada con SIGTERM 876ms
+     ✓ worker se cierra de forma ordenada con SIGTERM 370ms
+
+ Test Files  7 passed (7)
+      Tests  59 passed (59)
+   Start at  23:31:15
+   Duration  4.71s (tests 62%, import 22%, transform 14%, worker 1%)
+
+## Después, sobre afb6996
+
+Linux 6.18.58.1-microsoft-standard-WSL2 x86_64
+v26.15.0
+# afb6996 test: fix two tests that depended on the environment
+Done in 1m 31.2s using pnpm v12.29.0
+$ pnpm lint && pnpm build && pnpm typecheck && pnpm test
+$ oxlint --type-aware --deny-warnings
+Found 0 warnings and 0 errors.
+Finished in 1.8s on 93 files with 172 rules using 8 threads.
+$ tsc -b tsconfig.build.json
+$ tsc -p tsconfig.json
+$ vitest run
+
+ RUN  v5.1.2 /w
+
+ ✓ packages/domain/test/permissions.test.ts (2 tests) 16ms
+ ✓ packages/db/test/types.test.ts (1 test) 12ms
+ ✓ packages/application/test/application.test.ts (5 tests) 94ms
+ ✓ tests/boundaries.test.ts (16 tests) 73ms
+ ✓ apps/api/test/config.test.ts (17 tests) 55ms
+ ✓ apps/worker/test/worker.test.ts (7 tests) 228ms
+ ✓ apps/api/test/app.test.ts (15 tests) 298ms
+ ✓ tests/processes.test.ts (6 tests) 3583ms
+   ✓ procesos compilados (6)
+     ✓ api no arranca con configuración inválida ni muestra secretos 833ms
+     ✓ worker no arranca con configuración inválida ni muestra secretos 358ms
+     ✓ la API arranca sin base de datos: viva, pero no disponible 888ms
+     ✓ el worker arranca sin base de datos y lo informa 356ms
+     ✓ api se cierra de forma ordenada con SIGTERM 778ms
+     ✓ worker se cierra de forma ordenada con SIGTERM 366ms
+
+ Test Files  8 passed (8)
+      Tests  69 passed (69)
+   Start at  23:53:53
+   Duration  3.99s (tests 62%, import 21%, transform 15%, worker 2%)

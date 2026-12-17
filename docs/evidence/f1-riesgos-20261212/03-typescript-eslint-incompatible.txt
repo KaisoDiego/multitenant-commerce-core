@@ -1,0 +1,25 @@
+[WARN] Request took 14644ms: https://registry.npmjs.org/@typescript-eslint%2Futils
+[WARN] Request took 21149ms: https://registry.npmjs.org/@typescript-eslint%2Ftypescript-estree
+[WARN] Request took 28412ms: https://registry.npmjs.org/@typescript-eslint%2Fparser
+[WARN] Request took 14649ms: https://registry.npmjs.org/@typescript-eslint%2Ftypes
+[WARN] Request took 29434ms: https://registry.npmjs.org/@typescript-eslint%2Feslint-plugin
+[WARN] Request took 14266ms: https://registry.npmjs.org/@typescript-eslint%2Fvisitor-keys
+[WARN] Request took 22409ms: https://registry.npmjs.org/@typescript-eslint%2Fscope-manager
+Progress: resolved 95, reused 8, downloaded 87, added 95, done
+✗ 1 peer dependency has issues: typescript (see "pnpm peers check")
+Done in 43s using pnpm v12.29.0
+Already up to date
+
+✓ Lockfile passes supply-chain policies
+· Lockfile is up to date, resolution step is skipped
+
+Done in 4.4s using pnpm v12.29.0
+typescript-eslint does not support TS 7.0.
+Please see https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/#running-side-by-side-with-typescript-6.0 to run typescript-eslint using the TS 6 API.
+See also https://github.com/typescript-eslint/typescript-eslint/issues/10940 for tracking typescript-eslint's support for TS >=7.1
+
+Oops! Something went wrong! :(
+
+ESLint: 10.17.0
+
+Error: typescript-eslint does not support TS 7.0.

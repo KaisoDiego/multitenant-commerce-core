@@ -1,0 +1,31 @@
+# A-05 sin mutar: bloque del autor y mi prueba p5 (filtro accept_invitation)
+# commit d8d2400 (código = 5c89a52) | 2026-12-14T16:10:27-03:00 | node v26.15.0 | pnpm 12.29.0
+$ pnpm exec vitest run --config vitest.db.config.ts db/test/retry-authorization.test.ts -t accept_invitation --reporter=verbose
+
+ RUN  v5.1.2 C:/saas-audit-f1
+
+ ✓ db/test/retry-authorization.test.ts > guard.accept_invitation: repetición con el mismo identificador de operación (A-05) > sin cambios: devuelve true y no escribe otra vez 136ms
+ ✓ db/test/retry-authorization.test.ts > guard.accept_invitation: repetición con el mismo identificador de operación (A-05) > usuario suspendido después de aceptar: false, sin escribir 116ms
+ ✓ db/test/retry-authorization.test.ts > guard.accept_invitation: repetición con el mismo identificador de operación (A-05) > membresía revocada después de aceptar: false, sin escribir 144ms
+ ✓ db/test/retry-authorization.test.ts > guard.accept_invitation: repetición con el mismo identificador de operación (A-05) > membresía suspendida después de aceptar: false, sin escribir 96ms
+ ✓ db/test/retry-authorization.test.ts > guard.accept_invitation: repetición con el mismo identificador de operación (A-05) > comercio suspendido después de aceptar: false, sin escribir 95ms
+
+ Test Files  1 passed (1)
+   Start at  16:10:28
+   Duration  7.32s (tests 81%, import 10%, transform 9%)
+
+$ pnpm exec vitest run --config vitest.audit.config.ts db/test/audit/p5.audit.test.ts -t accept_invitation --reporter=verbose
+
+ RUN  v5.1.2 C:/saas-audit-f1
+
+ ✓ db/test/audit/p5.audit.test.ts > accept_invitation: repetición después de revocar (decisión 8, sin regla decidida para esta función) > usuario suspendido: resultado de la repetición y de una aceptación nueva; sin mutación 111ms
+ ✓ db/test/audit/p5.audit.test.ts > accept_invitation: repetición después de revocar (decisión 8, sin regla decidida para esta función) > membresía revocada: resultado de la repetición y de una aceptación nueva; sin mutación 55ms
+ ✓ db/test/audit/p5.audit.test.ts > accept_invitation: repetición después de revocar (decisión 8, sin regla decidida para esta función) > membresía suspendida: resultado de la repetición y de una aceptación nueva; sin mutación 46ms
+ ✓ db/test/audit/p5.audit.test.ts > accept_invitation: repetición después de revocar (decisión 8, sin regla decidida para esta función) > comercio suspendido: resultado de la repetición y de una aceptación nueva; sin mutación 46ms
+ ✓ db/test/audit/p5.audit.test.ts > accept_invitation: repetición después de revocar (decisión 8, sin regla decidida para esta función) > control: sin revocar, la repetición devuelve true y no escribe 58ms
+ ✓ db/test/audit/p5.audit.test.ts > accept_invitation: repetición después de revocar (decisión 8, sin regla decidida para esta función) > primera aceptación con el usuario ya suspendido o el comercio suspendido: false (la comprobación existe fuera de la repetición) 65ms
+
+ Test Files  1 passed (1)
+   Start at  16:10:36
+   Duration  6.45s (tests 86%, import 11%, transform 3%)
+

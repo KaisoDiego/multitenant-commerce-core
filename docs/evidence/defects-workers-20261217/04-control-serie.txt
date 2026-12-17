@@ -1,0 +1,9 @@
+inicio 2026-12-17 00:11:27
+control-serie exit=0 segundos=1703
+Base db: pasa (34 archivos, 726 pruebas; 219 s); es la tercera pasada de test:db
+272/272 detectados por la prueba esperada. Informe: C:\saas-opt-wk\.defects\2026-12-17T03-15-16-249Z\report.md
+
+## workers=2 frente al control en serie (mismo commit, misma copia, a continuación)
+Antes:   272/272 detectados (1d07cedcde9fa2cd8192ba1f2095b59e23b385ea)
+Después: 272/272 detectados (1d07cedcde9fa2cd8192ba1f2095b59e23b385ea)
+Equivalentes: sin diferencias.

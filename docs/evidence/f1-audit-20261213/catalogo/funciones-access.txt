@@ -1,0 +1,6 @@
+access.enter_as_member(p_user_id uuid, p_tenant_id uuid) | saas_resolver | plpgsql volatile definer=true | search_path=pg_catalog, pg_temp | exec=saas_app,saas_resolver | a411c952fe5427c9728d9ef3e6d095f1a6946a197e8e831e2680352d4ccbc9ad
+access.enter_as_support(p_access_id uuid, p_user_id uuid) | saas_resolver | sql stable definer=true | search_path=pg_catalog, pg_temp | exec=saas_resolver,saas_support | db72c2a688c3e02d19040f91f21914ddba8b556cf9822276f530495ca620cbaa
+access.enter_by_integration(p_provider text, p_external_id text) | saas_resolver | plpgsql volatile definer=true | search_path=pg_catalog, pg_temp | exec=saas_app,saas_resolver | 4a3de8a3f799617cbc4c2573ae064bba61193e1e77aac43b4058e62b78a47cf6
+access.enter_by_slug(p_slug text) | saas_resolver | plpgsql volatile definer=true | search_path=pg_catalog, pg_temp | exec=saas_app,saas_resolver | a8ff511b45504513a41ed1ff10c8277e23a311021636049312f0cf121c9a5bb9
+access.memberships_of_user(p_user_id uuid) | saas_resolver | sql stable definer=true | search_path=pg_catalog, pg_temp | exec=saas_app,saas_resolver | 861f3a61c9a305befe0d71b9d5ffac10b6d027e52159e17ddc80cb2b5504f92d
+access.support_tenant(p_scope text) | saas_resolver | sql stable definer=true | search_path=pg_catalog, pg_temp | exec=saas_resolver,saas_support | e79b8545fac563054b5e0618518bb77ddd154f13176d0d33a804227514d431af

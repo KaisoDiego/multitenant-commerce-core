@@ -1,0 +1,30 @@
+$ vitest run --config vitest.db.config.ts
+
+ RUN  v5.1.2 C:/saas-audit-f1
+
+
+ Test Files  33 passed (33)
+      Tests  722 passed (722)
+   Start at  20:03:04
+   Duration  483.31s (tests 96%, import 3%)
+
+$ vitest run --config vitest.db.config.ts
+
+ RUN  v5.1.2 C:/saas-audit-f1
+
+
+ Test Files  33 passed (33)
+      Tests  722 passed (722)
+   Start at  20:11:09
+   Duration  475.20s (tests 96%, import 4%)
+
+$ vitest run --config vitest.db.config.ts
+
+ RUN  v5.1.2 C:/saas-audit-f1
+
+
+ Test Files  33 passed (33)
+      Tests  722 passed (722)
+   Start at  20:19:05
+   Duration  478.89s (tests 96%, import 4%)
+

@@ -1,0 +1,389 @@
+$ vitest run --config vitest.db.config.ts
+
+ RUN  v5.1.2 ~/saas-linux-testdb
+
+stderr | db/test/catalog-data.test.ts
+The machine clock is behind the latest migration `executedAt`. Recording migrations 1 millisecond after it instead.
+
+stderr | db/test/catalog.test.ts
+The machine clock is behind the latest migration `executedAt`. Recording migrations 1 millisecond after it instead.
+
+stderr | db/test/inventory-data.test.ts
+The machine clock is behind the latest migration `executedAt`. Recording migrations 1 millisecond after it instead.
+
+ ✓ db/test/catalog.test.ts (104 tests) 6709ms
+ ✓ db/test/inventory-data.test.ts (26 tests) 6869ms
+   ✓ B8-27 reconciliación (2)
+     ✓ sin diferencias, nada; cada tipo de §5.5 aparece solo, con su inventario y su versión; nada se corrige 381ms
+     ✓ el comando: sin diferencias, código 0; con una, su línea y código 1; con argumentos u otra credencial, se niega 2517ms
+ ✓ db/test/catalog-data.test.ts (28 tests) 13191ms
+   ✓ B7-12 migración de la moneda del comercio (1)
+     ✓ con un comercio en USD falla, se revierte entera y los datos no cambian; con todos en CLP se aplica 1051ms
+   ✓ B7-22 a B7-26 concurrencia (4)
+     ✓ B7-26 pares en ambos sentidos: sin bloqueos mutuos, y la espera ocurre en la fila del comercio 4499ms
+ ✓ db/test/support-access.test.ts (53 tests) 8983ms
+   ✓ B6-30 caída brusca de PostgreSQL (1)
+     ✓ justo tras confirmar el intento, sigue ahí al arrancar 4705ms
+ ✓ apps/api/test/db/catalog.test.ts (14 tests) 16423ms
+   ✓ B7-20 matriz de permisos de cada ruta (2)
+     ✓ Owner, Admin y Operator según §4; sin sesión 401; ajeno o inexistente 404; los denegados no cambian nada 2948ms
+     ✓ Owner sin segundo factor, membresía, usuario o comercio suspendidos: denegado y sin cambios 1420ms
+   ✓ B7-07, B7-10, B7-15, B7-17 y B7-32 reglas por la ruta (5)
+     ✓ B7-15 SKU y nombre en uso: 409 con su código; en otro comercio se admite 1225ms
+   ✓ B7-18, B7-19 y B7-22 identificadores ajenos y versiones (3)
+     ✓ B7-18 identificadores de otro comercio: 404 sin datos y sin cambios; su cursor no muestra nada de B 2250ms
+     ✓ B7-19 una variante bajo la ruta de otro producto del mismo comercio: 404 1108ms
+     ✓ B7-22 versión anticuada 409 y sin If-Match 400, sin sobrescribir; el ETag sirve para el siguiente cambio 1128ms
+   ✓ B7-25, B7-29 y B7-30 (3)
+     ✓ B7-25 dos POST iguales sin SKU crean dos productos (documentado); con el mismo SKU, el segundo 409 1056ms
+     ✓ B7-29 visibilidad: Owner y Admin; Operator 403; sin If-Match 400; anticuada 409; mismo valor sin registro 1042ms
+     ✓ B7-30 estado y publicación son independientes; no existe DELETE 1045ms
+   ✓ B7-31 listas (1)
+     ✓ paginación por cursor, filtros y texto con comodines buscados como texto 1233ms
+ ✓ db/test/members.test.ts (32 tests) 23354ms
+   ✓ B6-06 escenarios de §3.3 con el orden fijado (7)
+     ✓ 200 repeticiones al azar: siempre queda un Owner y ningún bloqueo mutuo 20985ms
+ ✓ apps/api/test/db/inventory.test.ts (11 tests) 7759ms
+   ✓ B8-20 matriz de permisos de cada ruta (2)
+     ✓ Owner y Admin escriben, Operator lee y no ajusta; sin sesión 401; ajeno 404; los denegados no cambian nada 1801ms
+     ✓ Owner sin segundo factor, membresía, usuario o comercio suspendidos: denegado y sin cambios 1324ms
+ ✓ db/test/audit.test.ts (48 tests) 32015ms
+   ✓ B6-16 y B6-17 el registro (3)
+     ✓ cada acción deja quién, qué, sobre qué y en qué petición 1150ms
+     ✓ si el registro falla, el cambio se revierte 580ms
+     ✓ nadie lo modifica, borra ni vacía: ni los roles de ejecución ni el dueño de las tablas 759ms
+   ✓ B6-32 la misma huella en PostgreSQL y en Node (9)
+     ✓ vacío 345ms
+     ✓ nulo 358ms
+     ✓ acentos y emojis 393ms
+     ✓ separadores dentro del texto 380ms
+     ✓ nulo y vacío juntos 428ms
+     ✓ límites distintos 364ms
+     ✓ saltos de línea y comillas 383ms
+     ✓ valores fijos: un cambio del formato no pasa inadvertido 334ms
+     ✓ registros reales, con todos los campos, nulos y microsegundos 602ms
+   ✓ B6-28 escrituras simultáneas (1)
+     ✓ 50 en una cadena, una parte revertida, y otras en varias cadenas: sin huecos, sin bloqueos mutuos 5239ms
+   ✓ B6-18 y B6-43 alteraciones hechas por el administrador (27)
+     ✓ cambiar version 530ms
+     ✓ cambiar id 493ms
+     ✓ cambiar tenant_id 504ms
+     ✓ cambiar occurred_at 617ms
+     ✓ cambiar actor_type 669ms
+     ✓ cambiar actor_id 482ms
+     ✓ cambiar action 1662ms
+     ✓ cambiar object_type 585ms
+     ✓ cambiar object_id 527ms
+     ✓ cambiar result 574ms
+     ✓ cambiar operation_id 563ms
+     ✓ cambiar request_id 582ms
+     ✓ cambiar reason 564ms
+     ✓ cambiar context 627ms
+     ✓ cambiar hash 589ms
+     ✓ la huella anterior 581ms
+     ✓ el número 546ms
+     ✓ borrar en medio 550ms
+     ✓ borrar el primero 536ms
+     ✓ borrar el final 544ms
+     ✓ cambiar el génesis 538ms
+     ✓ cambiar la última huella guardada 560ms
+     ✓ insertar al final 588ms
+     ✓ reordenar 613ms
+     ✓ insertar un número repetido 516ms
+     ✓ borrar entera la cadena de un comercio 567ms
+     ✓ la verificación automática no entrega registros, y una cadena en duda sigue creciendo 530ms
+   ✓ B6-33 a B6-35 checkpoints (7)
+     ✓ publica todas las cadenas, encadenados, y deja constancia de lo aún no confirmado fuera 582ms
+     ✓ B6-33 recalcular la cadena entera o recortarla: se detecta solo si ya estaba confirmado fuera 608ms
+     ✓ B6-33 recortar lo ya confirmado fuera 565ms
+     ✓ B6-34 se recupera solo: caída tras preparar, destino caído y respuesta perdida 607ms
+     ✓ una respuesta correcta sin el objeto guardado, o con otro contenido, no confirma 446ms
+     ✓ B6-34 alerta y se detiene: contenido distinto, número ausente y base restaurada 771ms
+     ✓ dos publicadores a la vez: nunca dos contenidos para un número 504ms
+   ✓ A-01 la cadena de un registro es la de su comercio (1)
+     ✓ con los disparadores desactivados, un registro de A no puede pasar a la cadena de B 375ms
+ ✓ apps/api/test/db/auth.test.ts (34 tests) 25050ms
+   ✓ B5-03 entrar y salir (5)
+     ✓ la cookie anterior deja de servir al salir 379ms
+   ✓ B5-04 cerrar sesiones y cambiar la contraseña (4)
+     ✓ ver y cerrar una sesión desde otra, con identificador público 362ms
+     ✓ no se puede cerrar la sesión de otra persona 491ms
+     ✓ cerrar las demás 368ms
+     ✓ cambiar la contraseña exige la actual, cierra las demás y conserva la marca de segundo factor 1165ms
+   ✓ B5-05 y B5-06 segundo factor (5)
+     ✓ B5-05 tras la contraseña y antes del código no responde ninguna ruta privada 595ms
+     ✓ B5-06 el Owner sin segundo factor no entra en su comercio; sí en otro donde es Operator 555ms
+     ✓ activar sin haber solicitado la clave 308ms
+     ✓ entrar con código de la aplicación y con código de respaldo deja la sesión marcada 922ms
+     ✓ sin inicio pendiente, con uno vencido o ya usado: hay que volver a empezar 774ms
+   ✓ B5-07 y B5-08 O-007 (3)
+     ✓ B5-07 activar el factor cierra las demás sesiones, y sus filas desaparecen 623ms
+     ✓ B5-08 inicios simultáneos con la activación: ninguna sesión sin segundo factor sirve 5059ms
+     ✓ el peor caso sin azar: sesión creada después del cierre, con la cuenta leída antes de activar 611ms
+   ✓ B5-09 dispositivos de confianza (2)
+     ✓ trustDevice se rechaza en todas las rutas con código 606ms
+     ✓ una cookie de confianza no evita el segundo factor, ni siquiera firmada con la clave real 628ms
+   ✓ B5-13 no revela si un correo existe (1)
+     ✓ misma respuesta con correo inexistente y con contraseña equivocada, también al frenar 1409ms
+   ✓ B5-15 códigos de respaldo (2)
+     ✓ usado dos veces, también a la vez: solo funciona una 1254ms
+     ✓ generar códigos nuevos exige segundo factor y contraseña, y anula los anteriores 1169ms
+   ✓ B5-16 retirar el factor (2)
+     ✓ exige segundo factor en la sesión, contraseña y código; después cierra todas las sesiones 1183ms
+     ✓ una sesión robada no sirve para adivinar el código, aunque cambie de IP 1715ms
+   ✓ comando de cuentas (§8) (1)
+     ✓ restablecer la contraseña cierra todas las sesiones y conserva el factor; retirarlo es aparte 1033ms
+ ✓ db/test/context.test.ts (27 tests) 3818ms
+   ✓ B4-09 pool compartido (1)
+     ✓ 200 transacciones alternadas en dos conexiones, con errores, cancelaciones y cortes 544ms
+ ✓ apps/api/test/db/members.test.ts (17 tests) 17930ms
+   ✓ B6-02 cada ruta con cada rol, sin membresía y en otro comercio (3)
+     ✓ solo lo permitido, y lo ajeno no existe 2828ms
+     ✓ los recursos de otro comercio no existen dentro del propio 1253ms
+     ✓ las denegaciones quedan en la auditoría de la plataforma, una por persona y comercio 863ms
+   ✓ B6-03 cambios en la membresía con la sesión abierta (1)
+     ✓ suspendida, revocada o con menos rol: efecto en la petición siguiente; su otro comercio sigue 944ms
+   ✓ B6-05, B6-21 y configuración, por la ruta (3)
+     ✓ el último dueño no se puede degradar, suspender ni revocar 618ms
+     ✓ quien se quita su propio rol recibe el resultado, y la petición siguiente ya no puede 1081ms
+     ✓ sin versión, mal escrita o anticuada: sin cambios 811ms
+   ✓ B6-08 operaciones que exigen identidad confirmada (1)
+     ✓ sin confirmarla, o ya vencida, no cambia nada; leer sí se puede 695ms
+   ✓ invitaciones por las rutas (B6-07, B6-23, B6-41 y C4) (5)
+     ✓ con cuenta: ver, aceptar una sola vez y entrar en la petición siguiente 936ms
+     ✓ sin cuenta: la crea con su contraseña, sin verificar el correo, y entra 840ms
+     ✓ C4: enlace válido con otro correo, o correo que ya tiene cuenta: misma respuesta y ninguna cuenta nueva 1202ms
+     ✓ de otro correo, revocada, vencida, de un dueño expulsado o de un comercio suspendido 1611ms
+     ✓ invitar otra vez el mismo correo avisa de la pendiente; con sesión abierta no se crea otra cuenta 892ms
+   ✓ consultar la auditoría (1)
+     ✓ de lo último a lo primero, por páginas, sin repetir ni perder nada, y solo la propia 1421ms
+   ✓ escrituras desde otro sitio (1)
+     ✓ las rutas nuevas también exigen el origen del panel 569ms
+ ✓ db/test/data-migrations.test.ts (46 tests) 31137ms
+   ✓ B4-23 migración de datos (10)
+     ✓ completa: cambia todos los comercios, también el suspendido, y no deja rastro 688ms
+     ✓ omite el comercio a: se revierte 490ms
+     ✓ omite el comercio suspended: se revierte 492ms
+     ✓ omite una fila, o cambia una de más: se revierte 633ms
+     ✓ cambia las filas pero no las deja como se declaró: se revierte 556ms
+     ✓ intenta mover una fila a otro comercio: se revierte 489ms
+     ✓ cambia el catálogo sin declararlo, a través de una función: se revierte en la fase 5 487ms
+     ✓ migra la propia tabla tenants 493ms
+     ✓ exige tiempo máximo de espera, sin aplicar nada antes, y la aplicación detenida 660ms
+     ✓ archivo mal declarado: no toca la base 334ms
+   ✓ F1-B5-D6 migraciones por tramos (4)
+     ✓ una sola ejecución aplica los tres tramos 588ms
+     ✓ falla el tramo de datos: el anterior queda aplicado, ese se revierte y el siguiente no se intenta 762ms
+     ✓ un tramo aplicado que deja un problema detiene los siguientes 437ms
+     ✓ dos ejecuciones a la vez: nada se aplica dos veces ni retrocede 605ms
+   ✓ B4-23 claves foráneas y riesgo 19 (6)
+     ✓ con el procedimiento y sin filas inválidas: se crea 527ms
+     ✓ con el procedimiento y una fila inválida en a: se revierte 464ms
+     ✓ con el procedimiento y una fila inválida en suspended: se revierte 472ms
+     ✓ RIESGO 19: sin el procedimiento, PostgreSQL acepta la clave aunque haya una fila inválida 333ms
+     ✓ por eso el comando los rechaza en un archivo corriente 368ms
+     ✓ inversa (§12.3): creada en la fase 3, solo valida el comercio en curso 379ms
+   ✓ B4-33 políticas previas (5)
+     ✓ permisiva para saas_owner: aborta en la fase 1 419ms
+     ✓ permisiva para PUBLIC: aborta en la fase 1 416ms
+     ✓ restrictiva: aborta en la fase 1 410ms
+     ✓ permisiva para saas_owner, omitiendo la fase 1: T4 impide escribir en otro comercio 328ms
+     ✓ permisiva para PUBLIC, omitiendo la fase 1: T4 impide escribir en otro comercio 338ms
+   ✓ B4-34 interrupciones (15)
+     ✓ cancelar desde la fase 1 434ms
+     ✓ cancelar desde la fase 2 456ms
+     ✓ cancelar desde la fase 3 493ms
+     ✓ cancelar desde la fase 4 454ms
+     ✓ cancelar desde la fase 5 474ms
+     ✓ cortar la conexión en la fase 1 506ms
+     ✓ cortar la conexión en la fase 2 530ms
+     ✓ cortar la conexión en la fase 3 543ms
+     ✓ cortar la conexión en la fase 4 594ms
+     ✓ cortar la conexión en la fase 5 594ms
+     ✓ cortar la conexión en la fase 6 578ms
+     ✓ detener PostgreSQL de golpe en la fase 3 3680ms
+     ✓ detener PostgreSQL de golpe en la fase 6 3130ms
+     ✓ se pierde la respuesta al COMMIT: la fase 7 averigua que sí se aplicó 495ms
+     ✓ no se puede comprobar después: resultado desconocido 449ms
+   ✓ B4-35 bloqueos (6)
+     ✓ create policy x on app.tenants for select to saas_owner using (true) toma ACCESS EXCLUSIVE hasta el final 441ms
+     ✓ drop policy tenant_isolation on app.tenants toma ACCESS EXCLUSIVE hasta el final 445ms
+     ✓ lecturas y escrituras esperan durante todas las fases, y dejan de esperar al confirmar 1619ms
+     ✓ una transacción abierta hace esperar a la migración, y quien llega después espera detrás 670ms
+     ✓ agota la espera: se revierte 880ms
+     ✓ pierde un deadlock: se revierte 1500ms
+ ✓ apps/platform/test/db/support-access.test.ts (14 tests) 9260ms
+   ✓ B6-13 y B6-14 denegaciones por la ruta real (4)
+     ✓ rechazada, revocada, vencida, caducada sin responder o de otra persona 925ms
+     ✓ un grupo no autorizado, y un comercio ajeno para quien aprueba 712ms
+     ✓ solo un Owner con la identidad confirmada decide; ni Admin ni Operador ven las solicitudes 1348ms
+   ✓ revocación con consultas en curso (2)
+     ✓ ninguna consulta enviada después de revoke devuelve datos 930ms
+     ✓ ninguna consulta enviada después de suspend devuelve datos 827ms
+   ✓ B6-19 respuestas, registros y auditoría (1)
+     ✓ sin contraseñas, códigos, correos ni secretos, salvo la entrega única 391ms
+ ✓ db/test/inventory-concurrency.test.ts (7 tests) 24690ms
+   ✓ B8-15 a B8-18 ajustes concurrentes (4)
+     ✓ B8-15 veinte sumas y restas a la vez sobre 50: nada se pierde, cadena continua, reconciliación vacía 610ms
+   ✓ B8-19 ciclos de §5.1 y bloqueos reales (3)
+     ✓ pares en ambos sentidos: cada uno termina o recibe un conflicto, y la espera ocurre en la fila del comercio 4587ms
+     ✓ carga mezclada en dos comercios, ocho conexiones, 500 operaciones por semilla: sin bloqueos mutuos y reconciliación vacía 18320ms
+ ✓ apps/platform/test/db/administration.test.ts (14 tests) 9574ms
+   ✓ B6-11 quién entra en la plataforma (7)
+     ✓ sin sesión, con la del panel, sin segundo factor o sin ser administrador: nada 1190ms
+     ✓ lo sensible exige identidad confirmada; lo demás, no 1133ms
+     ✓ retirado o suspendido, con la sesión abierta: rechazado en la petición siguiente 1512ms
+   ✓ comercios (4)
+     ✓ cuenta, comercio y primer Owner; el Owner entra al panel y es el único 430ms
+     ✓ B6-12 suspender: las sesiones abiertas y las peticiones a la vez dejan de poder; reactivar devuelve lo mismo, menos lo revocado 1143ms
+   ✓ usuarios (3)
+     ✓ suspender cierra todas sus sesiones y avisa de los comercios sin dueño; reactivar no las devuelve 990ms
+     ✓ un correo en uso no crea otra cuenta ni cambia su contraseña 353ms
+stderr | db/test/inventory-migration.test.ts > B8-25 relleno de los elementos existentes > comercios sin elementos: cero esperadas y cero insertadas en cada uno
+The machine clock is behind the latest migration `executedAt`. Recording migrations 1 millisecond after it instead.
+
+ ✓ db/test/platform.test.ts (27 tests) 8184ms
+   ✓ B6-10 la plataforma crea comercio y Owner juntos, y no puede tocar uno existente (18)
+     ✓ el slug es único, también a la vez, y repetir la operación no crea otro 440ms
+   ✓ concurrencia de la plataforma (1)
+     ✓ crear, suspender, pedir, aprobar y cambiar miembros a la vez: sin bloqueos mutuos y con las cadenas correctas 5447ms
+ ✓ db/test/inventory-migration.test.ts (7 tests) 6921ms
+   ✓ B8-25 relleno de los elementos existentes (2)
+     ✓ un inventario simple y disponible por elemento vendible, en cada comercio, también el suspendido; con evidencia por comercio 2026ms
+     ✓ comercios sin elementos: cero esperadas y cero insertadas en cada uno 1609ms
+   ✓ B8-26 contrato de @insert (5)
+     ✓ al ejecutar (4)
+       ✓ los archivos reales se aplican; repetidos con otro nombre, cero insertadas 1194ms
+ ✓ db/test/retry-authorization.test.ts (81 tests) 4456ms
+ ✓ apps/api/test/db/suspension.test.ts (12 tests) 29056ms
+   ✓ B6-09 usuario suspendido (5)
+     ✓ con la sesión abierta, ninguna ruta privada responde; al reactivar no reviven sus sesiones 588ms
+     ✓ al entrar, la misma respuesta que con la contraseña equivocada, también con segundo factor y al frenar 2728ms
+     ✓ con la contraseña ya aceptada y el código pendiente, tampoco entra 721ms
+     ✓ restablecer la contraseña o retirar el factor no lo reactiva 381ms
+     ✓ avisa de los comercios sin dueño disponible, exige un motivo sin correos, y no reactiva a quien está activo 546ms
+   ✓ B6-27 iniciar sesión a la vez que se suspende (3)
+     ✓ ninguna sesión sirve mientras esté suspendido 2593ms
+   ✓ C3 reactivar y suspender, en todos los órdenes y con cortes (3)
+     ✓ una reactivación anterior nunca anula una suspensión posterior, y ambas bases coinciden 19654ms
+     ✓ repetir un paso ya terminado no cambia nada 322ms
+ ✓ db/test/isolation.test.ts (16 tests) 853ms
+ ✓ apps/api/test/db/operations.test.ts (13 tests) 10436ms
+   ✓ B6-16 y B6-38 cambiar la contraseña, cortada en cada paso (7)
+     ✓ sin cortes: intención y resultado, con quién y en qué petición 590ms
+     ✓ 1. no se puede anotar la intención: no se ejecuta 560ms
+     ✓ 2. la conexión se pierde justo al confirmar el cambio: se averigua que sí se aplicó 570ms
+     ✓ 3. el cambio se rechaza dentro de la transacción: fallida, y nada cambia 580ms
+     ✓ 4. no se puede anotar el resultado: el cambio vale, y la reconciliación lo completa una vez 580ms
+     ✓ 5. el proceso cae tras la intención: no aplicada. Si en realidad era lento, su cambio ya no puede entrar 581ms
+     ✓ 6. se reconcilia mientras el cambio sigue abierto: espera y dice la verdad 654ms
+   ✓ B6-38 cuenta de una persona invitada (1)
+     ✓ cortada tras la intención, no hay cuenta y el enlace sigue valiendo; tras crearla, entra con ella y acepta 1190ms
+   ✓ B6-38 operaciones de Better Auth, que no comparten transacción (4)
+     ✓ rechazada: fallida. Sin cortes: completada 911ms
+     ✓ cortada antes de escribir su fila: resultado desconocido, nunca completada ni no aplicada 496ms
+     ✓ cortada después de escribirla: completada 699ms
+     ✓ probar códigos sin límite no llena la auditoría 606ms
+   ✓ la API no puede hacer lo que es de la plataforma (1)
+     ✓ ni anotar operaciones de otra persona o de otra lista, ni cambiar estados 301ms
+ ✓ apps/api/test/db/identity.test.ts (11 tests) 11971ms
+   ✓ B6-36 la confirmación es de una sesión y la decide el servidor (4)
+     ✓ ni otra sesión de la misma cuenta, ni otra cuenta 1451ms
+     ✓ enviar el dato desde el cliente no sirve 523ms
+     ✓ con factor hace falta el código, aunque la contraseña sea buena; sin factor, no se admite 1298ms
+     ✓ una sesión robada no sirve para adivinar la contraseña, aunque cambie de IP 841ms
+   ✓ B6-37 cuándo deja de valer (7)
+     ✓ a los 9 minutos vale y a los 11 no 661ms
+     ✓ cambiar la contraseña la borra también en la sesión que se conserva 811ms
+     ✓ activar el factor la borra, y la sesión nueva no la hereda 574ms
+     ✓ generar códigos nuevos la borra en todas las sesiones de la cuenta, y en ninguna otra 1661ms
+     ✓ cerrar, retirar el factor o restablecer por comando: desaparece con la sesión 2072ms
+     ✓ nunca queda confirmada con la contraseña anterior 900ms
+     ✓ ni si el factor o sus códigos cambian entretanto 837ms
+ ✓ db/test/jobs.test.ts (9 tests) 1512ms
+ ✓ apps/api/test/db/abuse.test.ts (15 tests) 11277ms
+   ✓ B5-12 intentos repetidos (13)
+     ✓ desde una IP contra muchas cuentas: frenado, y reiniciar la API no borra el contador 536ms
+     ✓ con una IP falsa en x-forwarded-for: frenado igual 313ms
+     ✓ con una IP falsa en forwarded: frenado igual 301ms
+     ✓ tras un proxy de confianza cuenta la IP que añadió el proxy, no la que escriba el cliente 424ms
+     ✓ desde muchas IP contra una cuenta: espera creciente con tope, y el dueño entra al cumplirse 1750ms
+     ✓ muchos a la vez contra una cuenta: no se cuela ninguno de más 449ms
+     ✓ una IP ya frenada no gasta intentos de la cuenta 578ms
+     ✓ segundo factor: 10 fallos bloquean 15 minutos, aunque cambien la IP y el inicio 2216ms
+     ✓ una sesión robada no sirve para adivinar la contraseña 844ms
+   ✓ clave de Better Auth (§7) (1)
+     ✓ cambiarla conservando la anterior mantiene los segundos factores; sin la anterior, se pierden 815ms
+   ✓ limpieza (1)
+     ✓ al entrar alguien se borran las sesiones vencidas, que contienen direcciones IP 482ms
+ ✓ db/test/auth-schema.test.ts (5 tests) 16332ms
+   ✓ B5-18 base nueva y base del bloque 4 (3)
+     ✓ con un usuario para cada membresía, ambas llegan al mismo esquema y los datos siguen 4484ms
+     ✓ una membresía sin usuario, aunque esté revocada y en un comercio suspendido, detiene la migración 1155ms
+     ✓ después, ninguna membresía sin usuario, y no se puede borrar a quien tenga una 1810ms
+   ✓ B6-22 base nueva y base del bloque 5 con datos (1)
+     ✓ ambas llegan al mismo esquema; cuentas, sesiones y membresías siguen, activas y sin confirmar 4740ms
+   ✓ B6-22 base nueva y base de 6A con datos (1)
+     ✓ ambas llegan al mismo esquema; comercios, auditoría y sesiones siguen, y las sesiones son del panel 4140ms
+ ✓ apps/api/test/db/leaks.test.ts (3 tests) 4383ms
+   ✓ B5-11 respuestas y registros de todos los flujos (3)
+     ✓ sin contraseñas, códigos, correos ni secreto de sesión, salvo la entrega única 1414ms
+     ✓ B6-19 miembros, invitaciones, confirmación y suspensión: tampoco, ni en la auditoría 1545ms
+ ✓ db/test/suspension.test.ts (12 tests) 8633ms
+   ✓ B6-26 suspensión contra una operación sensible, con el orden fijado (10)
+     ✓ dos cuentas que se suspenden entre sí, 100 veces: gana una y ningún bloqueo mutuo 6948ms
+ ✓ db/test/retries.test.ts (5 tests) 9683ms
+   ✓ B6-25 la conexión se pierde justo al confirmar (3)
+     ✓ cada cambio se aplica una vez, con un solo registro, y quien llama recibe el resultado 402ms
+   ✓ B6-25 bloqueos (2)
+     ✓ un bloqueo mutuo provocado desde fuera: se repite y termina bien, una sola vez 3635ms
+     ✓ espera máxima por un bloqueo: conflicto, sin repetir ni cambiar nada 5032ms
+ ✓ db/test/migrations.test.ts (10 tests) 6164ms
+   ✓ comando de migraciones (10)
+     ✓ aplica, registra la huella y no repite 905ms
+     ✓ si un archivo falla, se revierte todo el lote 606ms
+     ✓ varias ejecuciones a la vez: se aplica una sola vez 828ms
+     ✓ archivo ya aplicado que cambia, aunque sea un espacio, o desaparece: no se ejecuta nada 883ms
+     ✓ archivo nuevo anterior a uno ya aplicado: no se ejecuta 666ms
+     ✓ --to aplica hasta la indicada 320ms
+     ✓ nombres no válidos, números repetidos e instrucciones prohibidas: no toca la base 742ms
+     ✓ el filtro no confunde cuerpos de función ni comentarios 533ms
+     ✓ la comprobación posterior avisa de una tabla sin RLS, una política temporal y una que alcance al dueño 335ms
+     ✓ credencial equivocada: error, sin resultado inventado 344ms
+ ✓ db/test/cut-connection.test.ts (2 tests) 379ms
+ ✓ packages/auth/test/db/library.test.ts (3 tests) 1611ms
+ ✓ db/test/platform-admin-cli.test.ts (2 tests) 1980ms
+   ✓ comando de administradores de plataforma (2)
+     ✓ nombra y retira, con registro, y sin mostrar correo ni credencial 424ms
+     ✓ rechaza cuentas inexistentes, motivos con correo, usos incompletos y credenciales de otro proceso 843ms
+stderr | db/test/functions-install.test.ts > B6-39 cada esquema con su dueño, y ninguna función con privilegios fuera de ellos > una función con privilegios en app se detecta, también al instalar
+The machine clock is behind the latest migration `executedAt`. Recording migrations 1 millisecond after it instead.
+
+stderr | db/test/template.test.ts
+The machine clock is behind the latest migration `executedAt`. Recording migrations 1 millisecond after it instead.
+
+ ✓ db/test/template.test.ts (3 tests) 3457ms
+ ✓ db/test/functions-install.test.ts (15 tests) 32396ms
+   ✓ B4-36 instalación de las funciones de entrada (7)
+     ✓ (a) archivo alterado, o huella distinta de la revisada: no se ejecuta 1927ms
+     ✓ (b) error a mitad del script: sigue la versión anterior completa 3193ms
+     ✓ (c) un permiso antiguo no previsto desaparece 2026ms
+     ✓ (d) una versión con otros parámetros desaparece 2339ms
+     ✓ (e) una función cambiada después de instalar se detecta 1807ms
+     ✓ una función con resultado distinto del revisado no se confirma 2236ms
+     ✓ inversa (§12.3): fijar el contexto para toda la sesión sobrevive a COMMIT 1869ms
+   ✓ B6-39 cada esquema con su dueño, y ninguna función con privilegios fuera de ellos (8)
+     ✓ una función añadida en guard se detecta, e instalar la retira 2056ms
+     ✓ una función de guard cambiada, borrada o con permisos de más se detecta 3243ms
+     ✓ una función con privilegios en app se detecta, también al instalar 2678ms
+     ✓ una función con privilegios en public se detecta, también al instalar 1789ms
+     ✓ una función con privilegios en auth se detecta, también al instalar 1805ms
+     ✓ una función con privilegios en otro se detecta, también al instalar 1911ms
+     ✓ una función con privilegios en pg_catalog se detecta, también al instalar 1813ms
+     ✓ instalar un esquema no toca el otro 1701ms
+
+ Test Files  34 passed (34)
+      Tests  726 passed (726)
+   Start at  16:01:56
+   Duration  154.55s (tests 97%, import 2%)
+

@@ -1,0 +1,38 @@
+Comparación con la corrida de la ventana de deadlocks (5fff21c). Comando: node scripts/compare-test-reports.ts vitest|defects <antes> <después>
+== test:db 1
+Antes:   34 archivos, 726 pruebas (726 aprobadas)
+Después: 34 archivos, 726 pruebas (726 aprobadas)
+Equivalentes: sin diferencias.
+== test:db 2
+Antes:   34 archivos, 726 pruebas (726 aprobadas)
+Después: 34 archivos, 726 pruebas (726 aprobadas)
+Equivalentes: sin diferencias.
+== test:db 3
+Antes:   34 archivos, 726 pruebas (726 aprobadas)
+Después: 34 archivos, 726 pruebas (726 aprobadas)
+Equivalentes: sin diferencias.
+== test:audit
+Antes:   17 archivos, 182 pruebas (182 aprobadas)
+Después: 17 archivos, 182 pruebas (182 aprobadas)
+Equivalentes: sin diferencias.
+== unit (Windows)
+Antes:   10 archivos, 109 pruebas (106 aprobadas)
+Después: 11 archivos, 117 pruebas (111 aprobadas)
+9 diferencias:
+Archivo solo después: tests/defects-interrupt.test.ts
+Prueba solo después: tests/defects-interrupt.test.ts :: ejecutor de defectos: limpieza ante un corte > SIGINT: limpia y sale con 130
+Prueba solo después: tests/defects-interrupt.test.ts :: ejecutor de defectos: limpieza ante un corte > SIGTERM: limpia y sale con 143
+Prueba solo después: tests/defects-interrupt.test.ts :: ejecutor de defectos: limpieza ante un corte > SIGHUP: limpia y sale con 129
+Prueba solo después: tests/defects-interrupt.test.ts :: ejecutor de defectos: limpieza ante un corte > salida cerrada mientras escribe (EPIPE): limpia y sale con 1
+Prueba solo después: tests/defects-interrupt.test.ts :: ejecutor de defectos: limpieza ante un corte > throw: limpia una vez y sale con 1
+Prueba solo después: tests/defects-interrupt.test.ts :: ejecutor de defectos: limpieza ante un corte > reject: limpia una vez y sale con 1
+Prueba solo después: tests/defects-interrupt.test.ts :: ejecutor de defectos: limpieza ante un corte > exit: limpia una vez y sale con 3
+Prueba solo después: tests/defects-interrupt.test.ts :: ejecutor de defectos: limpieza ante un corte > end: limpia una vez y sale con 0
+== defects
+Antes:   270/270 detectados (5fff21c1e2175518c80323c1ad0f6876256a2869)
+Después: 270/270 detectados (62e1eb46f688d77bcb8963a1e50c89b008314775)
+Equivalentes: sin diferencias.
+== control negativo (árbol de trabajo, Windows): onInterrupt sin efecto -> pnpm exec vitest run tests/defects-interrupt.test.ts: 5 fallan, 3 omitidas (señales); restaurado -> 5 pasan
+== corte real a mitad de caso (árbol de trabajo, Windows): pnpm defects --only=B4-12,B4-13,B4-14,B4-15 | head -4
+   salida: Base db pasa (35 s); B4-12 DETECTADO; pnpm sale con 1; B4-13 terminó (B4-13.json 17:16:24) y B4-14 había empezado (su .json borrado, sin log nuevo)
+   tras el corte, a los 10 s: 0 procesos de vitest/defects, sin .defects/journal.json, sin contenedores saas-test, git status sin archivos modificados por el caso

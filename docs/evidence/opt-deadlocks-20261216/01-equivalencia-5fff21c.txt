@@ -1,0 +1,66 @@
+2026-12-16 16:21:40 ref=5fff21c commit=5fff21c1e2175518c80323c1ad0f6876256a2869 node=v26.15.0 pnpm=12.29.0 timing=no
+2026-12-16 16:21:40 arbol db/migrations 22fc8261adf35c1abfce8cb2ffff7366011b2f65
+2026-12-16 16:21:40 arbol db/admin 36bdc56717126fb1b7a827414d05e312ce38dba2
+2026-12-16 16:21:40 arbol db/src f55e327a66506fb1acaeaf5709f149b06289c24c
+2026-12-16 16:21:40 arbol apps 103821f611d20cd85d855da8f5812b314686bb5f
+2026-12-16 16:21:40 arbol packages 3bb9f5f9de42cfed0350d58b42abdd09b0083ea4
+2026-12-16 16:21:40 arbol pnpm-lock.yaml c677d615ac844527bda6b2659c1cb741d61dc224
+2026-12-16 16:21:41 contenedores en marcha: 
+2026-12-16 16:21:42 == install
+2026-12-16 16:21:45 install exit=0 segundos=3
+2026-12-16 16:21:45 == check-windows
+2026-12-16 16:22:10 check-windows exit=0 segundos=25
+2026-12-16 16:22:10 == unit-json
+2026-12-16 16:22:23 unit-json exit=0 segundos=13
+2026-12-16 16:22:23 == test-db-1
+2026-12-16 16:26:50 test-db-1 exit=0 segundos=267
+2026-12-16 16:26:50 == test-db-2
+2026-12-16 16:31:11 test-db-2 exit=0 segundos=261
+2026-12-16 16:31:11 == test-db-3
+2026-12-16 16:35:23 test-db-3 exit=0 segundos=252
+2026-12-16 16:35:23 == defects
+2026-12-16 17:04:03 defects exit=0 segundos=1720
+2026-12-16 17:04:07 == test-audit
+2026-12-16 17:05:33 test-audit exit=0 segundos=86
+2026-12-16 17:05:34 == check-linux
+2026-12-16 17:06:21 check-linux exit=0 segundos=47
+2026-12-16 17:06:22 contenedores al final: saas-dev-pg18 deploy-api-1 deploy-ai-worker-1 deploy-web-1 deploy-db-1 deploy-ollama-1 
+2026-12-16 17:06:22 fin
+== check-windows
+ Test Files  10 passed (10)
+      Tests  106 passed | 3 skipped (109)
+   Duration  12.31s (tests 55%, import 37%, transform 8%)
+== unit-json
+ Test Files  10 passed (10)
+      Tests  106 passed | 3 skipped (109)
+   Duration  11.20s (tests 66%, import 32%, transform 2%)
+== test-db-1
+ Test Files  34 passed (34)
+      Tests  726 passed (726)
+   Duration  265.00s (tests 94%, import 6%)
+== test-db-2
+ Test Files  34 passed (34)
+      Tests  726 passed (726)
+   Duration  259.85s (tests 94%, import 6%)
+== test-db-3
+ Test Files  34 passed (34)
+      Tests  726 passed (726)
+   Duration  249.40s (tests 94%, import 6%)
+== test-audit
+ Test Files  17 passed (17)
+      Tests  182 passed (182)
+   Duration  84.17s (tests 82%, import 16%, transform 1%)
+== defects
+296 casos clasificados; anclajes y clases correctos.
+Base db: pasa (258 s)
+Base unit: pasa (1 s)
+270/270 detectados por la prueba esperada.
+== check-linux
+Linux 6.18.58.1-microsoft-standard-WSL2 x86_64
+v26.15.0
+socket de Docker no montado
+ Test Files  10 passed (10)
+      Tests  109 passed (109)
+exit=0
+== reloj
+resumen 2026-12-16T20:05:32.665Z muestras=512173 retrocesos=88 mayor=146 ms deriva=-9508.8 ms

@@ -1,0 +1,33 @@
+# rls
+# select n.nspname, c.relname, c.relrowsecurity, c.relforcerowsecurity from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname = any($1) and c.relkind in ('r','p') order by 1, 2
+app | account_operations | true | true
+app | audit_chains | true | true
+app | audit_checkpoints | true | true
+app | audit_logs | true | true
+app | catalog_skus | true | true
+app | categories | true | true
+app | currencies | true | true
+app | integrations | true | true
+app | inventory | true | true
+app | inventory_availability_changes | true | true
+app | inventory_movements | true | true
+app | invitations | true | true
+app | memberships | true | true
+app | platform_admins | true | true
+app | product_variants | true | true
+app | products | true | true
+app | support_accesses | true | true
+app | support_grants | true | true
+app | tenants | true | true
+app | user_states | true | true
+auth | accounts | false | false
+auth | login_attempts | false | false
+auth | operation_results | false | false
+auth | rate_limits | false | false
+auth | sessions | false | false
+auth | two_factors | false | false
+auth | users | false | false
+auth | verifications | false | false
+public | kysely_migration | false | false
+public | kysely_migration_lock | false | false
+public | migration_checksum | false | false

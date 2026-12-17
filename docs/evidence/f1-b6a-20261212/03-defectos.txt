@@ -1,0 +1,57 @@
+# Defectos introducidos a propósito: 47. Número, resultado, pruebas que fallan, defecto y primera prueba que lo detecta
+
+## Primera tanda, sobre 3d56669: 45 detectados
+
+0 DETECTADO (2) quitar la capacidad :: B6-02 cada ruta con cada rol, sin membresía y en otro comercio > solo lo permitido, y lo ajeno no existe
+ 1 DETECTADO (18) quitar el bloqueo del comercio :: B6-06 escenarios de §3.3 con el orden fijado > 2. dos Owner que se degradan a sí mismos
+ 2 DETECTADO (17) quitar el bloqueo de la membresia :: B6-06 escenarios de §3.3 con el orden fijado > D14: una membresía bloqueada por el administrador también se espera y se vuelve a leer
+ 3 DETECTADO (1) invertir dos bloqueos :: B6-06 escenarios de §3.3 con el orden fijado > 200 repeticiones al azar: siempre queda un Owner y ningún bloqueo mutuo
+ 4 DETECTADO (4) quitar la regla del ultimo Owner :: B6-05 y §3.2: cambios de miembros > el último Owner no se puede degradar, suspender ni revocar; tampoco si el otro está suspendido en toda la plataforma
+ 5 DETECTADO (1) quitar la comprobacion del correo invitado :: B6-07 invitaciones que no valen > vencida, revocada, usada, de otro correo, inexistente o conociendo solo la huella
+ 6 DETECTADO (3) quitar la del Owner que invito :: B6-07 invitaciones que no valen > Owner que invitó, expulsado
+ 7 DETECTADO (1) fijar el contexto al aceptar :: B6-23 aceptar no da acceso hasta la transacción siguiente > antes, durante y después de la función no se ve nada del comercio
+ 8 DETECTADO (2) quitar el estado en auth al autenticar :: B6-27 iniciar sesión a la vez que se suspende > ninguna sesión sirve mientras esté suspendido
+ 9 DETECTADO (3) quitar el estado en auth al entrar :: B6-09 usuario suspendido > al entrar, la misma respuesta que con la contraseña equivocada, también con segundo factor y al frenar
+12 DETECTADO (1) dar UPDATE de membresias a saas_app :: B6-05 y §3.2: cambios de miembros > con SQL directo, saas_app no escribe nada en app ni llega a las funciones internas
+13 DETECTADO (33) omitir un campo de la huella :: B6-32 la misma huella en PostgreSQL y en Node > registros reales, con todos los campos, nulos y microsegundos
+14 DETECTADO (26) no verificar antes de publicar :: B6-18 y B6-43 alteraciones hechas por el administrador > cambiar version
+15 DETECTADO (2) confirmar un checkpoint sin leerlo :: B6-33 a B6-35 checkpoints > una respuesta correcta sin el objeto guardado, o con otro contenido, no confirma
+16 DETECTADO (1) no borrar la confirmacion al cambiar la contraseña :: B6-37 cuándo deja de valer > cambiar la contraseña la borra también en la sesión que se conserva
+17 DETECTADO (3) quitar la marca abandonada :: B6-16 y B6-38 cambiar la contraseña, cortada en cada paso > 5. el proceso cae tras la intención: no aplicada. Si en realidad era lento, su cambio ya no puede entrar
+18 DETECTADO (27) C1 admitir otro aislamiento :: C1 y C2: condiciones de entrada de las funciones > ninguna función que cambia datos trabaja en repeatable read
+19 DETECTADO (1) C2 membresia de cualquier comercio :: C1 y C2: condiciones de entrada de las funciones > una membresía o una invitación de otro comercio no existe
+20 DETECTADO (1) C3 no marcar la reactivacion sustituida :: C3 reactivar y suspender, en todos los órdenes y con cortes > una reactivación anterior nunca anula una suspensión posterior, y ambas bases coinciden
+21 DETECTADO (1) C3 suspension repetida sin mirar la fila :: C3 reactivar y suspender, en todos los órdenes y con cortes > repetir un paso ya terminado no cambia nada
+22 DETECTADO (1) C3 reactivar primero en app :: C3 reactivar y suspender, en todos los órdenes y con cortes > el cambio de la reactivación sigue abierto cuando llega la suspensión: espera, y queda suspendido
+23 DETECTADO (1) C4 no comprobar el correo al crear la cuenta :: invitaciones por las rutas (B6-07, B6-23, B6-41 y C4) > C4: enlace válido con otro correo, o correo que ya tiene cuenta: misma respuesta y ninguna cuenta nueva
+24 DETECTADO (1) C4 responder distinto si ya hay cuenta :: invitaciones por las rutas (B6-07, B6-23, B6-41 y C4) > C4: enlace válido con otro correo, o correo que ya tiene cuenta: misma respuesta y ninguna cuenta nueva
+25 DETECTADO (28) C5 lanzar la discrepancia como error :: B6-18 y B6-43 alteraciones hechas por el administrador > cambiar version
+26 DETECTADO (1) no exigir la identidad confirmada :: B6-08 operaciones que exigen identidad confirmada > sin confirmarla, o ya vencida, no cambia nada; leer sí se puede
+27 DETECTADO (1) confirmar toda la cuenta y no la sesion :: B6-37 cuándo deja de valer > generar códigos nuevos la borra en todas las sesiones de la cuenta, y en ninguna otra
+28 DETECTADO (1) no volver a comprobar la contraseña al guardar :: B6-37 cuándo deja de valer > nunca queda confirmada con la contraseña anterior
+29 DETECTADO (1) no volver a comprobar el factor al guardar :: B6-37 cuándo deja de valer > ni si el factor o sus códigos cambian entretanto
+30 DETECTADO (1) no exigir el codigo :: B6-36 la confirmación es de una sesión y la decide el servidor > con factor hace falta el código, aunque la contraseña sea buena; sin factor, no se admite
+31 DETECTADO (1) plazo de 20 minutos :: B6-37 cuándo deja de valer > a los 9 minutos vale y a los 11 no
+32 DETECTADO (1) regenerar codigos no borra la confirmacion :: B6-37 cuándo deja de valer > generar códigos nuevos la borra en todas las sesiones de la cuenta, y en ninguna otra
+33 DETECTADO (5) 403 para lo ajeno :: B6-02 cada ruta con cada rol, sin membresía y en otro comercio > solo lo permitido, y lo ajeno no existe
+34 DETECTADO (1) no comprobar la version :: B6-05 y §3.2: cambios de miembros > B6-21 versión anticuada: conflicto sin cambios
+35 DETECTADO (1) If-Match opcional :: B6-05, B6-21 y configuración, por la ruta > sin versión, mal escrita o anticuada: sin cambios
+36 DETECTADO (1) no anotar denegaciones :: B6-02 cada ruta con cada rol, sin membresía y en otro comercio > las denegaciones quedan en la auditoría de la plataforma, una por persona y comercio
+37 DETECTADO (3) no reconocer la conexion rota :: B6-25 la conexión se pierde justo al confirmar > cada cambio se aplica una vez, con un solo registro, y quien llama recibe el resultado
+38 DETECTADO (1) decir denegado cuando no se sabe :: B6-25 la conexión se pierde justo al confirmar > si el corte le quitó a uno mismo el permiso, dice que no puede confirmarlo, no que fue denegado
+39 DETECTADO (1) repetir aplica dos veces :: B6-25 la conexión se pierde justo al confirmar > cada cambio se aplica una vez, con un solo registro, y quien llama recibe el resultado
+40 DETECTADO (1) invitar levanta una suspension :: B6-07 invitaciones que no valen > a quien ya es miembro no le cambia nada; a quien fue revocado lo reactiva con el rol nuevo
+41 DETECTADO (1) correo en la auditoria :: B5-11 respuestas y registros de todos los flujos > B6-19 miembros, invitaciones, confirmación y suspensión: tampoco, ni en la auditoría
+42 DETECTADO (1) reactivar conserva sesiones :: B6-27 iniciar sesión a la vez que se suspende > el peor caso sin azar: sesión creada después del borrado. No sirve, y desaparece al reactivar
+43 DETECTADO (1) operar sobre la cuenta de otro :: la API no puede hacer lo que es de la plataforma > ni anotar operaciones de otra persona o de otra lista, ni cambiar estados
+44 DETECTADO (1) dar por completada la de Better Auth :: B6-38 operaciones de Better Auth, que no comparten transacción > cortada antes de escribir su fila: resultado desconocido, nunca completada ni no aplicada
+45 DETECTADO (1) probar codigos llena la auditoria :: B6-38 operaciones de Better Auth, que no comparten transacción > probar códigos sin límite no llena la auditoría
+46 DETECTADO (1) ejecutar sin anotar la intencion :: B6-16 y B6-38 cambiar la contraseña, cortada en cada paso > 1. no se puede anotar la intención: no se ejecuta
+
+10 sin resultado válido: el defecto estaba mal escrito y la función no se instalaba.
+11 NO DETECTADO: quitar el bloqueo del estado. Faltaba una prueba.
+
+## Después de corregir el defecto 10 y las pruebas, sobre lo que luego fue f1b6255
+
+10 DETECTADO (1) quitar el estado en app :: B6-26 suspensión contra una operación sensible, con el orden fijado > entre la autenticación y la entrada: denegada en todos sus comercios, y no aparece ninguno
+11 DETECTADO (4) quitar el bloqueo del estado :: B6-26 suspensión contra una operación sensible, con el orden fijado > primero change, con operaciones previas: true. La operación anterior termina; la posterior se rechaza

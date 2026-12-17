@@ -1,0 +1,26 @@
+# Mediciones de P1 en el árbol de trabajo (Windows, Node 26.15.0)
+
+## createAccount con SAAS_TEST_TIMING (suspension, auth, operations, abuse y administration: 88/88)
+201 cuentas; total 27,4 s; mediana 134 ms; p90 145 ms
+Desglose temporal, no guardado en Git (suspension, 12/12): createAccount mediana 135,9 ms; admin.create 134,8 ms; admin.close 0,2 ms
+
+## pnpm test:quick main (con package.json cambiado: Vitest ejecuta todo)
+Pruebas relacionadas con lo cambiado desde main. No sustituye a pnpm check ni a las corridas de cierre.
+ Test Files  10 passed (10)
+      Tests  106 passed | 3 skipped (109)
+   Duration  11.14s (tests 60%, import 30%, transform 9%)
+ Test Files  33 passed (33)
+      Tests  722 passed (722)
+   Duration  548.03s (tests 95%, import 4%)
+exit=0, 561 s
+
+## pnpm test:quick HEAD con un cambio temporal solo en db/test/members.test.ts
+Pruebas relacionadas con lo cambiado desde HEAD. No sustituye a pnpm check ni a las corridas de cierre.
+ Test Files  1 passed (1)
+      Tests  32 passed (32)
+   Duration  13.47s (tests 96%, import 4%)
+exit=0, 16 s
+
+## pnpm preflight: pruebas negativas
+--min-vm-mib=999999 --max-time-wait=-1: 2 FALLA, exit 1
+contenedor ajeno simulado (probe-ajeno-p1, propio y desechable): FALLA; con --allow-running=probe-ajeno-p1: AVISO y exit 0; sonda borrada

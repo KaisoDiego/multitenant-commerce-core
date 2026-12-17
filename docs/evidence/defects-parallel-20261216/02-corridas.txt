@@ -1,0 +1,11 @@
+298 casos clasificados; anclajes y clases correctos.
+Base db: pasa (28 archivos, 683 pruebas; 230 s)
+135/135 detectados por la prueba esperada. Informe: C:\saas-opt-par1\.defects\2026-12-17T01-27-53-458Z\report.md
+
+298 casos clasificados; anclajes y clases correctos.
+Base db: pasa (29 archivos, 673 pruebas; 228 s)
+137/137 detectados por la prueba esperada. Informe: C:\saas-opt-par2\.defects\2026-12-17T01-27-52-351Z\report.md
+
+298 casos clasificados; anclajes y clases correctos.
+Base db: pasa (34 archivos, 726 pruebas; 205 s); es la tercera pasada de test:db
+272/272 detectados por la prueba esperada. Informe: C:\saas-opt-par2\.defects\2026-12-17T01-41-59-404Z\report.md

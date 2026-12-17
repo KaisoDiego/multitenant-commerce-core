@@ -1,0 +1,15 @@
+# Mutante M2-update_tenant-repeticion-escribe-tenants (docs/evidence/f1-audit-20261214-p5b/mutantes/M2-update_tenant-repeticion-escribe-tenants.sql) | commit d8d2400 | 2026-12-14T16:14:42-03:00
+$ DEFECT_SQL=<M2-update_tenant-repeticion-escribe-tenants> pnpm exec vitest run --config vitest.db.config.ts db/test/retry-authorization.test.ts -t "guard.update_tenant" --reporter=verbose
+ ✓ db/test/retry-authorization.test.ts > guard.update_tenant: repetición con el mismo identificador de operación > sin revocar: devuelve el resultado original y, confirmada, no escribe otra vez 157ms
+ ✓ db/test/retry-authorization.test.ts > guard.update_tenant: repetición con el mismo identificador de operación > membresía revocada después de entrar: GD003, nada devuelto, sin segunda auditoría 94ms
+ ✓ db/test/retry-authorization.test.ts > guard.update_tenant: repetición con el mismo identificador de operación > usuario suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría 83ms
+ ✓ db/test/retry-authorization.test.ts > guard.update_tenant: repetición con el mismo identificador de operación > comercio suspendido después de entrar: GD003, nada devuelto, sin segunda auditoría 61ms
+ Test Files  1 passed (1)
+      Tests  4 passed | 77 skipped (81)
+$ DEFECT_SQL=<M2-update_tenant-repeticion-escribe-tenants> pnpm exec vitest run --config vitest.audit.config.ts db/test/audit/p5.audit.test.ts -t "guard.update_tenant" --reporter=verbose
+ ✓ db/test/audit/p5.audit.test.ts > guard.update_tenant: repetición con el mismo identificador (commit) > control sin revocar: mismo resultado; nada escrito tras confirmar; registro original intacto 141ms
+ ✓ db/test/audit/p5.audit.test.ts > guard.update_tenant: repetición con el mismo identificador (commit) > membresía revocada en la ventana del reintento: los cinco puntos de B9-06 131ms
+ ✓ db/test/audit/p5.audit.test.ts > guard.update_tenant: repetición con el mismo identificador (commit) > usuario suspendido en la ventana del reintento: los cinco puntos de B9-06 86ms
+ ✓ db/test/audit/p5.audit.test.ts > guard.update_tenant: repetición con el mismo identificador (commit) > comercio suspendido en la ventana del reintento: los cinco puntos de B9-06 85ms
+ Test Files  1 passed (1)
+      Tests  4 passed | 81 skipped (85)

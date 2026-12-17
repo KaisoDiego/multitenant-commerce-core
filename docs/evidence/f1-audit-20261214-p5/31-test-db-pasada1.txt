@@ -1,0 +1,12 @@
+# pnpm test:db pasada 1  2026-12-14T07:48:51Z  commit b0c470d
+$ vitest run --config vitest.db.config.ts
+
+ RUN  v5.1.2 C:/saas-audit-f1
+
+
+ Test Files  33 passed (33)
+      Tests  717 passed (717)
+   Start at  04:48:51
+   Duration  480.75s (tests 96%, import 4%)
+
+exit=0

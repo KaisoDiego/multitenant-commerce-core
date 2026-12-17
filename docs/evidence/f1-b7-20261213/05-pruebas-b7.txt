@@ -1,0 +1,45 @@
+# Pruebas del bloque 7 con su nombre, 390800a test(db): expect the catalogue migrations when upgrading older databases, Windows 11 contra PostgreSQL 18, 2026-12-13
+ ✓ apps/api/test/db/catalog.test.ts > B7-20 matriz de permisos de cada ruta > Owner, Admin y Operator según §4; sin sesión 401; ajeno o inexistente 404; los denegados no cambian nada 2793ms
+ ✓ apps/api/test/db/catalog.test.ts > B7-20 matriz de permisos de cada ruta > Owner sin segundo factor, membresía, usuario o comercio suspendidos: denegado y sin cambios 1313ms
+ ✓ apps/api/test/db/catalog.test.ts > B7-07, B7-10, B7-15, B7-17 y B7-32 reglas por la ruta > B7-07 cambiar la modalidad en el PATCH: 409 en ambos sentidos, sin cambios; la misma modalidad pasa 48ms
+ ✓ apps/api/test/db/catalog.test.ts > B7-07, B7-10, B7-15, B7-17 y B7-32 reglas por la ruta > B7-10 precio con decimales en CLP: 400 desde la restricción de la base, en producto y variante 32ms
+ ✓ apps/api/test/db/catalog.test.ts > B7-07, B7-10, B7-15, B7-17 y B7-32 reglas por la ruta > B7-15 SKU y nombre en uso: 409 con su código; en otro comercio se admite 1005ms
+ ✓ apps/api/test/db/catalog.test.ts > B7-07, B7-10, B7-15, B7-17 y B7-32 reglas por la ruta > B7-17 cantidades: fuera de los límites del contrato o de la base, 400 27ms
+ ✓ apps/api/test/db/catalog.test.ts > B7-07, B7-10, B7-15, B7-17 y B7-32 reglas por la ruta > B7-32 contratos estrictos: campos desconocidos, tipos erróneos y precio como número 65ms
+ ✓ apps/api/test/db/catalog.test.ts > B7-18, B7-19 y B7-22 identificadores ajenos y versiones > B7-18 identificadores de otro comercio: 404 sin datos y sin cambios; su cursor no muestra nada de B 2025ms
+ ✓ apps/api/test/db/catalog.test.ts > B7-18, B7-19 y B7-22 identificadores ajenos y versiones > B7-19 una variante bajo la ruta de otro producto del mismo comercio: 404 990ms
+ ✓ apps/api/test/db/catalog.test.ts > B7-18, B7-19 y B7-22 identificadores ajenos y versiones > B7-22 versión anticuada 409 y sin If-Match 400, sin sobrescribir; el ETag sirve para el siguiente cambio 1028ms
+ ✓ apps/api/test/db/catalog.test.ts > B7-25, B7-29 y B7-30 > B7-25 dos POST iguales sin SKU crean dos productos (documentado); con el mismo SKU, el segundo 409 969ms
+ ✓ apps/api/test/db/catalog.test.ts > B7-25, B7-29 y B7-30 > B7-29 visibilidad: Owner y Admin; Operator 403; sin If-Match 400; anticuada 409; mismo valor sin registro 1000ms
+ ✓ apps/api/test/db/catalog.test.ts > B7-25, B7-29 y B7-30 > B7-30 estado y publicación son independientes; no existe DELETE 1039ms
+ ✓ apps/api/test/db/catalog.test.ts > B7-31 listas > paginación por cursor, filtros y texto con comodines buscados como texto 1235ms
+ ✓ db/test/catalog-data.test.ts > B7-01 esquema: disparadores e índices del catálogo > los dos disparadores nuevos existen, están activos y son los únicos del catálogo 7ms
+ ✓ db/test/catalog-data.test.ts > B7-01 esquema: disparadores e índices del catálogo > los índices del catálogo son los revisados 6ms
+ ✓ db/test/catalog-data.test.ts > B7-02 y B7-03 RLS > B7-02 saas_app solo ve su comercio, sin contexto nada, y no escribe 32ms
+ ✓ db/test/catalog-data.test.ts > B7-02 y B7-03 RLS > B7-03 FORCE alcanza al dueño: no ve filas y RLS rechaza su INSERT (no es una prueba frente a un superusuario) 27ms
+ ✓ db/test/catalog-data.test.ts > B7-04 y B7-05 relaciones y modalidades, escribiendo como saas_guard > B7-04 ninguna relación cruza comercios 29ms
+ ✓ db/test/catalog-data.test.ts > B7-04 y B7-05 relaciones y modalidades, escribiendo como saas_guard > B7-05 modalidades excluyentes 14ms
+ ✓ db/test/catalog-data.test.ts > B7-06 y B7-07 la modalidad de venta no cambia > B7-06 saas_guard no tiene permiso; con permiso, el disparador lo impide; también con ON CONFLICT 39ms
+ ✓ db/test/catalog-data.test.ts > B7-06 y B7-07 la modalidad de venta no cambia > B7-07 update_product rechaza otra modalidad en ambos sentidos, sin cambiar ni auditar; con la misma, pasa 35ms
+ ✓ db/test/catalog-data.test.ts > B7-08, B7-09, B7-11, B7-12 y B7-13 moneda y precio > B7-08 los decimales del precio son los de la moneda del comercio 19ms
+ ✓ db/test/catalog-data.test.ts > B7-08, B7-09, B7-11, B7-12 y B7-13 moneda y precio > B7-09 una moneda con decimales se admite sin rediseño, y todo queda igual al revertir 14ms
+ ✓ db/test/catalog-data.test.ts > B7-08, B7-09, B7-11, B7-12 y B7-13 moneda y precio > B7-11 la moneda del comercio no cambia; con productos, además, lo impide la foránea 31ms
+ ✓ db/test/catalog-data.test.ts > B7-08, B7-09, B7-11, B7-12 y B7-13 moneda y precio > B7-13 los comercios nuevos solo con monedas listadas 109ms
+ ✓ db/test/catalog-data.test.ts > B7-12 migración de la moneda del comercio > con un comercio en USD falla, se revierte entera y los datos no cambian; con todos en CLP se aplica 966ms
+ ✓ db/test/catalog-data.test.ts > B7-14 a B7-17 SKU, nombres y cantidades > B7-14 las filas de SKU siempre están completas 52ms
+ ✓ db/test/catalog-data.test.ts > B7-14 a B7-17 SKU, nombres y cantidades > B7-15 SKU único por comercio sin distinguir mayúsculas, compartido entre productos y variantes 59ms
+ ✓ db/test/catalog-data.test.ts > B7-14 a B7-17 SKU, nombres y cantidades > B7-16 nombres normalizados y únicos en la base 56ms
+ ✓ db/test/catalog-data.test.ts > B7-14 a B7-17 SKU, nombres y cantidades > B7-17 valores de cantidad 67ms
+ ✓ db/test/catalog-data.test.ts > B7-18 y B7-19 en las funciones, sin la comprobación previa de la API > variante bajo otro producto, y categoría, producto o variante de otro comercio: GD006, sin cambios 64ms
+ ✓ db/test/catalog-data.test.ts > B7-20, B7-21 y B7-29 permisos y suspensión en las funciones > Operator no escribe ni publica; la plataforma no tiene permiso; con la membresía suspendida no entra 53ms
+ ✓ db/test/catalog-data.test.ts > B7-20, B7-21 y B7-29 permisos y suspensión en las funciones > B7-21 suspender membresía, usuario o comercio después de entrar y antes de la función: GD003, sin cambios 60ms
+ ✓ db/test/catalog-data.test.ts > B7-20, B7-21 y B7-29 permisos y suspensión en las funciones > B7-29 visibilidad: Owner y Admin cambian y auditan; anticuada GD004; mismo valor sin cambio ni registro 32ms
+ ✓ db/test/catalog-data.test.ts > B7-22 a B7-26 concurrencia > B7-22 dos cambios con la misma versión: el segundo, GD004, sin sobrescribir 117ms
+ ✓ db/test/catalog-data.test.ts > B7-22 a B7-26 concurrencia > B7-23 dos altas con el mismo SKU a la vez: una pasa, la otra GD016, nada a medias 34ms
+ ✓ db/test/catalog-data.test.ts > B7-22 a B7-26 concurrencia > B7-24 la misma operación dos veces a la vez: confirmada, un registro; revertida, la segunda la crea 58ms
+ ✓ db/test/catalog-data.test.ts > B7-22 a B7-26 concurrencia > B7-26 pares en ambos sentidos: sin bloqueos mutuos, y la espera ocurre en la fila del comercio 2741ms
+ ✓ db/test/catalog-data.test.ts > B7-27 y B7-28 auditoría > B7-27 un registro por acción, con los campos cambiados y sin ningún valor comercial 99ms
+ ✓ db/test/catalog-data.test.ts > B7-27 y B7-28 auditoría > B7-28 si el registro falla, ninguna acción del catálogo cambia nada 83ms
+ ✓ db/test/catalog-data.test.ts > B7-33 soporte y plataforma no leen el catálogo > ni con una autorización activa de cada grupo 172ms
+ Test Files  2 passed (2)
+      Tests  42 passed (42)

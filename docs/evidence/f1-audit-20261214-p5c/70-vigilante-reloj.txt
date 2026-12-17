@@ -1,0 +1,509 @@
+# Vigilante del reloj: node:26.15.0-alpine, sin montajes, --network none; Date.now() cada 5 ms; deriva = reloj de pared menos performance.now() desde el inicio
+# //saas-audit-clock mounts=0 red=none imagen=node:26.15.0-alpine
+inicio 2026-12-14T22:55:27.906Z
+RETROCESO 2026-12-14T22:55:35.241Z -> 2026-12-14T22:55:33.845Z = 1396 ms | deriva pared-monotonico=-1395.6 ms
+RETROCESO 2026-12-14T22:55:33.987Z -> 2026-12-14T22:55:33.123Z = 864 ms | deriva pared-monotonico=-2265.2 ms
+RETROCESO 2026-12-14T22:56:02.976Z -> 2026-12-14T22:56:02.410Z = 566 ms | deriva pared-monotonico=-2836.3 ms
+RETROCESO 2026-12-14T22:56:02.552Z -> 2026-12-14T22:56:01.686Z = 866 ms | deriva pared-monotonico=-3707.5 ms
+resumen 2026-12-14T22:56:24.246Z muestras=11439 retrocesos=4 mayor=1396 ms deriva=-3707.2 ms
+RETROCESO 2026-12-14T22:56:31.545Z -> 2026-12-14T22:56:30.918Z = 627 ms | deriva pared-monotonico=-4340.2 ms
+RETROCESO 2026-12-14T22:56:31.055Z -> 2026-12-14T22:56:30.198Z = 857 ms | deriva pared-monotonico=-5202.3 ms
+RETROCESO 2026-12-14T22:57:00.054Z -> 2026-12-14T22:56:59.436Z = 618 ms | deriva pared-monotonico=-5825.3 ms
+RETROCESO 2026-12-14T22:56:59.583Z -> 2026-12-14T22:56:58.715Z = 868 ms | deriva pared-monotonico=-6698.7 ms
+resumen 2026-12-14T22:57:21.255Z muestras=22884 retrocesos=8 mayor=1396 ms deriva=-6698.6 ms
+RETROCESO 2026-12-14T22:57:28.582Z -> 2026-12-14T22:57:27.961Z = 621 ms | deriva pared-monotonico=-7324.5 ms
+RETROCESO 2026-12-14T22:57:28.114Z -> 2026-12-14T22:57:27.244Z = 870 ms | deriva pared-monotonico=-8199.5 ms
+RETROCESO 2026-12-14T22:57:57.086Z -> 2026-12-14T22:57:56.475Z = 611 ms | deriva pared-monotonico=-8816.4 ms
+RETROCESO 2026-12-14T22:57:56.827Z -> 2026-12-14T22:57:55.856Z = 971 ms | deriva pared-monotonico=-9792.6 ms
+resumen 2026-12-14T22:58:18.160Z muestras=34336 retrocesos=12 mayor=1396 ms deriva=-9793.1 ms
+RETROCESO 2026-12-14T22:58:25.501Z -> 2026-12-14T22:58:24.982Z = 519 ms | deriva pared-monotonico=-10317.2 ms
+RETROCESO 2026-12-14T22:58:25.119Z -> 2026-12-14T22:58:24.251Z = 868 ms | deriva pared-monotonico=-11190.0 ms
+RETROCESO 2026-12-14T22:58:54.112Z -> 2026-12-14T22:58:53.486Z = 626 ms | deriva pared-monotonico=-11821.3 ms
+RETROCESO 2026-12-14T22:58:53.628Z -> 2026-12-14T22:58:52.760Z = 868 ms | deriva pared-monotonico=-12694.6 ms
+resumen 2026-12-14T22:59:15.259Z muestras=45775 retrocesos=16 mayor=1396 ms deriva=-12694.3 ms
+RETROCESO 2026-12-14T22:59:22.613Z -> 2026-12-14T22:59:21.977Z = 636 ms | deriva pared-monotonico=-13336.0 ms
+RETROCESO 2026-12-14T22:59:22.114Z -> 2026-12-14T22:59:21.246Z = 868 ms | deriva pared-monotonico=-14209.6 ms
+RETROCESO 2026-12-14T22:59:51.098Z -> 2026-12-14T22:59:50.473Z = 625 ms | deriva pared-monotonico=-14840.2 ms
+RETROCESO 2026-12-14T22:59:50.615Z -> 2026-12-14T22:59:49.748Z = 867 ms | deriva pared-monotonico=-15712.2 ms
+resumen 2026-12-14T23:00:12.241Z muestras=57232 retrocesos=20 mayor=1396 ms deriva=-15713.0 ms
+RETROCESO 2026-12-14T23:00:19.597Z -> 2026-12-14T23:00:18.973Z = 624 ms | deriva pared-monotonico=-16342.3 ms
+RETROCESO 2026-12-14T23:00:19.119Z -> 2026-12-14T23:00:18.251Z = 868 ms | deriva pared-monotonico=-17215.2 ms
+RETROCESO 2026-12-14T23:00:48.099Z -> 2026-12-14T23:00:47.470Z = 629 ms | deriva pared-monotonico=-17849.1 ms
+RETROCESO 2026-12-14T23:00:47.612Z -> 2026-12-14T23:00:46.742Z = 870 ms | deriva pared-monotonico=-18724.0 ms
+resumen 2026-12-14T23:01:09.230Z muestras=68711 retrocesos=24 mayor=1396 ms deriva=-18724.2 ms
+RETROCESO 2026-12-14T23:01:16.594Z -> 2026-12-14T23:01:15.966Z = 628 ms | deriva pared-monotonico=-19357.3 ms
+RETROCESO 2026-12-14T23:01:16.114Z -> 2026-12-14T23:01:15.242Z = 872 ms | deriva pared-monotonico=-20234.4 ms
+RETROCESO 2026-12-14T23:01:45.085Z -> 2026-12-14T23:01:44.459Z = 626 ms | deriva pared-monotonico=-20865.8 ms
+RETROCESO 2026-12-14T23:01:44.601Z -> 2026-12-14T23:01:43.732Z = 869 ms | deriva pared-monotonico=-21740.4 ms
+resumen 2026-12-14T23:02:06.213Z muestras=80186 retrocesos=28 mayor=1396 ms deriva=-21740.9 ms
+RETROCESO 2026-12-14T23:02:13.611Z -> 2026-12-14T23:02:12.992Z = 619 ms | deriva pared-monotonico=-22364.6 ms
+RETROCESO 2026-12-14T23:02:13.134Z -> 2026-12-14T23:02:12.263Z = 871 ms | deriva pared-monotonico=-23240.9 ms
+RETROCESO 2026-12-14T23:02:42.113Z -> 2026-12-14T23:02:41.458Z = 655 ms | deriva pared-monotonico=-23900.9 ms
+RETROCESO 2026-12-14T23:02:41.599Z -> 2026-12-14T23:02:40.731Z = 868 ms | deriva pared-monotonico=-24774.6 ms
+resumen 2026-12-14T23:03:03.180Z muestras=91611 retrocesos=32 mayor=1396 ms deriva=-24774.6 ms
+RETROCESO 2026-12-14T23:03:10.584Z -> 2026-12-14T23:03:09.942Z = 642 ms | deriva pared-monotonico=-25421.7 ms
+RETROCESO 2026-12-14T23:03:10.087Z -> 2026-12-14T23:03:09.214Z = 873 ms | deriva pared-monotonico=-26300.8 ms
+RETROCESO 2026-12-14T23:03:39.058Z -> 2026-12-14T23:03:38.422Z = 636 ms | deriva pared-monotonico=-26942.3 ms
+RETROCESO 2026-12-14T23:03:38.563Z -> 2026-12-14T23:03:37.692Z = 871 ms | deriva pared-monotonico=-27818.0 ms
+resumen 2026-12-14T23:04:00.136Z muestras=103110 retrocesos=36 mayor=1396 ms deriva=-27818.5 ms
+RETROCESO 2026-12-14T23:04:07.547Z -> 2026-12-14T23:04:06.921Z = 626 ms | deriva pared-monotonico=-28449.0 ms
+RETROCESO 2026-12-14T23:04:07.071Z -> 2026-12-14T23:04:06.195Z = 876 ms | deriva pared-monotonico=-29330.8 ms
+RETROCESO 2026-12-14T23:04:36.037Z -> 2026-12-14T23:04:35.386Z = 651 ms | deriva pared-monotonico=-29987.2 ms
+RETROCESO 2026-12-14T23:04:35.527Z -> 2026-12-14T23:04:34.654Z = 873 ms | deriva pared-monotonico=-30865.1 ms
+resumen 2026-12-14T23:04:57.090Z muestras=114630 retrocesos=40 mayor=1396 ms deriva=-30864.5 ms
+RETROCESO 2026-12-14T23:05:04.505Z -> 2026-12-14T23:05:03.881Z = 624 ms | deriva pared-monotonico=-31494.5 ms
+RETROCESO 2026-12-14T23:05:04.028Z -> 2026-12-14T23:05:03.150Z = 878 ms | deriva pared-monotonico=-32377.4 ms
+RETROCESO 2026-12-14T23:05:33.018Z -> 2026-12-14T23:05:32.372Z = 646 ms | deriva pared-monotonico=-33027.7 ms
+RETROCESO 2026-12-14T23:05:32.717Z -> 2026-12-14T23:05:31.742Z = 975 ms | deriva pared-monotonico=-34008.1 ms
+resumen 2026-12-14T23:05:53.946Z muestras=126133 retrocesos=44 mayor=1396 ms deriva=-34008.2 ms
+RETROCESO 2026-12-14T23:06:01.389Z -> 2026-12-14T23:06:00.855Z = 534 ms | deriva pared-monotonico=-34547.3 ms
+RETROCESO 2026-12-14T23:06:16.248Z -> 2026-12-14T23:06:14.608Z = 1640 ms | deriva pared-monotonico=-36192.6 ms
+RETROCESO 2026-12-14T23:06:29.498Z -> 2026-12-14T23:06:28.624Z = 874 ms | deriva pared-monotonico=-36929.1 ms
+resumen 2026-12-14T23:06:51.025Z muestras=137638 retrocesos=47 mayor=1640 ms deriva=-36929.3 ms
+RETROCESO 2026-12-14T23:06:58.474Z -> 2026-12-14T23:06:57.799Z = 675 ms | deriva pared-monotonico=-37609.6 ms
+RETROCESO 2026-12-14T23:06:58.136Z -> 2026-12-14T23:06:57.165Z = 971 ms | deriva pared-monotonico=-38585.8 ms
+RETROCESO 2026-12-14T23:07:26.823Z -> 2026-12-14T23:07:26.282Z = 541 ms | deriva pared-monotonico=-39131.8 ms
+RETROCESO 2026-12-14T23:07:26.668Z -> 2026-12-14T23:07:25.668Z = 1000 ms | deriva pared-monotonico=-40137.3 ms
+resumen 2026-12-14T23:07:47.817Z muestras=149108 retrocesos=51 mayor=1640 ms deriva=-40137.1 ms
+RETROCESO 2026-12-14T23:07:55.273Z -> 2026-12-14T23:07:54.676Z = 597 ms | deriva pared-monotonico=-40739.2 ms
+RETROCESO 2026-12-14T23:07:54.811Z -> 2026-12-14T23:07:53.936Z = 875 ms | deriva pared-monotonico=-41620.2 ms
+RETROCESO 2026-12-14T23:08:23.794Z -> 2026-12-14T23:08:23.155Z = 639 ms | deriva pared-monotonico=-42264.4 ms
+RETROCESO 2026-12-14T23:08:23.297Z -> 2026-12-14T23:08:22.421Z = 876 ms | deriva pared-monotonico=-43145.3 ms
+resumen 2026-12-14T23:08:44.809Z muestras=160583 retrocesos=55 mayor=1640 ms deriva=-43145.8 ms
+RETROCESO 2026-12-14T23:08:52.272Z -> 2026-12-14T23:08:51.623Z = 649 ms | deriva pared-monotonico=-43799.7 ms
+RETROCESO 2026-12-14T23:08:51.758Z -> 2026-12-14T23:08:50.882Z = 876 ms | deriva pared-monotonico=-44680.5 ms
+RETROCESO 2026-12-14T23:09:20.740Z -> 2026-12-14T23:09:20.104Z = 636 ms | deriva pared-monotonico=-45321.8 ms
+RETROCESO 2026-12-14T23:09:20.250Z -> 2026-12-14T23:09:19.372Z = 878 ms | deriva pared-monotonico=-46204.4 ms
+resumen 2026-12-14T23:09:41.751Z muestras=172050 retrocesos=59 mayor=1640 ms deriva=-46203.9 ms
+RETROCESO 2026-12-14T23:09:49.220Z -> 2026-12-14T23:09:48.541Z = 679 ms | deriva pared-monotonico=-46887.5 ms
+RETROCESO 2026-12-14T23:09:48.830Z -> 2026-12-14T23:09:47.877Z = 953 ms | deriva pared-monotonico=-47845.8 ms
+RETROCESO 2026-12-14T23:10:17.582Z -> 2026-12-14T23:10:17.027Z = 555 ms | deriva pared-monotonico=-48406.2 ms
+RETROCESO 2026-12-14T23:10:17.169Z -> 2026-12-14T23:10:16.289Z = 880 ms | deriva pared-monotonico=-49291.1 ms
+resumen 2026-12-14T23:10:38.663Z muestras=183534 retrocesos=63 mayor=1640 ms deriva=-49291.2 ms
+RETROCESO 2026-12-14T23:10:46.137Z -> 2026-12-14T23:10:45.466Z = 671 ms | deriva pared-monotonico=-49967.7 ms
+RETROCESO 2026-12-14T23:10:45.622Z -> 2026-12-14T23:10:44.738Z = 884 ms | deriva pared-monotonico=-50856.6 ms
+RETROCESO 2026-12-14T23:11:14.576Z -> 2026-12-14T23:11:13.927Z = 649 ms | deriva pared-monotonico=-51510.6 ms
+RETROCESO 2026-12-14T23:11:14.068Z -> 2026-12-14T23:11:13.190Z = 878 ms | deriva pared-monotonico=-52393.4 ms
+resumen 2026-12-14T23:11:35.561Z muestras=195027 retrocesos=67 mayor=1640 ms deriva=-52393.3 ms
+RETROCESO 2026-12-14T23:11:43.044Z -> 2026-12-14T23:11:42.384Z = 660 ms | deriva pared-monotonico=-53057.4 ms
+RETROCESO 2026-12-14T23:11:42.526Z -> 2026-12-14T23:11:41.645Z = 881 ms | deriva pared-monotonico=-53944.0 ms
+RETROCESO 2026-12-14T23:12:11.493Z -> 2026-12-14T23:12:10.837Z = 656 ms | deriva pared-monotonico=-54605.8 ms
+RETROCESO 2026-12-14T23:12:10.982Z -> 2026-12-14T23:12:10.105Z = 877 ms | deriva pared-monotonico=-55488.2 ms
+resumen 2026-12-14T23:12:32.466Z muestras=206533 retrocesos=71 mayor=1640 ms deriva=-55488.1 ms
+RETROCESO 2026-12-14T23:12:39.951Z -> 2026-12-14T23:12:39.299Z = 652 ms | deriva pared-monotonico=-56145.2 ms
+RETROCESO 2026-12-14T23:12:39.440Z -> 2026-12-14T23:12:38.560Z = 880 ms | deriva pared-monotonico=-57030.2 ms
+RETROCESO 2026-12-14T23:13:08.414Z -> 2026-12-14T23:13:07.760Z = 654 ms | deriva pared-monotonico=-57688.1 ms
+RETROCESO 2026-12-14T23:13:23.105Z -> 2026-12-14T23:13:21.445Z = 1660 ms | deriva pared-monotonico=-59351.7 ms
+resumen 2026-12-14T23:13:28.602Z muestras=218030 retrocesos=75 mayor=1660 ms deriva=-59352.3 ms
+RETROCESO 2026-12-14T23:13:36.375Z -> 2026-12-14T23:13:35.496Z = 879 ms | deriva pared-monotonico=-60104.1 ms
+RETROCESO 2026-12-14T23:14:05.346Z -> 2026-12-14T23:14:04.597Z = 749 ms | deriva pared-monotonico=-60858.2 ms
+RETROCESO 2026-12-14T23:14:04.844Z -> 2026-12-14T23:14:03.909Z = 935 ms | deriva pared-monotonico=-61798.5 ms
+resumen 2026-12-14T23:14:26.157Z muestras=229524 retrocesos=78 mayor=1660 ms deriva=-61798.0 ms
+RETROCESO 2026-12-14T23:14:33.652Z -> 2026-12-14T23:14:33.078Z = 574 ms | deriva pared-monotonico=-62377.5 ms
+RETROCESO 2026-12-14T23:14:48.418Z -> 2026-12-14T23:14:46.770Z = 1648 ms | deriva pared-monotonico=-64030.9 ms
+RETROCESO 2026-12-14T23:15:01.717Z -> 2026-12-14T23:15:00.834Z = 883 ms | deriva pared-monotonico=-64775.1 ms
+resumen 2026-12-14T23:15:23.181Z muestras=241001 retrocesos=81 mayor=1660 ms deriva=-64774.8 ms
+RETROCESO 2026-12-14T23:15:30.684Z -> 2026-12-14T23:15:30.014Z = 670 ms | deriva pared-monotonico=-65450.0 ms
+RETROCESO 2026-12-14T23:15:30.155Z -> 2026-12-14T23:15:29.272Z = 883 ms | deriva pared-monotonico=-66337.0 ms
+RETROCESO 2026-12-14T23:15:59.122Z -> 2026-12-14T23:15:58.443Z = 679 ms | deriva pared-monotonico=-67021.7 ms
+RETROCESO 2026-12-14T23:15:58.783Z -> 2026-12-14T23:15:57.800Z = 983 ms | deriva pared-monotonico=-68009.3 ms
+resumen 2026-12-14T23:16:19.946Z muestras=252471 retrocesos=85 mayor=1660 ms deriva=-68009.5 ms
+RETROCESO 2026-12-14T23:16:27.454Z -> 2026-12-14T23:16:26.887Z = 567 ms | deriva pared-monotonico=-68581.7 ms
+RETROCESO 2026-12-14T23:16:27.030Z -> 2026-12-14T23:16:26.146Z = 884 ms | deriva pared-monotonico=-69470.6 ms
+RETROCESO 2026-12-14T23:16:55.994Z -> 2026-12-14T23:16:55.301Z = 693 ms | deriva pared-monotonico=-70168.5 ms
+RETROCESO 2026-12-14T23:16:55.453Z -> 2026-12-14T23:16:54.565Z = 888 ms | deriva pared-monotonico=-71061.7 ms
+resumen 2026-12-14T23:17:16.894Z muestras=263922 retrocesos=89 mayor=1660 ms deriva=-71061.7 ms
+RETROCESO 2026-12-14T23:17:24.407Z -> 2026-12-14T23:17:23.749Z = 658 ms | deriva pared-monotonico=-71724.4 ms
+RETROCESO 2026-12-14T23:17:24.077Z -> 2026-12-14T23:17:23.101Z = 976 ms | deriva pared-monotonico=-72705.8 ms
+RETROCESO 2026-12-14T23:17:52.763Z -> 2026-12-14T23:17:52.168Z = 595 ms | deriva pared-monotonico=-73306.5 ms
+RETROCESO 2026-12-14T23:17:52.309Z -> 2026-12-14T23:17:51.424Z = 885 ms | deriva pared-monotonico=-74196.5 ms
+resumen 2026-12-14T23:18:13.759Z muestras=275393 retrocesos=93 mayor=1660 ms deriva=-74196.4 ms
+RETROCESO 2026-12-14T23:18:21.273Z -> 2026-12-14T23:18:20.602Z = 671 ms | deriva pared-monotonico=-74872.9 ms
+RETROCESO 2026-12-14T23:18:20.753Z -> 2026-12-14T23:18:19.868Z = 885 ms | deriva pared-monotonico=-75762.6 ms
+RETROCESO 2026-12-14T23:18:49.712Z -> 2026-12-14T23:18:49.015Z = 697 ms | deriva pared-monotonico=-76464.6 ms
+RETROCESO 2026-12-14T23:18:49.158Z -> 2026-12-14T23:18:48.271Z = 887 ms | deriva pared-monotonico=-77356.4 ms
+resumen 2026-12-14T23:19:10.599Z muestras=286864 retrocesos=97 mayor=1660 ms deriva=-77356.8 ms
+RETROCESO 2026-12-14T23:19:18.120Z -> 2026-12-14T23:19:17.432Z = 688 ms | deriva pared-monotonico=-78049.3 ms
+RETROCESO 2026-12-14T23:19:17.573Z -> 2026-12-14T23:19:16.688Z = 885 ms | deriva pared-monotonico=-78940.1 ms
+RETROCESO 2026-12-14T23:19:46.536Z -> 2026-12-14T23:19:45.870Z = 666 ms | deriva pared-monotonico=-79611.0 ms
+RETROCESO 2026-12-14T23:19:46.185Z -> 2026-12-14T23:19:45.210Z = 975 ms | deriva pared-monotonico=-80590.7 ms
+resumen 2026-12-14T23:20:07.365Z muestras=298352 retrocesos=101 mayor=1660 ms deriva=-80590.3 ms
+RETROCESO 2026-12-14T23:20:14.889Z -> 2026-12-14T23:20:14.283Z = 606 ms | deriva pared-monotonico=-81201.7 ms
+RETROCESO 2026-12-14T23:20:14.644Z -> 2026-12-14T23:20:13.650Z = 994 ms | deriva pared-monotonico=-82201.1 ms
+RETROCESO 2026-12-14T23:20:43.281Z -> 2026-12-14T23:20:42.708Z = 573 ms | deriva pared-monotonico=-82778.9 ms
+RETROCESO 2026-12-14T23:20:43.085Z -> 2026-12-14T23:20:42.081Z = 1004 ms | deriva pared-monotonico=-83788.0 ms
+resumen 2026-12-14T23:21:04.168Z muestras=309833 retrocesos=105 mayor=1660 ms deriva=-83787.5 ms
+RETROCESO 2026-12-14T23:21:11.701Z -> 2026-12-14T23:21:11.108Z = 593 ms | deriva pared-monotonico=-84385.7 ms
+RETROCESO 2026-12-14T23:21:11.248Z -> 2026-12-14T23:21:10.362Z = 886 ms | deriva pared-monotonico=-85277.5 ms
+RETROCESO 2026-12-14T23:21:40.218Z -> 2026-12-14T23:21:39.539Z = 679 ms | deriva pared-monotonico=-85962.0 ms
+RETROCESO 2026-12-14T23:21:39.686Z -> 2026-12-14T23:21:38.797Z = 889 ms | deriva pared-monotonico=-86856.5 ms
+resumen 2026-12-14T23:22:01.099Z muestras=321325 retrocesos=109 mayor=1660 ms deriva=-86856.7 ms
+RETROCESO 2026-12-14T23:22:08.640Z -> 2026-12-14T23:22:07.944Z = 696 ms | deriva pared-monotonico=-87557.8 ms
+RETROCESO 2026-12-14T23:22:23.625Z -> 2026-12-14T23:22:21.758Z = 1867 ms | deriva pared-monotonico=-89430.2 ms
+RETROCESO 2026-12-14T23:22:37.040Z -> 2026-12-14T23:22:36.361Z = 679 ms | deriva pared-monotonico=-89776.8 ms
+resumen 2026-12-14T23:22:58.178Z muestras=332807 retrocesos=112 mayor=1867 ms deriva=-89777.3 ms
+RETROCESO 2026-12-14T23:23:05.722Z -> 2026-12-14T23:23:04.848Z = 874 ms | deriva pared-monotonico=-90656.4 ms
+RETROCESO 2026-12-14T23:23:04.999Z -> 2026-12-14T23:23:04.108Z = 891 ms | deriva pared-monotonico=-91552.6 ms
+RETROCESO 2026-12-14T23:23:33.951Z -> 2026-12-14T23:23:33.301Z = 650 ms | deriva pared-monotonico=-92208.2 ms
+RETROCESO 2026-12-14T23:23:33.444Z -> 2026-12-14T23:23:32.552Z = 892 ms | deriva pared-monotonico=-93105.2 ms
+resumen 2026-12-14T23:23:54.850Z muestras=344270 retrocesos=116 mayor=1867 ms deriva=-93104.3 ms
+RETROCESO 2026-12-14T23:24:02.398Z -> 2026-12-14T23:24:01.727Z = 671 ms | deriva pared-monotonico=-93781.6 ms
+RETROCESO 2026-12-14T23:24:02.073Z -> 2026-12-14T23:24:01.083Z = 990 ms | deriva pared-monotonico=-94776.4 ms
+RETROCESO 2026-12-14T23:24:30.731Z -> 2026-12-14T23:24:30.156Z = 575 ms | deriva pared-monotonico=-95356.6 ms
+RETROCESO 2026-12-14T23:24:30.298Z -> 2026-12-14T23:24:29.407Z = 891 ms | deriva pared-monotonico=-96252.6 ms
+resumen 2026-12-14T23:24:51.703Z muestras=355729 retrocesos=120 mayor=1867 ms deriva=-96252.3 ms
+RETROCESO 2026-12-14T23:24:59.260Z -> 2026-12-14T23:24:58.568Z = 692 ms | deriva pared-monotonico=-96949.4 ms
+RETROCESO 2026-12-14T23:24:58.709Z -> 2026-12-14T23:24:57.818Z = 891 ms | deriva pared-monotonico=-97846.0 ms
+RETROCESO 2026-12-14T23:25:27.665Z -> 2026-12-14T23:25:26.979Z = 686 ms | deriva pared-monotonico=-98538.0 ms
+RETROCESO 2026-12-14T23:25:27.136Z -> 2026-12-14T23:25:26.243Z = 893 ms | deriva pared-monotonico=-99436.0 ms
+resumen 2026-12-14T23:25:48.519Z muestras=367188 retrocesos=124 mayor=1867 ms deriva=-99436.5 ms
+RETROCESO 2026-12-14T23:25:56.082Z -> 2026-12-14T23:25:55.417Z = 665 ms | deriva pared-monotonico=-100106.1 ms
+RETROCESO 2026-12-14T23:25:55.562Z -> 2026-12-14T23:25:54.669Z = 893 ms | deriva pared-monotonico=-101004.2 ms
+RETROCESO 2026-12-14T23:26:24.517Z -> 2026-12-14T23:26:23.847Z = 670 ms | deriva pared-monotonico=-101680.2 ms
+RETROCESO 2026-12-14T23:26:24.004Z -> 2026-12-14T23:26:23.104Z = 900 ms | deriva pared-monotonico=-102585.9 ms
+resumen 2026-12-14T23:26:45.370Z muestras=378668 retrocesos=128 mayor=1867 ms deriva=-102585.9 ms
+RETROCESO 2026-12-14T23:26:52.935Z -> 2026-12-14T23:26:52.279Z = 656 ms | deriva pared-monotonico=-103247.3 ms
+RETROCESO 2026-12-14T23:26:54.282Z -> 2026-12-14T23:26:52.701Z = 1581 ms | deriva pared-monotonico=-104833.7 ms
+RETROCESO 2026-12-14T23:27:20.694Z -> 2026-12-14T23:27:20.606Z = 88 ms | deriva pared-monotonico=-104927.1 ms
+RETROCESO 2026-12-14T23:27:20.748Z -> 2026-12-14T23:27:19.853Z = 895 ms | deriva pared-monotonico=-105826.5 ms
+resumen 2026-12-14T23:27:42.129Z muestras=390139 retrocesos=132 mayor=1867 ms deriva=-105826.2 ms
+RETROCESO 2026-12-14T23:27:49.700Z -> 2026-12-14T23:27:48.971Z = 729 ms | deriva pared-monotonico=-106560.8 ms
+RETROCESO 2026-12-14T23:27:49.128Z -> 2026-12-14T23:27:48.226Z = 902 ms | deriva pared-monotonico=-107467.7 ms
+RETROCESO 2026-12-14T23:28:18.060Z -> 2026-12-14T23:28:17.360Z = 700 ms | deriva pared-monotonico=-108172.7 ms
+RETROCESO 2026-12-14T23:28:17.510Z -> 2026-12-14T23:28:16.615Z = 895 ms | deriva pared-monotonico=-109072.7 ms
+resumen 2026-12-14T23:28:38.882Z muestras=401625 retrocesos=136 mayor=1867 ms deriva=-109073.2 ms
+RETROCESO 2026-12-14T23:28:46.458Z -> 2026-12-14T23:28:45.791Z = 667 ms | deriva pared-monotonico=-109744.9 ms
+RETROCESO 2026-12-14T23:28:45.935Z -> 2026-12-14T23:28:45.039Z = 896 ms | deriva pared-monotonico=-110646.8 ms
+RETROCESO 2026-12-14T23:29:14.887Z -> 2026-12-14T23:29:14.183Z = 704 ms | deriva pared-monotonico=-111356.4 ms
+RETROCESO 2026-12-14T23:29:14.325Z -> 2026-12-14T23:29:13.428Z = 897 ms | deriva pared-monotonico=-112258.4 ms
+resumen 2026-12-14T23:29:35.697Z muestras=413095 retrocesos=140 mayor=1867 ms deriva=-112258.2 ms
+RETROCESO 2026-12-14T23:29:43.280Z -> 2026-12-14T23:29:42.597Z = 683 ms | deriva pared-monotonico=-112945.9 ms
+RETROCESO 2026-12-14T23:29:42.850Z -> 2026-12-14T23:29:41.898Z = 952 ms | deriva pared-monotonico=-113902.3 ms
+RETROCESO 2026-12-14T23:30:11.638Z -> 2026-12-14T23:30:10.980Z = 658 ms | deriva pared-monotonico=-114566.1 ms
+RETROCESO 2026-12-14T23:30:11.121Z -> 2026-12-14T23:30:10.225Z = 896 ms | deriva pared-monotonico=-115467.7 ms
+resumen 2026-12-14T23:30:32.488Z muestras=424571 retrocesos=144 mayor=1867 ms deriva=-115467.4 ms
+RETROCESO 2026-12-14T23:30:40.076Z -> 2026-12-14T23:30:39.388Z = 688 ms | deriva pared-monotonico=-116161.0 ms
+RETROCESO 2026-12-14T23:30:39.540Z -> 2026-12-14T23:30:38.643Z = 897 ms | deriva pared-monotonico=-117062.6 ms
+RETROCESO 2026-12-14T23:31:08.482Z -> 2026-12-14T23:31:07.761Z = 721 ms | deriva pared-monotonico=-117789.2 ms
+RETROCESO 2026-12-14T23:31:07.904Z -> 2026-12-14T23:31:07.007Z = 897 ms | deriva pared-monotonico=-118691.1 ms
+resumen 2026-12-14T23:31:29.264Z muestras=436029 retrocesos=148 mayor=1867 ms deriva=-118691.4 ms
+RETROCESO 2026-12-14T23:31:36.854Z -> 2026-12-14T23:31:36.155Z = 699 ms | deriva pared-monotonico=-119394.9 ms
+RETROCESO 2026-12-14T23:31:36.306Z -> 2026-12-14T23:31:35.409Z = 897 ms | deriva pared-monotonico=-120297.6 ms
+RETROCESO 2026-12-14T23:32:05.256Z -> 2026-12-14T23:32:04.572Z = 684 ms | deriva pared-monotonico=-120986.7 ms
+RETROCESO 2026-12-14T23:32:04.944Z -> 2026-12-14T23:32:03.930Z = 1014 ms | deriva pared-monotonico=-122006.0 ms
+resumen 2026-12-14T23:32:25.950Z muestras=447485 retrocesos=152 mayor=1867 ms deriva=-122005.3 ms
+RETROCESO 2026-12-14T23:32:33.550Z -> 2026-12-14T23:32:32.964Z = 586 ms | deriva pared-monotonico=-122597.0 ms
+RETROCESO 2026-12-14T23:32:33.101Z -> 2026-12-14T23:32:32.203Z = 898 ms | deriva pared-monotonico=-123500.8 ms
+RETROCESO 2026-12-14T23:33:02.057Z -> 2026-12-14T23:33:01.357Z = 700 ms | deriva pared-monotonico=-124206.0 ms
+RETROCESO 2026-12-14T23:33:16.887Z -> 2026-12-14T23:33:15.047Z = 1840 ms | deriva pared-monotonico=-126051.2 ms
+resumen 2026-12-14T23:33:21.904Z muestras=458916 retrocesos=156 mayor=1867 ms deriva=-126051.2 ms
+RETROCESO 2026-12-14T23:33:30.132Z -> 2026-12-14T23:33:29.126Z = 1006 ms | deriva pared-monotonico=-126805.0 ms
+RETROCESO 2026-12-14T23:33:58.758Z -> 2026-12-14T23:33:58.154Z = 604 ms | deriva pared-monotonico=-127414.2 ms
+RETROCESO 2026-12-14T23:33:58.311Z -> 2026-12-14T23:33:57.405Z = 906 ms | deriva pared-monotonico=-128325.3 ms
+resumen 2026-12-14T23:34:19.630Z muestras=470377 retrocesos=159 mayor=1867 ms deriva=-128325.3 ms
+RETROCESO 2026-12-14T23:34:27.239Z -> 2026-12-14T23:34:26.535Z = 704 ms | deriva pared-monotonico=-129035.3 ms
+RETROCESO 2026-12-14T23:34:26.744Z -> 2026-12-14T23:34:25.845Z = 899 ms | deriva pared-monotonico=-129940.0 ms
+RETROCESO 2026-12-14T23:34:55.627Z -> 2026-12-14T23:34:54.953Z = 674 ms | deriva pared-monotonico=-130619.5 ms
+RETROCESO 2026-12-14T23:34:55.094Z -> 2026-12-14T23:34:54.193Z = 901 ms | deriva pared-monotonico=-131524.8 ms
+resumen 2026-12-14T23:35:16.430Z muestras=481856 retrocesos=163 mayor=1867 ms deriva=-131525.2 ms
+RETROCESO 2026-12-14T23:35:24.047Z -> 2026-12-14T23:35:23.363Z = 684 ms | deriva pared-monotonico=-132214.2 ms
+RETROCESO 2026-12-14T23:35:23.509Z -> 2026-12-14T23:35:22.603Z = 906 ms | deriva pared-monotonico=-133124.6 ms
+RETROCESO 2026-12-14T23:35:52.450Z -> 2026-12-14T23:35:51.774Z = 676 ms | deriva pared-monotonico=-133806.3 ms
+RETROCESO 2026-12-14T23:36:07.106Z -> 2026-12-14T23:36:05.377Z = 1729 ms | deriva pared-monotonico=-135541.0 ms
+resumen 2026-12-14T23:36:12.414Z muestras=493316 retrocesos=167 mayor=1867 ms deriva=-135541.5 ms
+RETROCESO 2026-12-14T23:36:20.337Z -> 2026-12-14T23:36:19.432Z = 905 ms | deriva pared-monotonico=-136303.4 ms
+RETROCESO 2026-12-14T23:36:49.273Z -> 2026-12-14T23:36:48.577Z = 696 ms | deriva pared-monotonico=-137004.3 ms
+RETROCESO 2026-12-14T23:36:48.728Z -> 2026-12-14T23:36:47.822Z = 906 ms | deriva pared-monotonico=-137915.2 ms
+resumen 2026-12-14T23:37:10.041Z muestras=504761 retrocesos=170 mayor=1867 ms deriva=-137915.0 ms
+RETROCESO 2026-12-14T23:37:17.664Z -> 2026-12-14T23:37:16.972Z = 692 ms | deriva pared-monotonico=-138611.9 ms
+RETROCESO 2026-12-14T23:37:17.354Z -> 2026-12-14T23:37:16.333Z = 1021 ms | deriva pared-monotonico=-139638.2 ms
+RETROCESO 2026-12-14T23:37:45.946Z -> 2026-12-14T23:37:45.368Z = 578 ms | deriva pared-monotonico=-140222.0 ms
+RETROCESO 2026-12-14T23:37:45.714Z -> 2026-12-14T23:37:44.708Z = 1006 ms | deriva pared-monotonico=-141233.1 ms
+resumen 2026-12-14T23:38:06.723Z muestras=516181 retrocesos=174 mayor=1867 ms deriva=-141233.3 ms
+RETROCESO 2026-12-14T23:38:14.355Z -> 2026-12-14T23:38:13.750Z = 605 ms | deriva pared-monotonico=-141843.6 ms
+RETROCESO 2026-12-14T23:38:13.903Z -> 2026-12-14T23:38:12.994Z = 909 ms | deriva pared-monotonico=-142757.7 ms
+RETROCESO 2026-12-14T23:38:42.835Z -> 2026-12-14T23:38:42.133Z = 702 ms | deriva pared-monotonico=-143465.1 ms
+RETROCESO 2026-12-14T23:38:49.387Z -> 2026-12-14T23:38:44.924Z = 4463 ms | deriva pared-monotonico=-147933.4 ms
+resumen 2026-12-14T23:39:00.024Z muestras=527519 retrocesos=178 mayor=4463 ms deriva=-147933.1 ms
+RETROCESO 2026-12-14T23:39:10.833Z -> 2026-12-14T23:39:09.980Z = 853 ms | deriva pared-monotonico=-145916.4 ms
+RETROCESO 2026-12-14T23:39:39.683Z -> 2026-12-14T23:39:38.905Z = 778 ms | deriva pared-monotonico=-146700.0 ms
+RETROCESO 2026-12-14T23:39:39.138Z -> 2026-12-14T23:39:38.208Z = 930 ms | deriva pared-monotonico=-147635.5 ms
+resumen 2026-12-14T23:40:00.322Z muestras=538865 retrocesos=181 mayor=4463 ms deriva=-147636.0 ms
+RETROCESO 2026-12-14T23:40:07.963Z -> 2026-12-14T23:40:07.274Z = 689 ms | deriva pared-monotonico=-148330.5 ms
+RETROCESO 2026-12-14T23:40:07.490Z -> 2026-12-14T23:40:06.553Z = 937 ms | deriva pared-monotonico=-149272.7 ms
+RETROCESO 2026-12-14T23:40:36.329Z -> 2026-12-14T23:40:35.644Z = 685 ms | deriva pared-monotonico=-149963.5 ms
+RETROCESO 2026-12-14T23:40:35.823Z -> 2026-12-14T23:40:34.905Z = 918 ms | deriva pared-monotonico=-150886.4 ms
+resumen 2026-12-14T23:40:57.073Z muestras=550252 retrocesos=185 mayor=4463 ms deriva=-150886.2 ms
+RETROCESO 2026-12-14T23:41:04.722Z -> 2026-12-14T23:41:04.014Z = 708 ms | deriva pared-monotonico=-151599.5 ms
+RETROCESO 2026-12-14T23:41:04.158Z -> 2026-12-14T23:41:03.251Z = 907 ms | deriva pared-monotonico=-152512.2 ms
+RETROCESO 2026-12-14T23:41:33.095Z -> 2026-12-14T23:41:32.351Z = 744 ms | deriva pared-monotonico=-153261.4 ms
+RETROCESO 2026-12-14T23:41:32.503Z -> 2026-12-14T23:41:31.595Z = 908 ms | deriva pared-monotonico=-154174.8 ms
+resumen 2026-12-14T23:41:53.785Z muestras=561650 retrocesos=189 mayor=4463 ms deriva=-154174.8 ms
+RETROCESO 2026-12-14T23:42:01.434Z -> 2026-12-14T23:42:00.741Z = 693 ms | deriva pared-monotonico=-154873.2 ms
+RETROCESO 2026-12-14T23:42:00.890Z -> 2026-12-14T23:41:59.985Z = 905 ms | deriva pared-monotonico=-155783.5 ms
+RETROCESO 2026-12-14T23:42:29.832Z -> 2026-12-14T23:42:29.076Z = 756 ms | deriva pared-monotonico=-156545.5 ms
+RETROCESO 2026-12-14T23:42:29.217Z -> 2026-12-14T23:42:28.308Z = 909 ms | deriva pared-monotonico=-157459.6 ms
+resumen 2026-12-14T23:42:50.500Z muestras=573030 retrocesos=193 mayor=4463 ms deriva=-157459.7 ms
+RETROCESO 2026-12-14T23:42:58.170Z -> 2026-12-14T23:42:57.475Z = 695 ms | deriva pared-monotonico=-158159.3 ms
+RETROCESO 2026-12-14T23:42:57.618Z -> 2026-12-14T23:42:56.709Z = 909 ms | deriva pared-monotonico=-159073.4 ms
+RETROCESO 2026-12-14T23:43:26.559Z -> 2026-12-14T23:43:25.819Z = 740 ms | deriva pared-monotonico=-159819.0 ms
+RETROCESO 2026-12-14T23:43:25.957Z -> 2026-12-14T23:43:25.049Z = 908 ms | deriva pared-monotonico=-160732.6 ms
+resumen 2026-12-14T23:43:47.227Z muestras=584419 retrocesos=197 mayor=4463 ms deriva=-160732.7 ms
+RETROCESO 2026-12-14T23:43:54.902Z -> 2026-12-14T23:43:54.194Z = 708 ms | deriva pared-monotonico=-161445.8 ms
+RETROCESO 2026-12-14T23:43:54.445Z -> 2026-12-14T23:43:53.479Z = 966 ms | deriva pared-monotonico=-162417.8 ms
+RETROCESO 2026-12-14T23:44:23.217Z -> 2026-12-14T23:44:22.538Z = 679 ms | deriva pared-monotonico=-163102.1 ms
+RETROCESO 2026-12-14T23:44:37.931Z -> 2026-12-14T23:44:36.099Z = 1832 ms | deriva pared-monotonico=-164939.8 ms
+resumen 2026-12-14T23:44:43.019Z muestras=595820 retrocesos=201 mayor=4463 ms deriva=-164940.3 ms
+RETROCESO 2026-12-14T23:45:06.205Z -> 2026-12-14T23:45:04.437Z = 1768 ms | deriva pared-monotonico=-166468.6 ms
+RETROCESO 2026-12-14T23:45:19.484Z -> 2026-12-14T23:45:18.571Z = 913 ms | deriva pared-monotonico=-167225.6 ms
+resumen 2026-12-14T23:45:40.734Z muestras=607229 retrocesos=203 mayor=4463 ms deriva=-167225.9 ms
+RETROCESO 2026-12-14T23:45:48.420Z -> 2026-12-14T23:45:47.671Z = 749 ms | deriva pared-monotonico=-167980.0 ms
+RETROCESO 2026-12-14T23:45:47.822Z -> 2026-12-14T23:45:46.906Z = 916 ms | deriva pared-monotonico=-168901.6 ms
+RETROCESO 2026-12-14T23:46:16.747Z -> 2026-12-14T23:46:15.983Z = 764 ms | deriva pared-monotonico=-169671.2 ms
+RETROCESO 2026-12-14T23:46:16.130Z -> 2026-12-14T23:46:15.217Z = 913 ms | deriva pared-monotonico=-170589.6 ms
+resumen 2026-12-14T23:46:37.371Z muestras=618648 retrocesos=207 mayor=4463 ms deriva=-170589.2 ms
+RETROCESO 2026-12-14T23:46:45.059Z -> 2026-12-14T23:46:44.377Z = 682 ms | deriva pared-monotonico=-171277.2 ms
+RETROCESO 2026-12-14T23:46:44.514Z -> 2026-12-14T23:46:43.602Z = 912 ms | deriva pared-monotonico=-172194.5 ms
+RETROCESO 2026-12-14T23:47:13.455Z -> 2026-12-14T23:47:12.733Z = 722 ms | deriva pared-monotonico=-172922.5 ms
+RETROCESO 2026-12-14T23:47:12.880Z -> 2026-12-14T23:47:11.967Z = 913 ms | deriva pared-monotonico=-173840.4 ms
+resumen 2026-12-14T23:47:34.121Z muestras=630111 retrocesos=211 mayor=4463 ms deriva=-173840.7 ms
+RETROCESO 2026-12-14T23:47:41.819Z -> 2026-12-14T23:47:41.117Z = 702 ms | deriva pared-monotonico=-174547.6 ms
+RETROCESO 2026-12-14T23:47:41.269Z -> 2026-12-14T23:47:40.352Z = 917 ms | deriva pared-monotonico=-175469.8 ms
+RETROCESO 2026-12-14T23:48:10.194Z -> 2026-12-14T23:48:09.440Z = 754 ms | deriva pared-monotonico=-176228.3 ms
+RETROCESO 2026-12-14T23:48:09.581Z -> 2026-12-14T23:48:08.668Z = 913 ms | deriva pared-monotonico=-177146.5 ms
+resumen 2026-12-14T23:48:30.815Z muestras=641551 retrocesos=215 mayor=4463 ms deriva=-177146.5 ms
+RETROCESO 2026-12-14T23:48:38.520Z -> 2026-12-14T23:48:37.807Z = 713 ms | deriva pared-monotonico=-177864.6 ms
+RETROCESO 2026-12-14T23:48:37.948Z -> 2026-12-14T23:48:37.033Z = 915 ms | deriva pared-monotonico=-178784.3 ms
+RETROCESO 2026-12-14T23:49:06.881Z -> 2026-12-14T23:49:06.176Z = 705 ms | deriva pared-monotonico=-179495.3 ms
+RETROCESO 2026-12-14T23:49:06.375Z -> 2026-12-14T23:49:05.431Z = 944 ms | deriva pared-monotonico=-180445.0 ms
+resumen 2026-12-14T23:49:27.517Z muestras=652998 retrocesos=219 mayor=4463 ms deriva=-180444.6 ms
+RETROCESO 2026-12-14T23:49:35.226Z -> 2026-12-14T23:49:34.538Z = 688 ms | deriva pared-monotonico=-181138.1 ms
+RETROCESO 2026-12-14T23:49:34.700Z -> 2026-12-14T23:49:33.774Z = 926 ms | deriva pared-monotonico=-182069.2 ms
+RETROCESO 2026-12-14T23:50:03.605Z -> 2026-12-14T23:50:02.896Z = 709 ms | deriva pared-monotonico=-182783.6 ms
+RETROCESO 2026-12-14T23:50:03.276Z -> 2026-12-14T23:50:02.239Z = 1037 ms | deriva pared-monotonico=-183826.2 ms
+resumen 2026-12-14T23:50:24.135Z muestras=664449 retrocesos=223 mayor=4463 ms deriva=-183826.3 ms
+RETROCESO 2026-12-14T23:50:31.848Z -> 2026-12-14T23:50:31.246Z = 602 ms | deriva pared-monotonico=-184433.7 ms
+RETROCESO 2026-12-14T23:50:31.392Z -> 2026-12-14T23:50:30.477Z = 915 ms | deriva pared-monotonico=-185353.9 ms
+RETROCESO 2026-12-14T23:51:00.327Z -> 2026-12-14T23:50:59.607Z = 720 ms | deriva pared-monotonico=-186078.0 ms
+RETROCESO 2026-12-14T23:50:59.782Z -> 2026-12-14T23:50:58.854Z = 928 ms | deriva pared-monotonico=-187010.6 ms
+resumen 2026-12-14T23:51:20.951Z muestras=675894 retrocesos=227 mayor=4463 ms deriva=-187010.6 ms
+RETROCESO 2026-12-14T23:51:28.673Z -> 2026-12-14T23:51:27.976Z = 697 ms | deriva pared-monotonico=-187712.8 ms
+RETROCESO 2026-12-14T23:51:43.327Z -> 2026-12-14T23:51:41.604Z = 1723 ms | deriva pared-monotonico=-189440.5 ms
+RETROCESO 2026-12-14T23:51:56.526Z -> 2026-12-14T23:51:55.607Z = 919 ms | deriva pared-monotonico=-190236.0 ms
+resumen 2026-12-14T23:52:17.725Z muestras=687330 retrocesos=230 mayor=4463 ms deriva=-190236.1 ms
+RETROCESO 2026-12-14T23:52:25.456Z -> 2026-12-14T23:52:24.609Z = 847 ms | deriva pared-monotonico=-191088.1 ms
+RETROCESO 2026-12-14T23:52:54.617Z -> 2026-12-14T23:52:53.139Z = 1478 ms | deriva pared-monotonico=-192571.4 ms
+RETROCESO 2026-12-14T23:52:53.508Z -> 2026-12-14T23:52:52.476Z = 1032 ms | deriva pared-monotonico=-193609.3 ms
+resumen 2026-12-14T23:53:14.351Z muestras=698809 retrocesos=233 mayor=4463 ms deriva=-193610.1 ms
+RETROCESO 2026-12-14T23:53:22.098Z -> 2026-12-14T23:53:21.593Z = 505 ms | deriva pared-monotonico=-194120.2 ms
+RETROCESO 2026-12-14T23:53:37.161Z -> 2026-12-14T23:53:35.300Z = 1861 ms | deriva pared-monotonico=-195986.7 ms
+RETROCESO 2026-12-14T23:53:50.384Z -> 2026-12-14T23:53:49.344Z = 1040 ms | deriva pared-monotonico=-196761.4 ms
+resumen 2026-12-14T23:54:11.201Z muestras=710259 retrocesos=236 mayor=4463 ms deriva=-196760.9 ms
+RETROCESO 2026-12-14T23:54:18.954Z -> 2026-12-14T23:54:18.372Z = 582 ms | deriva pared-monotonico=-197348.4 ms
+RETROCESO 2026-12-14T23:54:33.936Z -> 2026-12-14T23:54:32.079Z = 1857 ms | deriva pared-monotonico=-199210.4 ms
+RETROCESO 2026-12-14T23:54:46.904Z -> 2026-12-14T23:54:45.981Z = 923 ms | deriva pared-monotonico=-199894.9 ms
+resumen 2026-12-14T23:55:08.067Z muestras=721716 retrocesos=239 mayor=4463 ms deriva=-199895.2 ms
+RETROCESO 2026-12-14T23:55:15.822Z -> 2026-12-14T23:55:15.140Z = 682 ms | deriva pared-monotonico=-200582.1 ms
+RETROCESO 2026-12-14T23:55:15.282Z -> 2026-12-14T23:55:14.361Z = 921 ms | deriva pared-monotonico=-201508.6 ms
+RETROCESO 2026-12-14T23:55:44.212Z -> 2026-12-14T23:55:43.520Z = 692 ms | deriva pared-monotonico=-202205.5 ms
+RETROCESO 2026-12-14T23:55:43.661Z -> 2026-12-14T23:55:42.740Z = 921 ms | deriva pared-monotonico=-203131.6 ms
+resumen 2026-12-14T23:56:04.831Z muestras=733172 retrocesos=243 mayor=4463 ms deriva=-203131.8 ms
+RETROCESO 2026-12-14T23:56:12.601Z -> 2026-12-14T23:56:11.919Z = 682 ms | deriva pared-monotonico=-203818.8 ms
+RETROCESO 2026-12-14T23:56:12.059Z -> 2026-12-14T23:56:11.137Z = 922 ms | deriva pared-monotonico=-204745.5 ms
+RETROCESO 2026-12-14T23:56:40.986Z -> 2026-12-14T23:56:40.284Z = 702 ms | deriva pared-monotonico=-205453.1 ms
+RETROCESO 2026-12-14T23:56:40.673Z -> 2026-12-14T23:56:39.629Z = 1044 ms | deriva pared-monotonico=-206502.2 ms
+resumen 2026-12-14T23:57:01.460Z muestras=744622 retrocesos=247 mayor=4463 ms deriva=-206502.1 ms
+RETROCESO 2026-12-14T23:57:09.236Z -> 2026-12-14T23:57:08.637Z = 599 ms | deriva pared-monotonico=-207106.2 ms
+RETROCESO 2026-12-14T23:57:23.937Z -> 2026-12-14T23:57:22.204Z = 1733 ms | deriva pared-monotonico=-208844.0 ms
+RETROCESO 2026-12-14T23:57:37.197Z -> 2026-12-14T23:57:36.274Z = 923 ms | deriva pared-monotonico=-209616.2 ms
+resumen 2026-12-14T23:57:58.347Z muestras=756076 retrocesos=250 mayor=4463 ms deriva=-209615.7 ms
+RETROCESO 2026-12-14T23:58:06.124Z -> 2026-12-14T23:58:05.416Z = 708 ms | deriva pared-monotonico=-210329.4 ms
+RETROCESO 2026-12-14T23:58:05.621Z -> 2026-12-14T23:58:04.666Z = 955 ms | deriva pared-monotonico=-211290.1 ms
+RETROCESO 2026-12-14T23:58:34.454Z -> 2026-12-14T23:58:33.780Z = 674 ms | deriva pared-monotonico=-211969.0 ms
+RETROCESO 2026-12-14T23:58:33.926Z -> 2026-12-14T23:58:33.001Z = 925 ms | deriva pared-monotonico=-212899.5 ms
+resumen 2026-12-14T23:58:55.063Z muestras=767523 retrocesos=254 mayor=4463 ms deriva=-212899.7 ms
+RETROCESO 2026-12-14T23:59:02.851Z -> 2026-12-14T23:59:02.145Z = 706 ms | deriva pared-monotonico=-213610.8 ms
+RETROCESO 2026-12-14T23:59:17.439Z -> 2026-12-14T23:59:15.688Z = 1751 ms | deriva pared-monotonico=-215367.0 ms
+RETROCESO 2026-12-14T23:59:30.667Z -> 2026-12-14T23:59:29.744Z = 923 ms | deriva pared-monotonico=-216168.5 ms
+resumen 2026-12-14T23:59:51.795Z muestras=778965 retrocesos=257 mayor=4463 ms deriva=-216167.9 ms
+RETROCESO 2026-12-14T23:59:59.589Z -> 2026-12-14T23:59:58.881Z = 708 ms | deriva pared-monotonico=-216881.6 ms
+RETROCESO 2026-12-14T23:59:59.034Z -> 2026-12-14T23:59:58.104Z = 930 ms | deriva pared-monotonico=-217816.4 ms
+RETROCESO 2026-12-15T00:00:27.944Z -> 2026-12-15T00:00:27.245Z = 699 ms | deriva pared-monotonico=-218520.5 ms
+RETROCESO 2026-12-15T00:00:27.661Z -> 2026-12-15T00:00:26.598Z = 1063 ms | deriva pared-monotonico=-219588.3 ms
+resumen 2026-12-15T00:00:48.376Z muestras=790419 retrocesos=261 mayor=4463 ms deriva=-219587.8 ms
+RETROCESO 2026-12-15T00:00:56.175Z -> 2026-12-15T00:00:55.568Z = 607 ms | deriva pared-monotonico=-220200.0 ms
+RETROCESO 2026-12-15T00:01:10.893Z -> 2026-12-15T00:01:09.104Z = 1789 ms | deriva pared-monotonico=-221994.3 ms
+RETROCESO 2026-12-15T00:01:24.070Z -> 2026-12-15T00:01:23.142Z = 928 ms | deriva pared-monotonico=-222782.8 ms
+resumen 2026-12-15T00:01:45.180Z muestras=801870 retrocesos=264 mayor=4463 ms deriva=-222783.7 ms
+RETROCESO 2026-12-15T00:01:52.983Z -> 2026-12-15T00:01:52.311Z = 672 ms | deriva pared-monotonico=-223460.8 ms
+RETROCESO 2026-12-15T00:01:52.462Z -> 2026-12-15T00:01:51.532Z = 930 ms | deriva pared-monotonico=-224396.3 ms
+RETROCESO 2026-12-15T00:02:21.373Z -> 2026-12-15T00:02:20.670Z = 703 ms | deriva pared-monotonico=-225104.5 ms
+RETROCESO 2026-12-15T00:02:35.944Z -> 2026-12-15T00:02:34.197Z = 1747 ms | deriva pared-monotonico=-226856.7 ms
+resumen 2026-12-15T00:02:41.107Z muestras=813320 retrocesos=268 mayor=4463 ms deriva=-226856.6 ms
+RETROCESO 2026-12-15T00:02:49.219Z -> 2026-12-15T00:02:48.276Z = 943 ms | deriva pared-monotonico=-227678.3 ms
+RETROCESO 2026-12-15T00:03:18.098Z -> 2026-12-15T00:03:17.367Z = 731 ms | deriva pared-monotonico=-228414.9 ms
+RETROCESO 2026-12-15T00:03:17.528Z -> 2026-12-15T00:03:16.603Z = 925 ms | deriva pared-monotonico=-229344.7 ms
+resumen 2026-12-15T00:03:38.619Z muestras=824767 retrocesos=271 mayor=4463 ms deriva=-229344.3 ms
+RETROCESO 2026-12-15T00:03:46.431Z -> 2026-12-15T00:03:45.734Z = 697 ms | deriva pared-monotonico=-230046.3 ms
+RETROCESO 2026-12-15T00:03:45.887Z -> 2026-12-15T00:03:44.956Z = 931 ms | deriva pared-monotonico=-230983.0 ms
+RETROCESO 2026-12-15T00:04:14.799Z -> 2026-12-15T00:04:14.097Z = 702 ms | deriva pared-monotonico=-231690.2 ms
+RETROCESO 2026-12-15T00:04:14.478Z -> 2026-12-15T00:04:13.426Z = 1052 ms | deriva pared-monotonico=-232747.3 ms
+resumen 2026-12-15T00:04:35.216Z muestras=836219 retrocesos=275 mayor=4463 ms deriva=-232747.5 ms
+RETROCESO 2026-12-15T00:04:43.033Z -> 2026-12-15T00:04:42.457Z = 576 ms | deriva pared-monotonico=-233328.4 ms
+RETROCESO 2026-12-15T00:04:42.603Z -> 2026-12-15T00:04:41.671Z = 932 ms | deriva pared-monotonico=-234265.5 ms
+RETROCESO 2026-12-15T00:05:11.526Z -> 2026-12-15T00:05:10.810Z = 716 ms | deriva pared-monotonico=-234986.7 ms
+RETROCESO 2026-12-15T00:05:11.011Z -> 2026-12-15T00:05:10.055Z = 956 ms | deriva pared-monotonico=-235947.9 ms
+resumen 2026-12-15T00:05:32.016Z muestras=847671 retrocesos=279 mayor=4463 ms deriva=-235948.0 ms
+RETROCESO 2026-12-15T00:05:39.847Z -> 2026-12-15T00:05:39.160Z = 687 ms | deriva pared-monotonico=-236639.8 ms
+RETROCESO 2026-12-15T00:05:39.311Z -> 2026-12-15T00:05:38.378Z = 933 ms | deriva pared-monotonico=-237578.6 ms
+RETROCESO 2026-12-15T00:06:08.220Z -> 2026-12-15T00:06:07.515Z = 705 ms | deriva pared-monotonico=-238289.1 ms
+RETROCESO 2026-12-15T00:06:07.683Z -> 2026-12-15T00:06:06.738Z = 945 ms | deriva pared-monotonico=-239239.6 ms
+resumen 2026-12-15T00:06:28.725Z muestras=859124 retrocesos=283 mayor=4463 ms deriva=-239239.9 ms
+RETROCESO 2026-12-15T00:06:36.565Z -> 2026-12-15T00:06:35.874Z = 691 ms | deriva pared-monotonico=-239935.9 ms
+RETROCESO 2026-12-15T00:06:36.021Z -> 2026-12-15T00:06:35.089Z = 932 ms | deriva pared-monotonico=-240873.6 ms
+RETROCESO 2026-12-15T00:07:04.936Z -> 2026-12-15T00:07:04.219Z = 717 ms | deriva pared-monotonico=-241595.8 ms
+RETROCESO 2026-12-15T00:07:04.371Z -> 2026-12-15T00:07:03.436Z = 935 ms | deriva pared-monotonico=-242536.5 ms
+resumen 2026-12-15T00:07:25.430Z muestras=870575 retrocesos=287 mayor=4463 ms deriva=-242536.3 ms
+RETROCESO 2026-12-15T00:07:33.276Z -> 2026-12-15T00:07:32.566Z = 710 ms | deriva pared-monotonico=-243251.8 ms
+RETROCESO 2026-12-15T00:07:32.813Z -> 2026-12-15T00:07:31.828Z = 985 ms | deriva pared-monotonico=-244242.1 ms
+RETROCESO 2026-12-15T00:08:01.593Z -> 2026-12-15T00:08:00.922Z = 671 ms | deriva pared-monotonico=-244918.9 ms
+resumen 2026-12-15T00:08:23.048Z muestras=882027 retrocesos=290 mayor=4463 ms deriva=-244919.0 ms
+RETROCESO 2026-12-15T00:08:30.917Z -> 2026-12-15T00:08:29.456Z = 1461 ms | deriva pared-monotonico=-246384.9 ms
+RETROCESO 2026-12-15T00:08:29.839Z -> 2026-12-15T00:08:28.786Z = 1053 ms | deriva pared-monotonico=-247442.7 ms
+RETROCESO 2026-12-15T00:08:58.398Z -> 2026-12-15T00:08:57.825Z = 573 ms | deriva pared-monotonico=-248020.8 ms
+RETROCESO 2026-12-15T00:08:57.981Z -> 2026-12-15T00:08:57.051Z = 930 ms | deriva pared-monotonico=-248955.4 ms
+resumen 2026-12-15T00:09:19.012Z muestras=893493 retrocesos=294 mayor=4463 ms deriva=-248955.4 ms
+RETROCESO 2026-12-15T00:09:26.885Z -> 2026-12-15T00:09:26.195Z = 690 ms | deriva pared-monotonico=-249649.2 ms
+RETROCESO 2026-12-15T00:09:26.499Z -> 2026-12-15T00:09:25.484Z = 1015 ms | deriva pared-monotonico=-250669.1 ms
+RETROCESO 2026-12-15T00:09:55.174Z -> 2026-12-15T00:09:54.568Z = 606 ms | deriva pared-monotonico=-251280.0 ms
+RETROCESO 2026-12-15T00:10:10.040Z -> 2026-12-15T00:10:08.197Z = 1843 ms | deriva pared-monotonico=-253128.6 ms
+resumen 2026-12-15T00:10:14.839Z muestras=904949 retrocesos=298 mayor=4463 ms deriva=-253128.7 ms
+RETROCESO 2026-12-15T00:10:23.136Z -> 2026-12-15T00:10:22.196Z = 940 ms | deriva pared-monotonico=-253830.1 ms
+RETROCESO 2026-12-15T00:10:52.017Z -> 2026-12-15T00:10:51.327Z = 690 ms | deriva pared-monotonico=-254525.3 ms
+RETROCESO 2026-12-15T00:10:51.652Z -> 2026-12-15T00:10:50.626Z = 1026 ms | deriva pared-monotonico=-255556.6 ms
+resumen 2026-12-15T00:11:12.411Z muestras=916396 retrocesos=301 mayor=4463 ms deriva=-255556.5 ms
+RETROCESO 2026-12-15T00:11:20.291Z -> 2026-12-15T00:11:19.706Z = 585 ms | deriva pared-monotonico=-256147.1 ms
+RETROCESO 2026-12-15T00:11:19.852Z -> 2026-12-15T00:11:18.915Z = 937 ms | deriva pared-monotonico=-257089.5 ms
+RETROCESO 2026-12-15T00:11:48.764Z -> 2026-12-15T00:11:48.071Z = 693 ms | deriva pared-monotonico=-257787.0 ms
+RETROCESO 2026-12-15T00:11:48.248Z -> 2026-12-15T00:11:47.295Z = 953 ms | deriva pared-monotonico=-258745.4 ms
+resumen 2026-12-15T00:12:09.222Z muestras=927855 retrocesos=305 mayor=4463 ms deriva=-258745.9 ms
+RETROCESO 2026-12-15T00:12:17.157Z -> 2026-12-15T00:12:16.494Z = 663 ms | deriva pared-monotonico=-259414.0 ms
+RETROCESO 2026-12-15T00:12:46.493Z -> 2026-12-15T00:12:45.216Z = 1277 ms | deriva pared-monotonico=-260695.9 ms
+RETROCESO 2026-12-15T00:12:45.393Z -> 2026-12-15T00:12:44.456Z = 937 ms | deriva pared-monotonico=-261638.3 ms
+resumen 2026-12-15T00:13:06.331Z muestras=939301 retrocesos=308 mayor=4463 ms deriva=-261638.1 ms
+RETROCESO 2026-12-15T00:13:14.271Z -> 2026-12-15T00:13:13.687Z = 584 ms | deriva pared-monotonico=-262227.8 ms
+RETROCESO 2026-12-15T00:13:14.068Z -> 2026-12-15T00:13:13.011Z = 1057 ms | deriva pared-monotonico=-263289.7 ms
+RETROCESO 2026-12-15T00:13:42.624Z -> 2026-12-15T00:13:42.139Z = 485 ms | deriva pared-monotonico=-263780.8 ms
+RETROCESO 2026-12-15T00:13:42.564Z -> 2026-12-15T00:13:41.512Z = 1052 ms | deriva pared-monotonico=-264838.3 ms
+resumen 2026-12-15T00:14:03.132Z muestras=950702 retrocesos=312 mayor=4463 ms deriva=-264837.7 ms
+RETROCESO 2026-12-15T00:14:11.080Z -> 2026-12-15T00:14:10.512Z = 568 ms | deriva pared-monotonico=-265410.1 ms
+RETROCESO 2026-12-15T00:14:25.882Z -> 2026-12-15T00:14:24.152Z = 1730 ms | deriva pared-monotonico=-267145.5 ms
+RETROCESO 2026-12-15T00:14:54.581Z -> 2026-12-15T00:14:52.739Z = 1842 ms | deriva pared-monotonico=-268747.4 ms
+resumen 2026-12-15T00:14:59.222Z muestras=962113 retrocesos=315 mayor=4463 ms deriva=-268747.6 ms
+RETROCESO 2026-12-15T00:15:22.851Z -> 2026-12-15T00:15:21.044Z = 1807 ms | deriva pared-monotonico=-270362.6 ms
+RETROCESO 2026-12-15T00:15:35.982Z -> 2026-12-15T00:15:35.042Z = 940 ms | deriva pared-monotonico=-271054.0 ms
+resumen 2026-12-15T00:15:56.915Z muestras=973523 retrocesos=317 mayor=4463 ms deriva=-271054.4 ms
+RETROCESO 2026-12-15T00:16:04.877Z -> 2026-12-15T00:16:04.141Z = 736 ms | deriva pared-monotonico=-271795.6 ms
+RETROCESO 2026-12-15T00:16:04.282Z -> 2026-12-15T00:16:03.341Z = 941 ms | deriva pared-monotonico=-272742.0 ms
+RETROCESO 2026-12-15T00:16:33.195Z -> 2026-12-15T00:16:32.556Z = 639 ms | deriva pared-monotonico=-273386.8 ms
+RETROCESO 2026-12-15T00:16:48.278Z -> 2026-12-15T00:16:46.469Z = 1809 ms | deriva pared-monotonico=-275200.9 ms
+resumen 2026-12-15T00:16:52.769Z muestras=984942 retrocesos=321 mayor=4463 ms deriva=-275200.4 ms
+RETROCESO 2026-12-15T00:17:01.137Z -> 2026-12-15T00:17:00.194Z = 943 ms | deriva pared-monotonico=-275906.8 ms
+RETROCESO 2026-12-15T00:17:30.053Z -> 2026-12-15T00:17:29.379Z = 674 ms | deriva pared-monotonico=-276586.1 ms
+resumen 2026-12-15T00:17:51.383Z muestras=996364 retrocesos=323 mayor=4463 ms deriva=-276586.5 ms
+RETROCESO 2026-12-15T00:17:59.372Z -> 2026-12-15T00:17:58.012Z = 1360 ms | deriva pared-monotonico=-277950.7 ms
+RETROCESO 2026-12-15T00:18:08.523Z -> 2026-12-15T00:18:07.208Z = 1315 ms | deriva pared-monotonico=-279271.7 ms
+RETROCESO 2026-12-15T00:18:26.697Z -> 2026-12-15T00:18:26.696Z = 1 ms | deriva pared-monotonico=-279278.4 ms
+RETROCESO 2026-12-15T00:18:27.153Z -> 2026-12-15T00:18:26.088Z = 1065 ms | deriva pared-monotonico=-280348.2 ms
+resumen 2026-12-15T00:18:47.621Z muestras=1007829 retrocesos=327 mayor=4463 ms deriva=-280348.0 ms
+RETROCESO 2026-12-15T00:18:55.628Z -> 2026-12-15T00:18:55.070Z = 558 ms | deriva pared-monotonico=-280911.5 ms
+RETROCESO 2026-12-15T00:19:10.784Z -> 2026-12-15T00:19:08.926Z = 1858 ms | deriva pared-monotonico=-282774.9 ms
+resumen 2026-12-15T00:19:45.597Z muestras=1019268 retrocesos=329 mayor=4463 ms deriva=-282372.8 ms
+RETROCESO 2026-12-15T00:19:53.607Z -> 2026-12-15T00:19:52.479Z = 1128 ms | deriva pared-monotonico=-283505.5 ms
+RETROCESO 2026-12-15T00:20:02.843Z -> 2026-12-15T00:20:02.225Z = 618 ms | deriva pared-monotonico=-284128.8 ms
+RETROCESO 2026-12-15T00:20:22.099Z -> 2026-12-15T00:20:21.147Z = 952 ms | deriva pared-monotonico=-285083.6 ms
+resumen 2026-12-15T00:20:42.885Z muestras=1030767 retrocesos=332 mayor=4463 ms deriva=-285084.2 ms
+RETROCESO 2026-12-15T00:20:50.902Z -> 2026-12-15T00:20:50.198Z = 704 ms | deriva pared-monotonico=-285793.1 ms
+RETROCESO 2026-12-15T00:20:50.765Z -> 2026-12-15T00:20:49.787Z = 978 ms | deriva pared-monotonico=-286776.2 ms
+RETROCESO 2026-12-15T00:21:19.234Z -> 2026-12-15T00:21:18.610Z = 624 ms | deriva pared-monotonico=-287404.7 ms
+RETROCESO 2026-12-15T00:21:18.832Z -> 2026-12-15T00:21:17.881Z = 951 ms | deriva pared-monotonico=-288361.3 ms
+resumen 2026-12-15T00:21:39.608Z muestras=1042203 retrocesos=336 mayor=4463 ms deriva=-288361.7 ms
+RETROCESO 2026-12-15T00:21:47.671Z -> 2026-12-15T00:21:46.926Z = 745 ms | deriva pared-monotonico=-289112.1 ms
+RETROCESO 2026-12-15T00:22:02.522Z -> 2026-12-15T00:22:00.751Z = 1771 ms | deriva pared-monotonico=-290889.1 ms
+RETROCESO 2026-12-15T00:22:31.393Z -> 2026-12-15T00:22:29.594Z = 1799 ms | deriva pared-monotonico=-292354.5 ms
+resumen 2026-12-15T00:22:35.615Z muestras=1053642 retrocesos=339 mayor=4463 ms deriva=-292354.3 ms
+RETROCESO 2026-12-15T00:22:45.672Z -> 2026-12-15T00:22:44.236Z = 1436 ms | deriva pared-monotonico=-293517.0 ms
+RETROCESO 2026-12-15T00:23:12.549Z -> 2026-12-15T00:23:12.393Z = 156 ms | deriva pared-monotonico=-293678.6 ms
+RETROCESO 2026-12-15T00:23:12.614Z -> 2026-12-15T00:23:11.656Z = 958 ms | deriva pared-monotonico=-294642.2 ms
+resumen 2026-12-15T00:23:33.328Z muestras=1065057 retrocesos=342 mayor=4463 ms deriva=-294642.2 ms
+RETROCESO 2026-12-15T00:23:41.428Z -> 2026-12-15T00:23:40.751Z = 677 ms | deriva pared-monotonico=-295325.2 ms
+RETROCESO 2026-12-15T00:23:41.217Z -> 2026-12-15T00:23:40.133Z = 1084 ms | deriva pared-monotonico=-296414.3 ms
+RETROCESO 2026-12-15T00:24:09.656Z -> 2026-12-15T00:24:09.141Z = 515 ms | deriva pared-monotonico=-296934.2 ms
+RETROCESO 2026-12-15T00:24:10.000Z -> 2026-12-15T00:24:08.829Z = 1171 ms | deriva pared-monotonico=-298110.6 ms
+resumen 2026-12-15T00:24:29.859Z muestras=1076472 retrocesos=346 mayor=4463 ms deriva=-298111.2 ms
+RETROCESO 2026-12-15T00:24:37.965Z -> 2026-12-15T00:24:37.522Z = 443 ms | deriva pared-monotonico=-298558.8 ms
+RETROCESO 2026-12-15T00:24:37.726Z -> 2026-12-15T00:24:36.773Z = 953 ms | deriva pared-monotonico=-299517.2 ms
+RETROCESO 2026-12-15T00:25:06.558Z -> 2026-12-15T00:25:05.895Z = 663 ms | deriva pared-monotonico=-300185.5 ms
+RETROCESO 2026-12-15T00:25:06.109Z -> 2026-12-15T00:25:05.159Z = 950 ms | deriva pared-monotonico=-301140.9 ms
+resumen 2026-12-15T00:25:26.830Z muestras=1087883 retrocesos=350 mayor=4463 ms deriva=-301140.8 ms
+RETROCESO 2026-12-15T00:25:34.940Z -> 2026-12-15T00:25:34.278Z = 662 ms | deriva pared-monotonico=-301807.7 ms
+RETROCESO 2026-12-15T00:25:34.810Z -> 2026-12-15T00:25:33.713Z = 1097 ms | deriva pared-monotonico=-302910.0 ms
+RETROCESO 2026-12-15T00:26:03.174Z -> 2026-12-15T00:26:02.668Z = 506 ms | deriva pared-monotonico=-303420.7 ms
+RETROCESO 2026-12-15T00:26:03.283Z -> 2026-12-15T00:26:02.270Z = 1013 ms | deriva pared-monotonico=-304438.3 ms
+resumen 2026-12-15T00:26:23.533Z muestras=1099290 retrocesos=354 mayor=4463 ms deriva=-304438.0 ms
+RETROCESO 2026-12-15T00:26:31.648Z -> 2026-12-15T00:26:31.041Z = 607 ms | deriva pared-monotonico=-305050.0 ms
+RETROCESO 2026-12-15T00:26:31.777Z -> 2026-12-15T00:26:30.803Z = 974 ms | deriva pared-monotonico=-306030.1 ms
+RETROCESO 2026-12-15T00:27:00.060Z -> 2026-12-15T00:26:59.418Z = 642 ms | deriva pared-monotonico=-306677.5 ms
+RETROCESO 2026-12-15T00:26:59.623Z -> 2026-12-15T00:26:58.673Z = 950 ms | deriva pared-monotonico=-307632.6 ms
+resumen 2026-12-15T00:27:20.339Z muestras=1110691 retrocesos=358 mayor=4463 ms deriva=-307632.6 ms
+RETROCESO 2026-12-15T00:27:28.461Z -> 2026-12-15T00:27:27.790Z = 671 ms | deriva pared-monotonico=-308308.9 ms
+RETROCESO 2026-12-15T00:27:28.009Z -> 2026-12-15T00:27:27.045Z = 964 ms | deriva pared-monotonico=-309278.3 ms
+RETROCESO 2026-12-15T00:27:56.821Z -> 2026-12-15T00:27:56.145Z = 676 ms | deriva pared-monotonico=-309959.7 ms
+RETROCESO 2026-12-15T00:28:11.699Z -> 2026-12-15T00:28:09.808Z = 1891 ms | deriva pared-monotonico=-311855.7 ms
+resumen 2026-12-15T00:28:16.116Z muestras=1122084 retrocesos=362 mayor=4463 ms deriva=-311855.5 ms
+RETROCESO 2026-12-15T00:28:24.997Z -> 2026-12-15T00:28:23.923Z = 1074 ms | deriva pared-monotonico=-312634.0 ms
+RETROCESO 2026-12-15T00:28:53.473Z -> 2026-12-15T00:28:52.912Z = 561 ms | deriva pared-monotonico=-313200.5 ms
+RETROCESO 2026-12-15T00:28:53.485Z -> 2026-12-15T00:28:52.358Z = 1127 ms | deriva pared-monotonico=-314332.7 ms
+resumen 2026-12-15T00:29:13.639Z muestras=1133466 retrocesos=365 mayor=4463 ms deriva=-314332.6 ms
+RETROCESO 2026-12-15T00:29:21.782Z -> 2026-12-15T00:29:21.259Z = 523 ms | deriva pared-monotonico=-314861.8 ms
+RETROCESO 2026-12-15T00:29:51.257Z -> 2026-12-15T00:29:49.783Z = 1474 ms | deriva pared-monotonico=-316340.9 ms
+resumen 2026-12-15T00:30:11.631Z muestras=1144908 retrocesos=367 mayor=4463 ms deriva=-316340.5 ms
+RETROCESO 2026-12-15T00:30:19.786Z -> 2026-12-15T00:30:18.678Z = 1108 ms | deriva pared-monotonico=-317452.4 ms
+RETROCESO 2026-12-15T00:30:48.675Z -> 2026-12-15T00:30:47.755Z = 920 ms | deriva pared-monotonico=-318377.9 ms
+resumen 2026-12-15T00:31:09.594Z muestras=1156453 retrocesos=369 mayor=4463 ms deriva=-318377.9 ms
+RETROCESO 2026-12-15T00:31:17.754Z -> 2026-12-15T00:31:16.972Z = 782 ms | deriva pared-monotonico=-319165.1 ms
+RETROCESO 2026-12-15T00:31:46.967Z -> 2026-12-15T00:31:46.072Z = 895 ms | deriva pared-monotonico=-320065.2 ms
+resumen 2026-12-15T00:32:07.908Z muestras=1168022 retrocesos=371 mayor=4463 ms deriva=-320065.0 ms
+RETROCESO 2026-12-15T00:32:16.069Z -> 2026-12-15T00:32:15.304Z = 765 ms | deriva pared-monotonico=-320835.7 ms
+RETROCESO 2026-12-15T00:32:45.302Z -> 2026-12-15T00:32:44.519Z = 783 ms | deriva pared-monotonico=-321623.8 ms
+resumen 2026-12-15T00:33:06.350Z muestras=1179609 retrocesos=373 mayor=4463 ms deriva=-321623.3 ms
+RETROCESO 2026-12-15T00:33:14.519Z -> 2026-12-15T00:33:13.747Z = 772 ms | deriva pared-monotonico=-322400.0 ms
+RETROCESO 2026-12-15T00:33:43.745Z -> 2026-12-15T00:33:43.110Z = 635 ms | deriva pared-monotonico=-323040.5 ms
+resumen 2026-12-15T00:34:04.934Z muestras=1191189 retrocesos=375 mayor=4463 ms deriva=-323039.8 ms
+RETROCESO 2026-12-15T00:34:13.185Z -> 2026-12-15T00:34:12.314Z = 871 ms | deriva pared-monotonico=-323918.6 ms
+RETROCESO 2026-12-15T00:34:13.604Z -> 2026-12-15T00:34:12.644Z = 960 ms | deriva pared-monotonico=-324884.0 ms
+RETROCESO 2026-12-15T00:34:41.346Z -> 2026-12-15T00:34:41.175Z = 171 ms | deriva pared-monotonico=-325059.4 ms
+RETROCESO 2026-12-15T00:34:41.400Z -> 2026-12-15T00:34:40.449Z = 951 ms | deriva pared-monotonico=-326015.6 ms
+resumen 2026-12-15T00:35:01.957Z muestras=1202667 retrocesos=379 mayor=4463 ms deriva=-326016.1 ms
+RETROCESO 2026-12-15T00:35:10.215Z -> 2026-12-15T00:35:09.417Z = 798 ms | deriva pared-monotonico=-326818.5 ms
+RETROCESO 2026-12-15T00:35:09.936Z -> 2026-12-15T00:35:08.877Z = 1059 ms | deriva pared-monotonico=-327882.7 ms
+RETROCESO 2026-12-15T00:35:38.352Z -> 2026-12-15T00:35:37.914Z = 438 ms | deriva pared-monotonico=-328325.5 ms
+RETROCESO 2026-12-15T00:35:38.167Z -> 2026-12-15T00:35:37.218Z = 949 ms | deriva pared-monotonico=-329279.5 ms
+resumen 2026-12-15T00:35:58.694Z muestras=1214078 retrocesos=383 mayor=4463 ms deriva=-329279.3 ms
+RETROCESO 2026-12-15T00:36:06.958Z -> 2026-12-15T00:36:06.358Z = 600 ms | deriva pared-monotonico=-329884.8 ms
+RETROCESO 2026-12-15T00:36:06.828Z -> 2026-12-15T00:36:05.736Z = 1092 ms | deriva pared-monotonico=-330982.8 ms
+RETROCESO 2026-12-15T00:36:35.255Z -> 2026-12-15T00:36:34.680Z = 575 ms | deriva pared-monotonico=-331563.3 ms
+RETROCESO 2026-12-15T00:36:35.157Z -> 2026-12-15T00:36:34.059Z = 1098 ms | deriva pared-monotonico=-332666.4 ms
+resumen 2026-12-15T00:36:55.307Z muestras=1225474 retrocesos=387 mayor=4463 ms deriva=-332666.5 ms
+RETROCESO 2026-12-15T00:37:03.574Z -> 2026-12-15T00:37:03.065Z = 509 ms | deriva pared-monotonico=-333180.6 ms
+RETROCESO 2026-12-15T00:37:03.641Z -> 2026-12-15T00:37:02.491Z = 1150 ms | deriva pared-monotonico=-334336.1 ms
+RETROCESO 2026-12-15T00:37:31.908Z -> 2026-12-15T00:37:31.348Z = 560 ms | deriva pared-monotonico=-334900.6 ms
+resumen 2026-12-15T00:37:53.072Z muestras=1236871 retrocesos=390 mayor=4463 ms deriva=-334901.0 ms
+RETROCESO 2026-12-15T00:38:01.349Z -> 2026-12-15T00:38:00.085Z = 1264 ms | deriva pared-monotonico=-336170.3 ms
+RETROCESO 2026-12-15T00:38:00.537Z -> 2026-12-15T00:37:59.667Z = 870 ms | deriva pared-monotonico=-337045.3 ms
+RETROCESO 2026-12-15T00:38:29.207Z -> 2026-12-15T00:38:28.442Z = 765 ms | deriva pared-monotonico=-337815.9 ms
+RETROCESO 2026-12-15T00:38:28.657Z -> 2026-12-15T00:38:27.685Z = 972 ms | deriva pared-monotonico=-338793.1 ms
+resumen 2026-12-15T00:38:49.181Z muestras=1248308 retrocesos=394 mayor=4463 ms deriva=-338792.8 ms
+RETROCESO 2026-12-15T00:38:57.459Z -> 2026-12-15T00:38:56.911Z = 548 ms | deriva pared-monotonico=-339346.2 ms
+RETROCESO 2026-12-15T00:38:57.119Z -> 2026-12-15T00:38:56.155Z = 964 ms | deriva pared-monotonico=-340315.7 ms
+fin 2026-12-15T00:39:05.424Z (reloj del equipo)

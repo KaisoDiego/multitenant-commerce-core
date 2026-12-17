@@ -1,0 +1,30 @@
+== test-db-1 (ecf40f9 frente a f34510c)
+Antes:   34 archivos, 726 pruebas (726 aprobadas)
+Después: 34 archivos, 726 pruebas (726 aprobadas)
+Equivalentes: sin diferencias.
+== test-db-2 (ecf40f9 frente a f34510c)
+Antes:   34 archivos, 726 pruebas (726 aprobadas)
+Después: 34 archivos, 726 pruebas (725 aprobadas)
+3 diferencias:
+Archivo failed (después): apps/api/test/db/auth.test.ts
+Prueba failed (después): apps/api/test/db/auth.test.ts :: B5-13 no revela si un correo existe > misma respuesta con correo inexistente y con contraseña equivocada, también al frenar
+Estado distinto: apps/api/test/db/auth.test.ts :: B5-13 no revela si un correo existe > misma respuesta con correo inexistente y con contraseña equivocada, también al frenar (passed → failed)
+== test-db-3 (ecf40f9 frente a f34510c)
+Antes:   34 archivos, 726 pruebas (726 aprobadas)
+Después: 34 archivos, 726 pruebas (726 aprobadas)
+Equivalentes: sin diferencias.
+== test-audit (ecf40f9 frente a f34510c)
+Antes:   17 archivos, 182 pruebas (182 aprobadas)
+Después: 17 archivos, 182 pruebas (181 aprobadas)
+3 diferencias:
+Archivo failed (después): db/test/audit/p5b-clock.audit.test.ts
+Prueba failed (después): db/test/audit/p5b-clock.audit.test.ts :: reconciliación con un reloj que retrocede > retroceso simulado de 700 ms: la misma pendiente queda fuera de reconcile(0) hasta que el reloj la alcanza
+Estado distinto: db/test/audit/p5b-clock.audit.test.ts :: reconciliación con un reloj que retrocede > retroceso simulado de 700 ms: la misma pendiente queda fuera de reconcile(0) hasta que el reloj la alcanza (passed → failed)
+== unit (ecf40f9 frente a f34510c)
+Antes:   11 archivos, 117 pruebas (111 aprobadas)
+Después: 11 archivos, 117 pruebas (111 aprobadas)
+Equivalentes: sin diferencias.
+== defects
+Antes:   270/270 detectados (ecf40f9658a29465361d0351ca051477dce2cd0d)
+Después: 270/270 detectados (f34510c0955dc3600fe35db67f26664569007044)
+Equivalentes: sin diferencias.

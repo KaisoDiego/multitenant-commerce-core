@@ -1,0 +1,43 @@
+# pnpm check en copia limpia, node:26.15.0-alpine, sin el socket de Docker, 2026-12-13
+# Espejo de Alpine cambiado a dl-cdn.alpinelinux.org: cdn.alpinelinux.org no respondía (primer intento detenido)
+
+Linux 6.18.58.1-microsoft-standard-WSL2 x86_64
+v26.15.0
+# ce08f7a docs: authorize step 3 of the block 9 closing audit
+socket de Docker no montado
+Done in 2m 4.4s using pnpm v12.29.0
+$ pnpm lint && pnpm build && pnpm typecheck && pnpm test
+$ oxlint --type-aware --deny-warnings
+Found 0 warnings and 0 errors.
+Finished in 2.1s on 139 files with 172 rules using 8 threads.
+$ tsc -b tsconfig.build.json
+$ tsc -p tsconfig.json
+$ vitest run
+
+ RUN  v5.1.2 /w
+
+ ✓ packages/domain/test/permissions.test.ts (2 tests) 14ms
+ ✓ packages/db/test/types.test.ts (1 test) 12ms
+ ✓ packages/application/test/application.test.ts (5 tests) 85ms
+ ✓ tests/boundaries.test.ts (19 tests) 81ms
+ ✓ apps/worker/test/worker.test.ts (8 tests) 218ms
+ ✓ apps/api/test/config.test.ts (18 tests) 37ms
+ ✓ apps/platform/test/config.test.ts (15 tests) 21ms
+ ✓ apps/api/test/app.test.ts (15 tests) 313ms
+ ✓ tests/processes.test.ts (10 tests) 6141ms
+   ✓ procesos compilados (10)
+     ✓ api no arranca con configuración inválida ni muestra secretos 721ms
+     ✓ worker no arranca con configuración inválida ni muestra secretos 314ms
+     ✓ la API arranca sin base de datos: viva, pero no disponible 898ms
+     ✓ la plataforma solo escucha en el propio equipo, y no arranca con la credencial de la API 1286ms
+     ✓ api no arranca con las credenciales de la plataforma ni de soporte 569ms
+     ✓ el worker arranca sin base de datos y lo informa 303ms
+     ✓ api se cierra de forma ordenada con SIGTERM 731ms
+     ✓ platform se cierra de forma ordenada con SIGTERM 724ms
+     ✓ worker se cierra de forma ordenada con SIGTERM 317ms
+
+ Test Files  9 passed (9)
+      Tests  93 passed (93)
+   Start at  21:03:17
+   Duration  6.47s (tests 65%, import 24%, transform 10%, worker 1%)
+

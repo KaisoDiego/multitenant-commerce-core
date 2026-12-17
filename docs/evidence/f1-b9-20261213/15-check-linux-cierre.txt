@@ -1,0 +1,45 @@
+# pnpm check en copia limpia de 3993a60, node:26.15.0-alpine, sin el socket de Docker, 2026-12-13
+# Espejo de Alpine: dl-cdn.alpinelinux.org. «Start at» está en UTC dentro del contenedor.
+
+Linux 6.18.58.1-microsoft-standard-WSL2 x86_64
+v26.15.0
+# 3993a60 feat(db): allow an isolated disposable local database
+socket de Docker no montado
+Done in 2m 12.5s using pnpm v12.29.0
+$ pnpm lint && pnpm build && pnpm typecheck && pnpm test
+$ oxlint --type-aware --deny-warnings
+Found 0 warnings and 0 errors.
+Finished in 2.0s on 141 files with 172 rules using 8 threads.
+$ tsc -b tsconfig.build.json
+$ tsc -p tsconfig.json
+$ vitest run
+
+ RUN  v5.1.2 /w
+
+ ✓ packages/domain/test/permissions.test.ts (2 tests) 13ms
+ ✓ packages/db/test/types.test.ts (1 test) 10ms
+ ✓ packages/application/test/application.test.ts (5 tests) 81ms
+ ✓ tests/boundaries.test.ts (19 tests) 89ms
+ ✓ tests/local-target.test.ts (16 tests) 22ms
+ ✓ apps/worker/test/worker.test.ts (8 tests) 225ms
+ ✓ apps/api/test/config.test.ts (18 tests) 33ms
+ ✓ apps/platform/test/config.test.ts (15 tests) 22ms
+ ✓ apps/api/test/app.test.ts (15 tests) 285ms
+ ✓ tests/processes.test.ts (10 tests) 6079ms
+   ✓ procesos compilados (10)
+     ✓ api no arranca con configuración inválida ni muestra secretos 760ms
+     ✓ worker no arranca con configuración inválida ni muestra secretos 307ms
+     ✓ la API arranca sin base de datos: viva, pero no disponible 794ms
+     ✓ la plataforma solo escucha en el propio equipo, y no arranca con la credencial de la API 1269ms
+     ✓ api no arranca con las credenciales de la plataforma ni de soporte 556ms
+     ✓ el worker arranca sin base de datos y lo informa 305ms
+     ✓ api se cierra de forma ordenada con SIGTERM 722ms
+     ✓ platform se cierra de forma ordenada con SIGTERM 778ms
+     ✓ worker se cierra de forma ordenada con SIGTERM 313ms
+
+ Test Files  10 passed (10)
+      Tests  109 passed (109)
+   Start at  22:00:24
+   Duration  6.40s (tests 64%, import 24%, transform 11%, worker 1%)
+
+EXIT linux 0 19:00:31

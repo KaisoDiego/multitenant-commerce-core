@@ -1,0 +1,22 @@
+node v26.15.0 | pnpm 12.29.0 | Version 7.0.2 | oxlint Version: 1.97.0
+$ tsc --noEmit -p tsconfig.json
+PASA  4.1 tipos en modo estricto con Fastify, Zod, Kysely, pg-boss y Better Auth
+$ tsc -p tsconfig.build.json
+PASA  4.2 build
+{"node":"v26.15.0","valido":200,"invalido":400}
+PASA  4.2 el JavaScript generado arranca: 200 valido, 400 invalido
+vitest/5.1.2 win32-x64 node-v26.15.0
+PASA  4.3 ejecutor de pruebas (ver registro de la suite)
+$ oxlint --type-aware --deny-warnings src test
+PASA  4.4 lint con reglas de tipos sobre el codigo real
+$ tsc --noEmit -p tsconfig.json
+PASA  4.4 el error de lint no es un error de tipos
+$ oxlint --type-aware --deny-warnings src test
+src/zz-lint.ts:2:32: warning typescript(no-floating-promises): Promises must be awaited, add void operator to ignore. help: The promise must end with a call to .catch, or end with a call to .then with a rejection handler, or be explicitly marked as ignored with the `void` operator.
+[ELIFECYCLE] Command failed with exit code 1.
+PASA  4.4 detecta la promesa sin esperar
+PASA  4.4 con la regla basada en tipos
+$ tsc --noEmit -p tsconfig.json
+src/zz-tipos.ts(1,14): error TS2322: Type 'string' is not assignable to type 'number'.
+[ELIFECYCLE] Command failed with exit code 1.
+PASA  4.5 inversa: el error de tipos hace fallar la comprobacion

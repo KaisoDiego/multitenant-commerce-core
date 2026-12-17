@@ -1,0 +1,102 @@
+Archivos de docs/evidence escritos por pnpm test:audit (find -newer de una marca previa), en copias limpias. Guion: o9-verify.sh del scratchpad
+== tras el cierre (test:audit sin la variable): git status --porcelain --untracked-files=no en la copia
+(fin; vacío = árbol limpio)
+== test:audit sin la variable, otra vez: archivos de docs/evidence escritos
+exit=0       Tests  182 passed (182)
+(fin)
+== SAAS_AUDIT_EVIDENCE=1 pnpm test:audit (ecf40f9): archivos escritos
+exit=0       Tests  182 passed (182)
+docs/evidence/f1-audit-20261213/15-foraneas-intentos.txt
+docs/evidence/f1-audit-20261213/16-rutas-manipulacion.txt
+docs/evidence/f1-audit-20261213/17-plataforma-soporte-cuenta.txt
+docs/evidence/f1-audit-20261213/18-revocacion.txt
+docs/evidence/f1-audit-20261213/19-matriz-roles.txt
+docs/evidence/f1-audit-20261213/20-regla-limites.txt
+docs/evidence/f1-audit-20261213/21-sesiones.txt
+docs/evidence/f1-audit-20261213/22-auditoria-inventario.txt
+docs/evidence/f1-audit-20261213/23-corte-conexion-B4-08.txt
+docs/evidence/f1-audit-20261213/catalogo/access-guard-objetos.txt
+docs/evidence/f1-audit-20261213/catalogo/ajustes-rol.txt
+docs/evidence/f1-audit-20261213/catalogo/alcance-roles.txt
+docs/evidence/f1-audit-20261213/catalogo/base-acl.txt
+docs/evidence/f1-audit-20261213/catalogo/default-acl.txt
+docs/evidence/f1-audit-20261213/catalogo/duenos.txt
+docs/evidence/f1-audit-20261213/catalogo/esquemas.txt
+docs/evidence/f1-audit-20261213/catalogo/foraneas.txt
+docs/evidence/f1-audit-20261213/catalogo/funciones-access-diferencias.txt
+docs/evidence/f1-audit-20261213/catalogo/funciones-access.txt
+docs/evidence/f1-audit-20261213/catalogo/funciones-guard-diferencias.txt
+docs/evidence/f1-audit-20261213/catalogo/funciones-guard.txt
+docs/evidence/f1-audit-20261213/catalogo/funciones-sin-search-path.txt
+docs/evidence/f1-audit-20261213/catalogo/lista-cerrada-comparacion.txt
+docs/evidence/f1-audit-20261213/catalogo/membresias.txt
+docs/evidence/f1-audit-20261213/catalogo/politicas.txt
+docs/evidence/f1-audit-20261213/catalogo/privilegios-efectivos.txt
+docs/evidence/f1-audit-20261213/catalogo/public-concesiones.txt
+docs/evidence/f1-audit-20261213/catalogo/rls.txt
+docs/evidence/f1-audit-20261213/catalogo/roles.txt
+docs/evidence/f1-audit-20261213/catalogo/security-definer.txt
+docs/evidence/f1-audit-20261213/catalogo/tablas-sin-tenant.txt
+docs/evidence/f1-audit-20261214-p5/10-inventario-repeticiones.txt
+docs/evidence/f1-audit-20261214-p5/11-repeticion-19-funciones.txt
+docs/evidence/f1-audit-20261214-p5/12-accept-invitation.txt
+docs/evidence/f1-audit-20261214-p5/13-registros-plataforma.txt
+docs/evidence/f1-audit-20261214-p5b/20-accept-invitation-a05.txt
+docs/evidence/f1-audit-20261214-p5b/35-reconciliacion-reloj.txt
+docs/evidence/f1-audit-20261214-p5c/30-a08-reloj.txt
+(fin)
+== git status tras escribir la evidencia
+ M docs/evidence/f1-audit-20261213/15-foraneas-intentos.txt
+ M docs/evidence/f1-audit-20261213/16-rutas-manipulacion.txt
+ M docs/evidence/f1-audit-20261213/18-revocacion.txt
+ M docs/evidence/f1-audit-20261213/22-auditoria-inventario.txt
+ M docs/evidence/f1-audit-20261213/23-corte-conexion-B4-08.txt
+ M docs/evidence/f1-audit-20261213/catalogo/base-acl.txt
+ M docs/evidence/f1-audit-20261213/catalogo/foraneas.txt
+ M docs/evidence/f1-audit-20261213/catalogo/funciones-guard.txt
+ M docs/evidence/f1-audit-20261213/catalogo/privilegios-efectivos.txt
+ M docs/evidence/f1-audit-20261214-p5/12-accept-invitation.txt
+(fin)
+== pnpm test:audit con el código anterior (ba8aef0): archivos escritos
+exit=0       Tests  182 passed (182)
+docs/evidence/f1-audit-20261213/15-foraneas-intentos.txt
+docs/evidence/f1-audit-20261213/16-rutas-manipulacion.txt
+docs/evidence/f1-audit-20261213/17-plataforma-soporte-cuenta.txt
+docs/evidence/f1-audit-20261213/18-revocacion.txt
+docs/evidence/f1-audit-20261213/19-matriz-roles.txt
+docs/evidence/f1-audit-20261213/20-regla-limites.txt
+docs/evidence/f1-audit-20261213/21-sesiones.txt
+docs/evidence/f1-audit-20261213/22-auditoria-inventario.txt
+docs/evidence/f1-audit-20261213/23-corte-conexion-B4-08.txt
+docs/evidence/f1-audit-20261213/catalogo/access-guard-objetos.txt
+docs/evidence/f1-audit-20261213/catalogo/ajustes-rol.txt
+docs/evidence/f1-audit-20261213/catalogo/alcance-roles.txt
+docs/evidence/f1-audit-20261213/catalogo/base-acl.txt
+docs/evidence/f1-audit-20261213/catalogo/default-acl.txt
+docs/evidence/f1-audit-20261213/catalogo/duenos.txt
+docs/evidence/f1-audit-20261213/catalogo/esquemas.txt
+docs/evidence/f1-audit-20261213/catalogo/foraneas.txt
+docs/evidence/f1-audit-20261213/catalogo/funciones-access-diferencias.txt
+docs/evidence/f1-audit-20261213/catalogo/funciones-access.txt
+docs/evidence/f1-audit-20261213/catalogo/funciones-guard-diferencias.txt
+docs/evidence/f1-audit-20261213/catalogo/funciones-guard.txt
+docs/evidence/f1-audit-20261213/catalogo/funciones-sin-search-path.txt
+docs/evidence/f1-audit-20261213/catalogo/lista-cerrada-comparacion.txt
+docs/evidence/f1-audit-20261213/catalogo/membresias.txt
+docs/evidence/f1-audit-20261213/catalogo/politicas.txt
+docs/evidence/f1-audit-20261213/catalogo/privilegios-efectivos.txt
+docs/evidence/f1-audit-20261213/catalogo/public-concesiones.txt
+docs/evidence/f1-audit-20261213/catalogo/rls.txt
+docs/evidence/f1-audit-20261213/catalogo/roles.txt
+docs/evidence/f1-audit-20261213/catalogo/security-definer.txt
+docs/evidence/f1-audit-20261213/catalogo/tablas-sin-tenant.txt
+docs/evidence/f1-audit-20261214-p5/10-inventario-repeticiones.txt
+docs/evidence/f1-audit-20261214-p5/11-repeticion-19-funciones.txt
+docs/evidence/f1-audit-20261214-p5/12-accept-invitation.txt
+docs/evidence/f1-audit-20261214-p5/13-registros-plataforma.txt
+docs/evidence/f1-audit-20261214-p5b/20-accept-invitation-a05.txt
+docs/evidence/f1-audit-20261214-p5b/35-reconciliacion-reloj.txt
+docs/evidence/f1-audit-20261214-p5c/30-a08-reloj.txt
+(fin)
+== diferencia entre las listas (vacía = mismos archivos)
+(fin, diff exit=0)

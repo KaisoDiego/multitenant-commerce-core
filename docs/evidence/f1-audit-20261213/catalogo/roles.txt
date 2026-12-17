@@ -1,0 +1,12 @@
+# roles
+# select rolname, rolsuper, rolinherit, rolcreaterole, rolcreatedb, rolcanlogin, rolreplication, rolbypassrls, rolconnlimit, rolvaliduntil is not null as caduca from pg_roles where rolname !~ '^pg_' order by 1
+postgres | true | true | true | true | true | true | true | -1 | false
+saas_app | false | true | false | false | true | false | false | -1 | false
+saas_auth | false | true | false | false | true | false | false | -1 | false
+saas_guard | false | true | false | false | false | false | false | -1 | false
+saas_migrator | false | true | false | false | true | false | false | -1 | false
+saas_owner | false | true | false | false | false | false | false | -1 | false
+saas_platform | false | true | false | false | true | false | false | -1 | false
+saas_resolver | false | true | false | false | false | false | false | -1 | false
+saas_support | false | true | false | false | true | false | false | -1 | false
+saas_worker | false | true | false | false | true | false | false | -1 | false

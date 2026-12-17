@@ -1,0 +1,19 @@
+# tablas-sin-tenant
+# select n.nspname, c.relname, (select string_agg(a.attname, ',' order by a.attnum) from pg_attribute a where a.attrelid = c.oid and a.attnum > 0 and not a.attisdropped) columnas from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname = any($1) and c.relkind in ('r','p') and not exists (select from pg_attribute a where a.attrelid = c.oid and a.attname = 'tenant_id' and not a.attisdropped) order by 1, 2
+app | account_operations | id,action,user_id,actor_id,origin,status,replaces,invitation_id,request_id,reason,created_at,finished_at
+app | audit_checkpoints | number,content,sha256,status,created_at,confirmed_at
+app | currencies | code,minor_units
+app | platform_admins | user_id,status,created_at,updated_at
+app | tenants | id,name,slug,status,is_public,timezone,currency,created_at,updated_at,version
+app | user_states | user_id,status,updated_at
+auth | accounts | id,user_id,account_id,provider_id,password,access_token,refresh_token,id_token,access_token_expires_at,refresh_token_expires_at,scope,created_at,updated_at
+auth | login_attempts | key,failures,blocked_until,updated_at
+auth | operation_results | operation_id,outcome,created_at
+auth | rate_limits | id,key,count,last_request
+auth | sessions | id,user_id,token,second_factor,ip_address,user_agent,expires_at,created_at,updated_at,confirmed_at,surface
+auth | two_factors | id,user_id,secret,backup_codes,verified,failed_verification_count,locked_until
+auth | users | id,name,email,email_verified,image,two_factor_enabled,created_at,updated_at,status
+auth | verifications | id,identifier,value,expires_at,created_at,updated_at
+public | kysely_migration | name,timestamp
+public | kysely_migration_lock | id,is_locked
+public | migration_checksum | name,sha256,applied_at

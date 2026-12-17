@@ -1,0 +1,45 @@
+# Recorrido con los procesos compilados y personas inventadas, 2026-12-12
+# Base local de 6A actualizada antes con pnpm db:local up; pnpm db:check: sin problemas
+
+la plataforma con la credencial de la API no arranca: true
+api: health/ready                                                  200
+platform: health/ready                                             200
+equipo: entrar en la plataforma                                    200
+equipo: segundo factor                                             204
+equipo, sin ser administrador: lista de comercios                  403 permission_denied
+comando: nombrar administrador (salida)                            0
+equipo: lista de comercios                                         200
+equipo: crear cuenta sin confirmar la identidad                    403 identity_confirmation_required
+equipo: confirmar la identidad                                     204
+equipo: crear la cuenta de la dueña                                201
+equipo: crear el comercio con su dueña                             201
+equipo: crearlo otra vez                                           409 slug_in_use
+equipo: ver miembros por la API                                    404 not_found
+dueña: entrar en el panel                                          200
+dueña: confirmar la identidad                                      204
+dueña: usar su sesión en la plataforma                             401 not_authenticated
+equipo: pedir soporte                                              201
+equipo: leer sin aprobación                                        409 transition_not_allowed
+dueña: ver solicitudes                                             200
+dueña: aprobar                                                     204
+equipo: leer miembros                                              200
+  miembros leídos: 1 | con correo: false
+equipo: leer integraciones, no autorizadas                         403 permission_denied
+dueña: revocar                                                     204
+equipo: leer tras la revocación                                    409 transition_not_allowed
+equipo: suspender el comercio                                      204
+dueña, con la sesión abierta: ver su comercio                      404 not_found
+equipo: reactivarlo                                                204
+dueña: ver su comercio                                             200
+auditoría del comercio: chain.created, tenant.created, support.requested, support.decided, support.opened, support.closed, support.grant_closed, tenant.suspended, tenant.reactivated
+equipo: suspender a la dueña                                       200
+dueña suspendida: su sesión                                        401 not_authenticated
+equipo: reactivarla                                                200
+dueña reactivada: la sesión anterior                               401 not_authenticated
+comando: retirar administrador (salida)                            0
+equipo, retirado, con la sesión abierta                            403 permission_denied
+registros sin secretos ni correos: true | líneas: 90 | valores buscados: 32
+auditoría sin secretos ni correos: true
+audit check: salida 0, ok
+audit checkpoint: salida 0, confirmed
+audit verify: salida 0, ok

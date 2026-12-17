@@ -1,0 +1,7 @@
+# Texto del proyecto: siempre LF, sin depender de core.autocrlf.
+* text=auto eol=lf
+
+# Fuentes normativas y prompts originales: Git no convierte ni un byte.
+# Los ENT usan CRLF y sus SHA-256 están en docs/architecture/SOURCE_CHECKSUMS.md.
+docs/architecture/source/** -text
+prompts/** -text

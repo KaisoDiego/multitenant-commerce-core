@@ -1,0 +1,115 @@
+# privilegios-efectivos
+# with r as (select oid, rolname from pg_roles where rolname = any($2)), t as (select c.oid, c.relkind, format('%s.%s', n.nspname, c.relname) nombre from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname = any($1) and c.relkind in ('r','p','v','m','f')) select * from ( select r.rolname, 'base' tipo, current_database()::text objeto, p priv from r, unnest(array['CONNECT','CREATE','TEMPORARY']) p where has_database_privilege(r.oid, current_database(), p) union all select r.rolname, 'esquema', n.nspname::text, p from r, pg_namespace n, unnest(array['USAGE','CREATE']) p where n.nspname = any($1) and has_schema_privilege(r.oid, n.oid, p) union all select r.rolname, 'tabla', t.nombre, p from r, t, unnest(array['SELECT','INSERT','UPDATE','DELETE','TRUNCATE','REFERENCES','TRIGGER','MAINTAIN']) p where has_table_privilege(r.oid, t.oid, p) union all select r.rolname, 'columnas', t.nombre, p || ' (' || string_agg(a.attname, ',' order by a.attnum) || ')' from r, t, pg_attribute a, unnest(array['SELECT','INSERT','UPDATE','REFERENCES']) p where a.attrelid = t.oid and a.attnum > 0 and not a.attisdropped and has_column_privilege(r.oid, t.oid, a.attnum, p) and not has_table_privilege(r.oid, t.oid, p) group by r.rolname, t.nombre, p union all select r.rolname, 'secuencia', format('%s.%s', n.nspname, c.relname), p from r, pg_class c join pg_namespace n on n.oid = c.relnamespace, unnest(array['USAGE','SELECT','UPDATE']) p where n.nspname = any($1) and c.relkind = 'S' and has_sequence_privilege(r.oid, c.oid, p) union all select r.rolname, 'función', f.oid::regprocedure::text, 'EXECUTE' from r, pg_proc f join pg_namespace n on n.oid = f.pronamespace where n.nspname = any($1) and has_function_privilege(r.oid, f.oid, 'EXECUTE') ) z order by 1, 2, 3, 4
+saas_app | base | t_ac8097d0df484336a3410ed14b112354 | CONNECT
+saas_app | columnas | app.audit_logs | SELECT (number,id,tenant_id,occurred_at,actor_type,actor_id,action,object_type,object_id,result,operation_id,request_id,reason,context)
+saas_app | columnas | app.integrations | SELECT (tenant_id,id,provider,external_id,status,created_at,updated_at)
+saas_app | columnas | app.invitations | SELECT (tenant_id,id,email,role,status,invited_by,accepted_by,expires_at,created_at)
+saas_app | columnas | app.support_grants | SELECT (tenant_id,id,requested_by,reason,scopes,duration_minutes,status,created_at,request_expires_at,decided_by,decided_at,expires_at,closed_at)
+saas_app | esquema | access | USAGE
+saas_app | esquema | app | USAGE
+saas_app | esquema | guard | USAGE
+saas_app | función | access.enter_as_member(uuid,uuid) | EXECUTE
+saas_app | función | access.enter_by_integration(text,text) | EXECUTE
+saas_app | función | access.enter_by_slug(text) | EXECUTE
+saas_app | función | access.memberships_of_user(uuid) | EXECUTE
+saas_app | función | app.current_tenant() | EXECUTE
+saas_app | función | guard.accept_invitation(text,uuid,text,uuid,uuid) | EXECUTE
+saas_app | función | guard.adjust_inventory(uuid,uuid,text,numeric,text,integer,text,uuid,uuid) | EXECUTE
+saas_app | función | guard.begin_account_operation(uuid,text,uuid,uuid,text,uuid) | EXECUTE
+saas_app | función | guard.begin_invited_account(text,text,uuid,uuid,uuid) | EXECUTE
+saas_app | función | guard.change_member(uuid,uuid,text,text,integer,uuid,uuid) | EXECUTE
+saas_app | función | guard.close_support_grant(uuid,uuid,uuid,uuid) | EXECUTE
+saas_app | función | guard.create_category(uuid,text,text,integer,uuid,uuid) | EXECUTE
+saas_app | función | guard.create_invitation(uuid,text,text,bytea,uuid,uuid) | EXECUTE
+saas_app | función | guard.create_product(uuid,uuid,text,text,text,text,integer,numeric,numeric,text,uuid,uuid) | EXECUTE
+saas_app | función | guard.create_variant(uuid,uuid,text,text,integer,numeric,numeric,text,uuid,uuid) | EXECUTE
+saas_app | función | guard.decide_support(uuid,uuid,text,uuid,uuid) | EXECUTE
+saas_app | función | guard.finish_account_operation(uuid,text) | EXECUTE
+saas_app | función | guard.pending_account_operations(integer) | EXECUTE
+saas_app | función | guard.preview_invitation(text) | EXECUTE
+saas_app | función | guard.record_denial(uuid,uuid,text,uuid) | EXECUTE
+saas_app | función | guard.revoke_invitation(uuid,uuid,uuid,uuid) | EXECUTE
+saas_app | función | guard.set_category_state(uuid,uuid,text,integer,uuid,uuid) | EXECUTE
+saas_app | función | guard.set_inventory_availability(uuid,uuid,boolean,integer,uuid,uuid) | EXECUTE
+saas_app | función | guard.set_inventory_tracking(uuid,uuid,text,numeric,boolean,integer,uuid,uuid) | EXECUTE
+saas_app | función | guard.set_product_publication(uuid,uuid,boolean,integer,uuid,uuid) | EXECUTE
+saas_app | función | guard.set_product_state(uuid,uuid,text,integer,uuid,uuid) | EXECUTE
+saas_app | función | guard.set_tenant_visibility(uuid,boolean,integer,uuid,uuid) | EXECUTE
+saas_app | función | guard.set_variant_state(uuid,uuid,uuid,text,integer,uuid,uuid) | EXECUTE
+saas_app | función | guard.update_category(uuid,uuid,text,text,integer,integer,uuid,uuid) | EXECUTE
+saas_app | función | guard.update_product(uuid,uuid,text,uuid,text,text,text,integer,numeric,numeric,text,integer,uuid,uuid) | EXECUTE
+saas_app | función | guard.update_tenant(uuid,text,text,integer,uuid,uuid) | EXECUTE
+saas_app | función | guard.update_variant(uuid,uuid,uuid,text,text,integer,numeric,numeric,text,integer,uuid,uuid) | EXECUTE
+saas_app | tabla | app.catalog_skus | SELECT
+saas_app | tabla | app.categories | SELECT
+saas_app | tabla | app.inventory | SELECT
+saas_app | tabla | app.inventory_availability_changes | SELECT
+saas_app | tabla | app.inventory_movements | SELECT
+saas_app | tabla | app.memberships | SELECT
+saas_app | tabla | app.product_variants | SELECT
+saas_app | tabla | app.products | SELECT
+saas_app | tabla | app.tenants | SELECT
+saas_auth | base | t_ac8097d0df484336a3410ed14b112354 | CONNECT
+saas_auth | esquema | auth | USAGE
+saas_auth | tabla | auth.accounts | DELETE
+saas_auth | tabla | auth.accounts | INSERT
+saas_auth | tabla | auth.accounts | SELECT
+saas_auth | tabla | auth.accounts | UPDATE
+saas_auth | tabla | auth.login_attempts | DELETE
+saas_auth | tabla | auth.login_attempts | INSERT
+saas_auth | tabla | auth.login_attempts | SELECT
+saas_auth | tabla | auth.login_attempts | UPDATE
+saas_auth | tabla | auth.operation_results | INSERT
+saas_auth | tabla | auth.operation_results | SELECT
+saas_auth | tabla | auth.rate_limits | DELETE
+saas_auth | tabla | auth.rate_limits | INSERT
+saas_auth | tabla | auth.rate_limits | SELECT
+saas_auth | tabla | auth.rate_limits | UPDATE
+saas_auth | tabla | auth.sessions | DELETE
+saas_auth | tabla | auth.sessions | INSERT
+saas_auth | tabla | auth.sessions | SELECT
+saas_auth | tabla | auth.sessions | UPDATE
+saas_auth | tabla | auth.two_factors | DELETE
+saas_auth | tabla | auth.two_factors | INSERT
+saas_auth | tabla | auth.two_factors | SELECT
+saas_auth | tabla | auth.two_factors | UPDATE
+saas_auth | tabla | auth.users | DELETE
+saas_auth | tabla | auth.users | INSERT
+saas_auth | tabla | auth.users | SELECT
+saas_auth | tabla | auth.users | UPDATE
+saas_auth | tabla | auth.verifications | DELETE
+saas_auth | tabla | auth.verifications | INSERT
+saas_auth | tabla | auth.verifications | SELECT
+saas_auth | tabla | auth.verifications | UPDATE
+saas_migrator | base | t_ac8097d0df484336a3410ed14b112354 | CONNECT
+saas_platform | base | t_ac8097d0df484336a3410ed14b112354 | CONNECT
+saas_platform | columnas | app.platform_admins | SELECT (user_id,status)
+saas_platform | columnas | app.tenants | SELECT (id,name,slug,status,created_at,updated_at)
+saas_platform | esquema | app | USAGE
+saas_platform | esquema | guard | USAGE
+saas_platform | función | guard.begin_account_operation(uuid,text,uuid,uuid,text,uuid) | EXECUTE
+saas_platform | función | guard.close_support_access(uuid,text,integer,uuid) | EXECUTE
+saas_platform | función | guard.close_support_grant(uuid,uuid,uuid,uuid) | EXECUTE
+saas_platform | función | guard.confirm_checkpoint(bigint,text) | EXECUTE
+saas_platform | función | guard.create_tenant(uuid,text,text,text,text,uuid,text,uuid,uuid) | EXECUTE
+saas_platform | función | guard.finish_account_operation(uuid,text) | EXECUTE
+saas_platform | función | guard.open_support_access(uuid,uuid,text,uuid,integer,text,uuid) | EXECUTE
+saas_platform | función | guard.own_support_grants(uuid) | EXECUTE
+saas_platform | función | guard.pending_account_operations(integer) | EXECUTE
+saas_platform | función | guard.pending_support_accesses() | EXECUTE
+saas_platform | función | guard.prepare_checkpoint() | EXECUTE
+saas_platform | función | guard.request_support(uuid,uuid,text[],integer,text,uuid,uuid) | EXECUTE
+saas_platform | función | guard.set_tenant_state(uuid,uuid,text,text,uuid,uuid) | EXECUTE
+saas_platform | función | guard.set_user_state(uuid,uuid,text,uuid,text,uuid) | EXECUTE
+saas_platform | función | guard.verify_chains(boolean) | EXECUTE
+saas_support | base | t_ac8097d0df484336a3410ed14b112354 | CONNECT
+saas_support | columnas | app.audit_logs | SELECT (number,id,tenant_id,occurred_at,actor_type,actor_id,action,object_type,object_id,result,operation_id,request_id,reason,context)
+saas_support | columnas | app.integrations | SELECT (tenant_id,id,provider,external_id,status,created_at,updated_at)
+saas_support | columnas | app.memberships | SELECT (tenant_id,id,user_id,role,status,created_at,updated_at,version)
+saas_support | columnas | app.tenants | SELECT (id,name,slug,status,is_public,timezone,currency,created_at,updated_at,version)
+saas_support | esquema | access | USAGE
+saas_support | esquema | app | USAGE
+saas_support | función | access.enter_as_support(uuid,uuid) | EXECUTE
+saas_support | función | access.support_tenant(text) | EXECUTE
+saas_support | función | app.support_tenant(text) | EXECUTE
+saas_worker | base | t_ac8097d0df484336a3410ed14b112354 | CONNECT

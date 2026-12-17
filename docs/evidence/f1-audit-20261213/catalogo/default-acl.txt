@@ -1,0 +1,5 @@
+# default-acl
+# select pg_get_userbyid(d.defaclrole) rol, coalesce(n.nspname, '*') esquema, d.defaclobjtype tipo, d.defaclacl from pg_default_acl d left join pg_namespace n on n.oid = d.defaclnamespace order by 1, 2, 3
+saas_guard | * | f | {saas_guard=X/saas_guard}
+saas_owner | * | f | {saas_owner=X/saas_owner}
+saas_resolver | * | f | {saas_resolver=X/saas_resolver}

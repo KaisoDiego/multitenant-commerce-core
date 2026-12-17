@@ -1,0 +1,118 @@
+# Punto 1, parte local: dos comercios en saas-audit-pg18 por la vía documentada (2026-12-13T21:38:16-03:00)
+# Script: local-two-tenants.mjs (carpeta temporal del auditor; copia en audit al cerrar)
+cuenta creada: admin-mxmjnlj1@auditoria.invalid (contraseña recibida, no se muestra)
+cuenta creada: owner-a-mxmjnlj1@auditoria.invalid (contraseña recibida, no se muestra)
+cuenta creada: owner-b-mxmjnlj1@auditoria.invalid (contraseña recibida, no se muestra)
+API lista
+OK  admin entra en la API: 200
+OK  admin da de alta el segundo factor: 200
+OK  admin lo activa: 204
+OK  ownerA entra en la API: 200
+OK  ownerA da de alta el segundo factor: 200
+OK  ownerA lo activa: 204
+OK  ownerB entra en la API: 200
+OK  ownerB da de alta el segundo factor: 200
+OK  ownerB lo activa: 204
+
+plataforma lista
+ERR admin entra en la plataforma: 429 too_many_attempts (esperado 200)
+ERR admin, segundo factor: 429 too_many_attempts (esperado 204)
+ERR admin confirma la identidad: 401 not_authenticated (esperado 204)
+ERR alta del comercio A: 401 not_authenticated (esperado 200)
+ERR alta del comercio B: 401 not_authenticated (esperado 200)
+ERR lista de comercios: 401 not_authenticated (esperado 200)
+comercios en la base: undefined (undefined)
+OK  Owner A entra: 200
+OK  Owner A, segundo factor: 204
+ERR Owner A ve su comercio: 400 invalid_input (esperado 200)
+ERR Owner A crea una categoría: 400 invalid_input (esperado 200)
+OK  Owner B entra: 200
+OK  Owner B, segundo factor: 204
+ERR Owner B ve su comercio: 400 invalid_input (esperado 200)
+ERR Owner B crea una categoría: 400 invalid_input (esperado 200)
+ERR Owner A pide el comercio B: 400 invalid_input
+ERR Owner A pide en su comercio la categoría de B: 400 invalid_input
+ERR Owner A lista sus categorías: 0 (solo la suya: false)
+ERR Owner B pide el comercio A: 400 invalid_input
+ERR Owner B pide en su comercio la categoría de A: 400 invalid_input
+ERR Owner B lista sus categorías: 0 (solo la suya: false)
+ids: comercio A undefined, comercio B undefined
+registros de los procesos: 83 líneas; con «error»: 0
+exit=1
+
+# Segundo intento, con 11 s entre entradas por el límite por IP de Better Auth (2026-12-13T21:39:21-03:00)
+cuenta creada: admin-mxmjozjc@auditoria.invalid (contraseña recibida, no se muestra)
+cuenta creada: owner-a-mxmjozjc@auditoria.invalid (contraseña recibida, no se muestra)
+cuenta creada: owner-b-mxmjozjc@auditoria.invalid (contraseña recibida, no se muestra)
+API lista
+OK  admin entra en la API: 200
+OK  admin da de alta el segundo factor: 200
+OK  admin lo activa: 204
+OK  ownerA entra en la API: 200
+OK  ownerA da de alta el segundo factor: 200
+OK  ownerA lo activa: 204
+OK  ownerB entra en la API: 200
+OK  ownerB da de alta el segundo factor: 200
+OK  ownerB lo activa: 204
+
+plataforma lista
+OK  admin entra en la plataforma: 200
+OK  admin, segundo factor: 204
+OK  admin confirma la identidad: 204
+ERR alta del comercio A: 201 (esperado 200)
+ERR alta del comercio B: 201 (esperado 200)
+OK  lista de comercios: 200
+comercios en la base: 2 (auditoria-a-mxmjozjc, auditoria-b-mxmjozjc)
+OK  Owner A entra: 200
+OK  Owner A, segundo factor: 204
+OK  Owner A ve su comercio: 200
+ERR Owner A crea una categoría: 201 (esperado 200)
+OK  Owner B entra: 200
+OK  Owner B, segundo factor: 204
+OK  Owner B ve su comercio: 200
+ERR Owner B crea una categoría: 201 (esperado 200)
+OK  Owner A pide el comercio B: 404 not_found
+OK  Owner A pide en su comercio la categoría de B: 404 not_found
+OK  Owner A lista sus categorías: 1 (solo la suya: true)
+OK  Owner B pide el comercio A: 404 not_found
+OK  Owner B pide en su comercio la categoría de A: 404 not_found
+OK  Owner B lista sus categorías: 1 (solo la suya: true)
+ids: comercio A 185fb8a5-3a15-49ff-8084-c1b921ac7656, comercio B d413d903-5bf4-4567-8516-b9b0e7e65c87
+registros de los procesos: 83 líneas; con «error»: 0
+exit=1
+
+# Nota del auditor: los «ERR … 201 (esperado 200)» son una expectativa errónea del script; 201 Created es la respuesta correcta de un alta.
+
+$ pnpm db:check
+$ node --env-file-if-exists=.env.migrator db/dist/cli.js check
+Sin problemas.
+exit=0
+
+$ pnpm inventory:reconcile
+$ node --env-file-if-exists=.env.admin db/dist/inventory-cli.js
+{"time":"2026-12-14T00:41:06.493Z","service":"inventory","command":"reconcile","outcome":"ok","discrepancies":0}
+exit=0
+
+$ pnpm audit:check
+$ node --env-file-if-exists=.env.platform db/dist/audit-cli.js check
+{"time":"2026-12-14T00:41:06.861Z","service":"audit","command":"check","outcome":"ok","chains":3,"problems":[]}
+exit=0
+
+$ pnpm audit:checkpoint
+$ node --env-file-if-exists=.env.platform db/dist/audit-cli.js checkpoint --directory .checkpoints
+{"time":"2026-12-14T00:41:07.277Z","service":"audit","command":"checkpoint","outcome":"confirmed","status":"confirmed","number":2}
+exit=0
+
+$ pnpm audit:verify
+$ node --env-file-if-exists=.env.admin db/dist/audit-cli.js verify --directory .checkpoints
+{"time":"2026-12-14T00:41:07.644Z","service":"audit","command":"verify","outcome":"ok","chains":[{"chainId":"6622235c-c7fc-488f-a259-68a4275dd750","verified":3,"confirmed":3},{"chainId":"c31fd210-7a35-426b-b435-11bca75c1c6d","verified":3,"confirmed":3},{"chainId":"aa3f494f-6a7f-4e56-8e57-040883ee8445","verified":31,"confirmed":31}],"unconfirmed":0,"problems":[]}
+exit=0
+
+$ docker exec saas-audit-pg18 psql -U postgres -d <base> (solo lectura)
+base: saas_dev
+         slug         | status | owners | categorias | auditoria 
+----------------------+--------+--------+------------+-----------
+ auditoria-a-mxmjozjc | active |      1 |          1 |         3
+ auditoria-b-mxmjozjc | active |      1 |          1 |         3
+(2 rows)
+

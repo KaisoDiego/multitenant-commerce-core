@@ -1,0 +1,68 @@
+# pnpm test:db, Windows 11 contra PostgreSQL 18 en contenedor, 2026-12-12
+
+## Pasada 1, 179ad69
+$ vitest run --config vitest.db.config.ts
+
+ RUN  v5.1.2 C:/saas-comercios
+
+
+ Test Files  25 passed (25)
+      Tests  520 passed (520)
+   Start at  23:00:40
+   Duration  295.46s (tests 95%, import 4%)
+
+salida: 0
+## Pasada 2, 179ad69
+$ vitest run --config vitest.db.config.ts
+
+ RUN  v5.1.2 C:/saas-comercios
+
+ ❯ apps/api/test/db/suspension.test.ts (12 tests | 1 failed) 27913ms
+   ❯ C3 reactivar y suspender, en todos los órdenes y con cortes (3)
+     × una reactivación anterior nunca anula una suspensión posterior, y ambas bases coinciden 18761ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  apps/api/test/db/suspension.test.ts > C3 reactivar y suspender, en todos los órdenes y con cortes > una reactivación anterior nunca anula una suspensión posterior, y ambas bases coinciden
+AssertionError: S1 S2 S3 R1 R2 R3, corte tras S1: expected { auth: 'suspended', …(2) } to deeply equal { auth: 'suspended', …(2) }
+
+- Expected
++ Received
+
+  {
+    "app": "suspended",
+    "auth": "suspended",
+-   "pending": 0,
++   "pending": 1,
+  }
+
+ ❯ apps/api/test/db/suspension.test.ts:266:29
+    264|         const after = order.join("") === "S1S2S3R1R2R3" && cut !== "R1…
+    265|         if (after) reactivated++;
+    266|         expect(final, name).toEqual(after ? ACTIVE : SUSPENDED);
+       |                             ^
+    267|         // Desde cualquier desenlace se puede reactivar con normalidad.
+    268|         if (!after) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 24 passed (25)
+      Tests  1 failed | 519 passed (520)
+   Start at  23:05:36
+   Duration  297.15s (tests 95%, import 5%)
+
+[ELIFECYCLE] Command failed with exit code 1.
+salida: 1
+## Pasada 3, 179ad69
+$ vitest run --config vitest.db.config.ts
+
+ RUN  v5.1.2 C:/saas-comercios
+
+
+ Test Files  25 passed (25)
+      Tests  520 passed (520)
+   Start at  23:10:34
+   Duration  301.82s (tests 96%, import 4%)
+
+salida: 0

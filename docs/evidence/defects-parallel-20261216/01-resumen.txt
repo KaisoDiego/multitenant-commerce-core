@@ -1,0 +1,8 @@
+2026-12-16 22:23:51 inicio
+2026-12-16 22:37:34 half1 exit=0 segundos=823
+2026-12-16 22:37:36 half2 exit=0 segundos=825
+2026-12-16 22:37:54 fin pared=843 s
+git status par1: 1 (1 = el parche de medición)
+git status par2: 1 (1 = el parche de medición)
+contenedores de prueba al final: 0
+serie exit=0 segundos=1304

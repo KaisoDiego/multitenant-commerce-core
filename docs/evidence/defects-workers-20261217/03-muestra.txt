@@ -1,0 +1,17 @@
+# Muestra: pnpm defects --workers=2 --only=B4-21,B6A-12,B6A-01,B4-01,B9-26,B9-27 (214455c)
+$ node defects/run.ts --workers=2 --only=B4-21,B6A-12,B6A-01,B4-01,B9-26,B9-27
+298 casos clasificados; anclajes y clases correctos.
+Base db: pasa (4 archivos, 172 pruebas; 31 s)
+Base unit: pasa (1 archivos, 19 pruebas; 1 s)
+6 casos en 2 trabajadores: w1 3, w2 3
+[w2] 298 casos clasificados; anclajes y clases correctos.
+[w1] 298 casos clasificados; anclajes y clases correctos.
+[w2] B4-21 DETECTADO (1 s) código: set_config en la API :: reglas de código de la API, el worker y los paquetes > el contexto y el rol solo los cambian l… :: AssertionError: expected [ 'apps/api/src/app.ts' ] to deeply equal []
+[w1] B4-01 DETECTADO (6 s) quitar FORCE en memberships :: preparación de db/test/catalog.test.ts :: sin ENABLE y FORCE: app.memberships',
+[w2] B6A-12 DETECTADO (7 s) dar UPDATE de membresias a saas_app :: B6-05 y §3.2: cambios de miembros > con SQL directo, saas_app no escribe nada en app ni llega a las funciones internas :: AssertionError: update app.memberships set role = 'owner': expected 'ok' to be '42501' // Object.is equality
+[w1] B6A-01 DETECTADO (5 s) quitar el bloqueo del comercio :: B6-06 escenarios de §3.3 con el orden fijado > 2. dos Owner que se degradan a sí mismos :: AssertionError: expected [ 'ok', 'ok' ] to deeply equal [ 'ok', 'GD005' ]
+[w1] B9-26 DETECTADO (1 s) no descartar la conexión cortada durante una consulta :: B4-08: corte de una conexión prestada durante una consulta > liberada en cuanto falla la consulta, antes de cerrarse el socket, se destruye y la siguiente consulta funciona :: AssertionError: la conexión cortada se devuelve marcada para destruir: expected false to be true // Object.is equality
+[w2] B9-27 DETECTADO (4 s) frenar solo los correos con cuenta :: B5-13 no revela si un correo existe > misma respuesta con correo inexistente y con contraseña equivocada, también al frenar :: AssertionError: expected [ [ 401, …(6) ], [ 401, …(6) ], …(5) ] to deeply equal [ [ 401, …(6) ], [ 401, …(6) ], …(5) ]
+Trabajadores: copias y contenedores quitados
+
+6/6 detectados por la prueba esperada. Informe: C:\saas-comercios\.defects\2026-12-17T02-38-46-348Z\report.md

@@ -1,0 +1,3 @@
+# base-acl
+# select d.datname, pg_get_userbyid(d.datdba) dueno, d.datacl is null as acl_nula, (select string_agg(format('%s:%s', case when x.grantee = 0 then 'PUBLIC' else pg_get_userbyid(x.grantee) end, x.privilege_type), ', ' order by 1) from aclexplode(coalesce(d.datacl, acldefault('d', d.datdba))) x) acl from pg_database d where d.datname = current_database()
+t_d85b7edaf41d4dac86e67851aa981153 | postgres | false | postgres:CREATE, postgres:TEMPORARY, postgres:CONNECT, saas_migrator:CONNECT, saas_app:CONNECT, saas_worker:CONNECT, saas_auth:CONNECT, saas_platform:CONNECT, saas_support:CONNECT

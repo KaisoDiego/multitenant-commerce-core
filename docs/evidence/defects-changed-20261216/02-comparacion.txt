@@ -1,0 +1,32 @@
+== test-db-1 (ecf40f9 frente a e42702a)
+Antes:   34 archivos, 726 pruebas (726 aprobadas)
+Después: 34 archivos, 726 pruebas (726 aprobadas)
+Equivalentes: sin diferencias.
+== test-db-2 (ecf40f9 frente a e42702a)
+Antes:   34 archivos, 726 pruebas (726 aprobadas)
+Después: 34 archivos, 726 pruebas (726 aprobadas)
+Equivalentes: sin diferencias.
+== test-db-3 (ecf40f9 frente a e42702a)
+Antes:   34 archivos, 726 pruebas (726 aprobadas)
+Después: 34 archivos, 726 pruebas (726 aprobadas)
+Equivalentes: sin diferencias.
+== test-audit (ecf40f9 frente a e42702a)
+Antes:   17 archivos, 182 pruebas (182 aprobadas)
+Después: 17 archivos, 182 pruebas (182 aprobadas)
+Equivalentes: sin diferencias.
+== unit (ecf40f9 frente a e42702a)
+Antes:   11 archivos, 117 pruebas (111 aprobadas)
+Después: 12 archivos, 124 pruebas (118 aprobadas)
+8 diferencias:
+Archivo solo después: tests/defects-changed.test.ts
+Prueba solo después: tests/defects-changed.test.ts :: defectos por código cambiado > un archivo cambiado selecciona sus casos y no los de otros archivos
+Prueba solo después: tests/defects-changed.test.ts :: defectos por código cambiado > en un archivo de funciones, solo las funciones cuya definición cambió o que son nuevas
+Prueba solo después: tests/defects-changed.test.ts :: defectos por código cambiado > un caso de SQL se selecciona si cambió una migración o db/admin
+Prueba solo después: tests/defects-changed.test.ts :: defectos por código cambiado > cambiar la prueba del caso lo selecciona, también si es una carpeta
+Prueba solo después: tests/defects-changed.test.ts :: defectos por código cambiado > no cuentan las pruebas del auditor ni el soporte de las pruebas
+Prueba solo después: tests/defects-changed.test.ts :: defectos por código cambiado > un caso nuevo se selecciona aunque no cambie nada más
+Prueba solo después: tests/defects-changed.test.ts :: defectos por código cambiado > functionText devuelve la definición hasta su $$; y nada si falta o está repetida
+== defects
+Antes:   270/270 detectados (ecf40f9658a29465361d0351ca051477dce2cd0d)
+Después: 270/270 detectados (e42702ab7c1ddd633cf0728a03eb042d33d92967)
+Equivalentes: sin diferencias.

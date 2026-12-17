@@ -1,0 +1,42 @@
+# pnpm check en copia limpia, node:26.15.0-alpine, 2026-12-13
+
+Linux 6.18.58.1-microsoft-standard-WSL2 x86_64
+v26.15.0
+# 0ba7adf feat(api): expose inventory and movements to the shop panel
+Done in 4m 20.2s using pnpm v12.29.0
+$ pnpm lint && pnpm build && pnpm typecheck && pnpm test
+$ oxlint --type-aware --deny-warnings
+Found 0 warnings and 0 errors.
+Finished in 2.3s on 130 files with 172 rules using 8 threads.
+$ tsc -b tsconfig.build.json
+$ tsc -p tsconfig.json
+$ vitest run
+
+ RUN  v5.1.2 /w
+
+ ✓ packages/domain/test/permissions.test.ts (2 tests) 17ms
+ ✓ packages/db/test/types.test.ts (1 test) 11ms
+ ✓ packages/application/test/application.test.ts (5 tests) 78ms
+ ✓ tests/boundaries.test.ts (19 tests) 76ms
+ ✓ apps/worker/test/worker.test.ts (8 tests) 221ms
+ ✓ apps/api/test/config.test.ts (18 tests) 34ms
+ ✓ apps/platform/test/config.test.ts (15 tests) 22ms
+ ✓ apps/api/test/app.test.ts (15 tests) 301ms
+ ✓ tests/processes.test.ts (10 tests) 6033ms
+   ✓ procesos compilados (10)
+     ✓ api no arranca con configuración inválida ni muestra secretos 730ms
+     ✓ worker no arranca con configuración inválida ni muestra secretos 308ms
+     ✓ la API arranca sin base de datos: viva, pero no disponible 784ms
+     ✓ la plataforma solo escucha en el propio equipo, y no arranca con la credencial de la API 1283ms
+     ✓ api no arranca con las credenciales de la plataforma ni de soporte 577ms
+     ✓ el worker arranca sin base de datos y lo informa 304ms
+     ✓ api se cierra de forma ordenada con SIGTERM 723ms
+     ✓ platform se cierra de forma ordenada con SIGTERM 723ms
+     ✓ worker se cierra de forma ordenada con SIGTERM 314ms
+
+ Test Files  9 passed (9)
+      Tests  93 passed (93)
+   Start at  17:50:05
+   Duration  6.36s (tests 65%, import 24%, transform 10%, worker 1%)
+
+exit 0

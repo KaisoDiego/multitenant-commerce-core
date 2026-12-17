@@ -1,0 +1,15 @@
+vitest exit=0 segundos=185
+primer nivel | 88931 | 135.1 s ejecución
+anidadas | 181150 | 184.4 s ejecución
+select 1 / triviales | 26758 | 
+top reset role | 2168 | 0.0 s
+top select * from access.enter_as_member($1, $2) | 1709 | 0.5 s
+top begin isolation level read committed | 1699 | 0.0 s
+top select * from access.enter_as_member($1, $2) | 1583 | 0.7 s
+top set local lock_timeout = $1 | 1500 | 0.0 s
+top start transaction isolation level read committed | 1500 | 0.0 s
+top commit | 1459 | 0.0 s
+top reset role | 1412 | 0.0 s
+top reset role | 1366 | 0.0 s
+top set local lock_timeout = $1 | 1131 | 0.0 s
+sesiones (bases vivas)|381

@@ -1,0 +1,38 @@
+# Tres pasadas de pnpm test:db en copia limpia, Windows 11, PostgreSQL 18 en el contenedor de pruebas, 2026-12-13
+
+== pnpm test:db pasada 1 17:36:02
+$ vitest run --config vitest.db.config.ts
+
+ RUN  v5.1.2 <copia-limpia>
+
+
+ Test Files  31 passed (31)
+      Tests  639 passed (639)
+   Start at  17:36:02
+   Duration  448.85s (tests 95%, import 4%)
+
+EXIT test:db 1 0 17:43:32
+== pnpm test:db pasada 2 17:43:32
+$ vitest run --config vitest.db.config.ts
+
+ RUN  v5.1.2 <copia-limpia>
+
+
+ Test Files  31 passed (31)
+      Tests  639 passed (639)
+   Start at  17:43:32
+   Duration  453.44s (tests 96%, import 4%)
+
+EXIT test:db 2 0 17:51:06
+== pnpm test:db pasada 3 17:51:06
+$ vitest run --config vitest.db.config.ts
+
+ RUN  v5.1.2 <copia-limpia>
+
+
+ Test Files  31 passed (31)
+      Tests  639 passed (639)
+   Start at  17:51:07
+   Duration  449.21s (tests 96%, import 4%)
+
+EXIT test:db 3 0 17:58:36

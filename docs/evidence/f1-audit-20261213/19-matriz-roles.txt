@@ -1,0 +1,118 @@
+denegada | operator | P2 PATCH | 403 permission_denied | sin cambios=true
+denegada | operator | P3 POST | 403 permission_denied | sin cambios=true
+denegada | operator | P4 GET | 403 permission_denied | sin cambios=true
+denegada | operator | P5 PATCH | 403 permission_denied | sin cambios=true
+denegada | operator | P6 GET | 403 permission_denied | sin cambios=true
+denegada | operator | P7 POST | 403 permission_denied | sin cambios=true
+denegada | operator | P8 POST | 403 permission_denied | sin cambios=true
+denegada | operator | P9 GET | 403 permission_denied | sin cambios=true
+denegada | operator | P10 POST | 403 permission_denied | sin cambios=true
+denegada | operator | P11 POST | 403 permission_denied | sin cambios=true
+denegada | operator | P12 POST | 403 permission_denied | sin cambios=true
+denegada | operator | P13 GET | 403 permission_denied | sin cambios=true
+denegada | operator | C2 POST | 403 permission_denied | sin cambios=true
+denegada | operator | C4 PATCH | 403 permission_denied | sin cambios=true
+denegada | operator | C5 POST | 403 permission_denied | sin cambios=true
+denegada | operator | C6 POST | 403 permission_denied | sin cambios=true
+denegada | operator | C8 POST | 403 permission_denied | sin cambios=true
+denegada | operator | C10 PATCH | 403 permission_denied | sin cambios=true
+denegada | operator | C11 POST | 403 permission_denied | sin cambios=true
+denegada | operator | C12 POST | 403 permission_denied | sin cambios=true
+denegada | operator | C13 POST | 403 permission_denied | sin cambios=true
+denegada | operator | C14 POST | 403 permission_denied | sin cambios=true
+denegada | operator | C16 POST | 403 permission_denied | sin cambios=true
+denegada | operator | C18 PATCH | 403 permission_denied | sin cambios=true
+denegada | operator | C19 POST | 403 permission_denied | sin cambios=true
+denegada | operator | C20 POST | 403 permission_denied | sin cambios=true
+denegada | operator | I2 POST | 403 permission_denied | sin cambios=true
+denegada | operator | I5 POST | 403 permission_denied | sin cambios=true
+denegada | operator | I6 POST | 403 permission_denied | sin cambios=true
+denegada | admin | P4 GET | 403 permission_denied | sin cambios=true
+denegada | admin | P5 PATCH | 403 permission_denied | sin cambios=true
+denegada | admin | P6 GET | 403 permission_denied | sin cambios=true
+denegada | admin | P7 POST | 403 permission_denied | sin cambios=true
+denegada | admin | P8 POST | 403 permission_denied | sin cambios=true
+denegada | admin | P9 GET | 403 permission_denied | sin cambios=true
+denegada | admin | P10 POST | 403 permission_denied | sin cambios=true
+denegada | admin | P11 POST | 403 permission_denied | sin cambios=true
+denegada | admin | P12 POST | 403 permission_denied | sin cambios=true
+permitida | operator | P1 GET | 200 
+permitida | operator | C1 GET | 200 
+permitida | operator | C3 GET | 200 
+permitida | operator | C7 GET | 200 
+permitida | operator | C9 GET | 200 
+permitida | operator | C15 GET | 200 
+permitida | operator | C17 GET | 200 
+permitida | operator | I1 GET | 200 
+permitida | operator | I3 GET | 200 
+permitida | operator | I4 GET | 200 
+permitida | admin | P1 GET | 200 
+permitida | admin | P2 PATCH | 200 
+permitida | admin | P3 POST | 409 stale_version
+permitida | admin | P13 GET | 200 
+permitida | admin | C1 GET | 200 
+permitida | admin | C2 POST | 201 
+permitida | admin | C3 GET | 200 
+permitida | admin | C4 PATCH | 200 
+permitida | admin | C5 POST | 409 stale_version
+permitida | admin | C6 POST | 409 stale_version
+permitida | admin | C7 GET | 200 
+permitida | admin | C8 POST | 201 
+permitida | admin | C9 GET | 200 
+permitida | admin | C10 PATCH | 200 
+permitida | admin | C11 POST | 409 stale_version
+permitida | admin | C12 POST | 409 stale_version
+permitida | admin | C13 POST | 409 stale_version
+permitida | admin | C14 POST | 409 stale_version
+permitida | admin | C15 GET | 200 
+permitida | admin | C16 POST | 201 
+permitida | admin | C17 GET | 200 
+permitida | admin | C18 PATCH | 200 
+permitida | admin | C19 POST | 409 stale_version
+permitida | admin | C20 POST | 409 stale_version
+permitida | admin | I1 GET | 200 
+permitida | admin | I2 POST | 201 
+permitida | admin | I3 GET | 200 
+permitida | admin | I4 GET | 200 
+permitida | admin | I5 POST | 409 stale_version
+permitida | admin | I6 POST | 409 stale_version
+permitida | owner | P1 GET | 200 
+permitida | owner | P2 PATCH | 409 stale_version
+permitida | owner | P3 POST | 409 stale_version
+permitida | owner | P4 GET | 200 
+permitida | owner | P5 PATCH | 200 
+permitida | owner | P6 GET | 200 
+permitida | owner | P7 POST | 201 
+permitida | owner | P8 POST | 204 
+permitida | owner | P9 GET | 200 
+permitida | owner | P10 POST | 204 
+permitida | owner | P11 POST | 409 transition_not_allowed
+permitida | owner | P12 POST | 204 
+permitida | owner | P13 GET | 200 
+permitida | owner | C1 GET | 200 
+permitida | owner | C2 POST | 201 
+permitida | owner | C3 GET | 200 
+permitida | owner | C4 PATCH | 409 stale_version
+permitida | owner | C5 POST | 409 stale_version
+permitida | owner | C6 POST | 409 stale_version
+permitida | owner | C7 GET | 200 
+permitida | owner | C8 POST | 201 
+permitida | owner | C9 GET | 200 
+permitida | owner | C10 PATCH | 409 stale_version
+permitida | owner | C11 POST | 409 stale_version
+permitida | owner | C12 POST | 409 stale_version
+permitida | owner | C13 POST | 409 stale_version
+permitida | owner | C14 POST | 409 stale_version
+permitida | owner | C15 GET | 200 
+permitida | owner | C16 POST | 201 
+permitida | owner | C17 GET | 200 
+permitida | owner | C18 PATCH | 409 stale_version
+permitida | owner | C19 POST | 409 stale_version
+permitida | owner | C20 POST | 409 stale_version
+permitida | owner | I1 GET | 200 
+permitida | owner | I2 POST | 201 
+permitida | owner | I3 GET | 200 
+permitida | owner | I4 GET | 200 
+permitida | owner | I5 POST | 409 stale_version
+permitida | owner | I6 POST | 409 stale_version
+rutas de cierre o borrado: 0

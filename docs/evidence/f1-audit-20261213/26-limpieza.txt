@@ -1,0 +1,18 @@
+# Limpieza final (mandato §5)
+2026-12-13T23:11:36-03:00
+$ docker rm -f saas-audit-pg18
+saas-audit-pg18
+exit=0
+$ docker volume rm saas-audit-pg18
+saas-audit-pg18
+exit=0
+$ rm -f .env .env.admin .env.auth .env.migrator .env.platform .env.support .env.worker   (sin abrirlos)
+exit=0
+$ rm -rf .checkpoints .defects
+exit=0
+== .env* que quedan (solo nombres): .env.example 
+== contenedores saas-audit: 0
+== volúmenes saas-audit: 0
+== saas-test-pg18: 0
+== saas-dev-pg18 DESPUÉS: 2026-12-13T17:52:39.010481965Z 98575df8bb07c28be9127f74c7119bacce0e85b492c959ecd1a8ccf49232897e running
+== saas-dev-pg18 ANTES:   2026-12-13T17:52:39.010481965Z 98575df8bb07c28be9127f74c7119bacce0e85b492c959ecd1a8ccf49232897e running

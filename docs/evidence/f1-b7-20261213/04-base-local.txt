@@ -1,0 +1,17 @@
+# Base local de los bloques anteriores (contenedor saas-dev-pg18), actualizada a 0006 y 0007, 2026-12-13
+
+$ pnpm db:local up
+Base actualizada.
+$ pnpm db:check
+Sin problemas.
+
+# Migraciones aplicadas y monedas de los comercios ya existentes (consulta como superusuario, solo lectura):
+0001_tenancy
+0002_auth
+0003_membership_user
+0004_members_audit
+0005_platform_support
+0006_catalog
+0007_tenant_currency
+comercios CLP: 5
+foránea tenants_currency_fkey: 1

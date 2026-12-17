@@ -1,0 +1,25 @@
+# Suite del auditor, tras ajustar las pruebas al linter del proyecto (sin cambiar lo que comprueban)
+
+## Corrida 1 (2026-12-13T23:29:54-03:00), salida filtrada
+Comando: pnpm vitest run --config vitest.db.config.ts db/test/audit apps/api/test/db/audit apps/platform/test/db/audit
+ FAIL  db/test/audit/cut-connection.audit.test.ts [ db/test/audit/cut-connection.audit.test.ts ]   (fallo a nivel de archivo; sus 2 pruebas, omitidas)
+ Test Files  1 failed | 12 passed (13)
+      Tests  123 passed | 3 expected fail | 2 skipped (128)
+exit=1
+Causa no registrada: el filtro de la salida ocultó el mensaje. Se trata como fallo intermitente no explicado.
+
+## Después: cut-connection.audit.test.ts sola, dos veces: 2/2 pasan cada vez (23:32)
+
+## Corrida 2, salida completa resumida
+Comando: el mismo
+2026-12-13T23:33:01-03:00
+ Test Files  13 passed (13)
+      Tests  125 passed | 3 expected fail (128)
+   Duration  137.55s (tests 95%, import 5%)
+exit=0
+2026-12-13T23:35:20-03:00
+
+## Unitarias
+Comando: pnpm vitest run tests/audit
+ Test Files  1 passed (1)
+      Tests  3 passed (3)

@@ -1,0 +1,3 @@
+# alcance-roles
+# select a.rolname, b.rolname as sobre, pg_has_role(a.oid, b.oid, 'MEMBER') member, pg_has_role(a.oid, b.oid, 'USAGE') usage, pg_has_role(a.oid, b.oid, 'SET') set from pg_roles a, pg_roles b where a.rolname like 'saas\_%' and a.oid <> b.oid and (pg_has_role(a.oid, b.oid, 'MEMBER') or pg_has_role(a.oid, b.oid, 'SET')) order by 1, 2
+saas_migrator | saas_owner | true | false | true

@@ -1,0 +1,51 @@
+# 35 defectos introducidos a propósito, 2026-12-13, Windows 11 contra PostgreSQL 18 en contenedor
+# 0 a 26 y 30 y 34: nuevos del bloque 7. 27 a 29, 31 a 33: antiguos cuyo código o función SQL cambió (create_tenant, If-Match, retries.ts).
+# Cada ejecución se detiene en el primer fallo (--bail=1). Código de cbff87c y ffb5a4c.
+
+## Tanda completa
+
+ 0 DETECTADO (1) quitar FORCE en products :: B7-02 y B7-03 RLS > B7-03 FORCE alcanza al dueño: no ve filas y RLS rechaza su INSERT (no es una prueba frente a un superusuario)
+ 1 DETECTADO (1) politica de saas_app que deja ver todo :: B7-02 y B7-03 RLS > B7-02 saas_app solo ve su comercio, sin contexto nada, y no escribe
+ 2 DETECTADO (1) quitar la politica de saas_app :: B7-02 y B7-03 RLS > B7-02 saas_app solo ve su comercio, sin contexto nada, y no escribe
+ 3 DETECTADO (1) aflojar una foranea compuesta (sin comercio) :: B4-06 relaciones cruzadas > toda foránea compuesta incluye el comercio y usa NO ACTION al actualizar
+ 4 DETECTADO (1) foranea de variante sin modalidad :: B7-04 y B7-05 relaciones y modalidades, escribiendo como saas_guard > B7-05 modalidades excluyentes
+ 5 DETECTADO (1) quitar la foranea de moneda del comercio :: B7-04 y B7-05 relaciones y modalidades, escribiendo como saas_guard > B7-04 ninguna relación cruza comercios
+ 6 DETECTADO (1) quitar la foranea de decimales :: B7-08, B7-09, B7-11, B7-12 y B7-13 moneda y precio > B7-08 los decimales del precio son los de la moneda del comercio
+ 7 DETECTADO (1) quitar el disparador de modalidad :: B7-01 esquema: disparadores e índices del catálogo > los dos disparadores nuevos existen, están activos y son los únicos del catálogo
+ 8 DETECTADO (1) quitar el disparador de moneda :: B7-01 esquema: disparadores e índices del catálogo > los dos disparadores nuevos existen, están activos y son los únicos del catálogo
+ 9 DETECTADO (1) conceder UPDATE (sale_mode) a saas_guard :: B7-06 y B7-07 la modalidad de venta no cambia > B7-06 saas_guard no tiene permiso; con permiso, el disparador lo impide; también con ON CONFLICT
+10 DETECTADO (1) dar escritura a saas_app :: B7-02 y B7-03 RLS > B7-02 saas_app solo ve su comercio, sin contexto nada, y no escribe
+11 DETECTADO (1) dar lectura del catalogo al soporte :: B7-33 soporte y plataforma no leen el catálogo > ni con una autorización activa de cada grupo
+12 NO DETECTADO (0) precio sin comprobar decimales :: gunas preparaciones actúa…
+13 DETECTADO (1) SKU sin distinguir mayusculas :: B7-14 a B7-17 SKU, nombres y cantidades > B7-15 SKU único por comercio sin distinguir mayúsculas, compartido entre productos y variantes
+14 DETECTADO (1) quitar require_role al crear categoria :: B7-20, B7-21 y B7-29 permisos y suspensión en las funciones > Operator no escribe ni publica; la plataforma no tiene permiso; con la membresía suspendida no entra
+15 DETECTADO (1) quitar require_role al publicar :: B7-20, B7-21 y B7-29 permisos y suspensión en las funciones > Operator no escribe ni publica; la plataforma no tiene permiso; con la membresía suspendida no entra
+16 DETECTADO (1) quitar require_role en la visibilidad :: B7-20, B7-21 y B7-29 permisos y suspensión en las funciones > Operator no escribe ni publica; la plataforma no tiene permiso; con la membresía suspendida no entra
+17 DETECTADO (1) saltarse la version del producto :: B7-22 a B7-26 concurrencia > B7-22 dos cambios con la misma versión: el segundo, GD004, sin sobrescribir
+18 DETECTADO (1) saltarse la version de la visibilidad :: B7-20, B7-21 y B7-29 permisos y suspensión en las funciones > B7-29 visibilidad: Owner y Admin cambian y auditan; anticuada GD004; mismo valor sin cambio ni registro
+19 DETECTADO (1) auditar fuera de la transaccion :: B7-27 y B7-28 auditoría > B7-28 si el registro falla, ninguna acción del catálogo cambia nada
+20 DETECTADO (1) saltarse la busqueda de la operacion :: B7-22 a B7-26 concurrencia > B7-24 la misma operación dos veces a la vez: confirmada, un registro; revertida, la segunda la crea
+21 DETECTADO (1) update_product acepta otra modalidad :: B7-06 y B7-07 la modalidad de venta no cambia > B7-07 update_product rechaza otra modalidad en ambos sentidos, sin cambiar ni auditar; con la misma, pasa
+22 DETECTADO (1) categoria de otro comercio al referenciar :: B7-18, B7-19 y B7-22 identificadores ajenos y versiones > B7-18 identificadores de otro comercio: 404 sin datos y sin cambios; su cursor no muestra nada de B
+23 NO DETECTADO (0) variante de otro producto al cambiarla :: 
+24 DETECTADO (1) auditar el valor del precio :: B7-27 y B7-28 auditoría > B7-27 un registro por acción, con los campos cambiados y sin ningún valor comercial
+25 DETECTADO (1) leer la variante sin su producto :: B7-18, B7-19 y B7-22 identificadores ajenos y versiones > B7-19 una variante bajo la ruta de otro producto del mismo comercio: 404
+26 DETECTADO (1) buscar con comodines del usuario :: B7-31 listas > paginación por cursor, filtros y texto con comodines buscados como texto
+27 DETECTADO (1) B crear comercio sin ser administrador :: B6-10 la plataforma crea comercio y Owner juntos, y no puede tocar uno existente > sin Owner válido, sin ser administrador o con datos no válidos: no queda nada a medias
+28 DETECTADO (1) B dueño suspendido :: B6-10 la plataforma crea comercio y Owner juntos, y no puede tocar uno existente > sin Owner válido, sin ser administrador o con datos no válidos: no queda nada a medias
+29 DETECTADO (1) B crear sin registro :: B6-10 la plataforma crea comercio y Owner juntos, y no puede tocar uno existente > quedan el comercio activo, un solo Owner y el registro en ambas cadenas
+30 DETECTADO (1) crear comercio con moneda no listada :: B7-08, B7-09, B7-11, B7-12 y B7-13 moneda y precio > B7-13 los comercios nuevos solo con monedas listadas
+31 DETECTADO (1) If-Match opcional :: B7-18, B7-19 y B7-22 identificadores ajenos y versiones > B7-22 versión anticuada 409 y sin If-Match 400, sin sobrescribir; el ETag sirve para el siguiente cambio
+32 DETECTADO (1) no reconocer la conexion rota :: B6-25 la conexión se pierde justo al confirmar > cada cambio se aplica una vez, con un solo registro, y quien llama recibe el resultado
+33 DETECTADO (1) decir denegado cuando no se sabe :: B6-25 la conexión se pierde justo al confirmar > si el corte le quitó a uno mismo el permiso, dice que no puede confirmarlo, no que fue denegado
+34 DETECTADO (1) SKU en uso como nombre en uso :: B7-07, B7-10, B7-15, B7-17 y B7-32 reglas por la ruta > B7-15 SKU y nombre en uso: 409 con su código; en otro comercio se admite
+sin detectar: ['precio sin comprobar decimales', 'variante de otro producto al cambiarla']
+
+## Repetición de los dos no detectados, tras corregirlos (6a445de)
+
+# 12: el defecto usaba un nombre de restricción que no existe (products_price_check; el real es products_check1). La base no llegaba a crearse: defecto mal planteado, no prueba ausente.
+# 23: la API lee la variante bajo su producto antes de llamar a guard, y eso tapaba el defecto. Faltaba una prueba directa de las funciones: añadida en 6a445de.
+
+12 DETECTADO (1) precio sin comprobar decimales :: B7-08, B7-09, B7-11, B7-12 y B7-13 moneda y precio > B7-08 los decimales del precio son los de la moneda del comercio
+23 DETECTADO (1) variante de otro producto al cambiarla :: B7-18 y B7-19 en las funciones, sin la comprobación previa de la API > variante bajo otro producto, y categoría, producto o variante de otro comercio: GD006, sin cambios
+sin detectar: []

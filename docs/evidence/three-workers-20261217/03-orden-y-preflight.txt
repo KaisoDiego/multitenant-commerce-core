@@ -1,0 +1,39 @@
+2026-12-17 03:40:44 tres: TIME_WAIT=1; reposo de 10 min
+2026-12-17 03:50:52 tres: TIME_WAIT=2; preflight exit=0
+2026-12-17 04:09:43 tres: fin
+2026-12-17 04:11:18 dos: TIME_WAIT=111; reposo de 10 min
+2026-12-17 04:21:27 dos: TIME_WAIT=1; preflight exit=0
+2026-12-17 04:45:29 dos: fin
+2026-12-17 04:45:29 fin
+
+## pnpm preflight (tres)
+$ node scripts/preflight-closing.ts
+OK     Node                                      v26.15.0; exige v26.15.0
+OK     pnpm                                      12.29.0; exige 12.29.0
+OK     Git                                       limpio en 8e2a79e
+OK     Docker                                    29.1.3; 8 CPU; 6936 MiB
+OK     Contenedores de prueba previos            ninguno
+OK     Contenedores ajenos en marcha             ninguno
+OK     Memoria disponible en la máquina virtual  6060 MiB; mínimo 2048
+OK     Reloj de la máquina virtual               0 retrocesos en 5 s (mayor 0 ms). Riesgo R-RELOJ aceptado: solo informa
+OK     Memoria libre del equipo                  7830 MiB
+OK     Puertos en TIME_WAIT                      2; máximo 4000. Si falla, espera unos minutos sin pruebas
+OK     Evento 4227 de Windows                    0 en los últimos 30 min (agotamiento de puertos)
+
+El entorno permite empezar el cierre.
+
+## pnpm preflight (dos)
+$ node scripts/preflight-closing.ts
+OK     Node                                      v26.15.0; exige v26.15.0
+OK     pnpm                                      12.29.0; exige 12.29.0
+OK     Git                                       limpio en 8e2a79e
+OK     Docker                                    29.1.3; 8 CPU; 6936 MiB
+OK     Contenedores de prueba previos            ninguno
+OK     Contenedores ajenos en marcha             ninguno
+OK     Memoria disponible en la máquina virtual  6069 MiB; mínimo 2048
+OK     Reloj de la máquina virtual               0 retrocesos en 5 s (mayor 0 ms). Riesgo R-RELOJ aceptado: solo informa
+OK     Memoria libre del equipo                  7483 MiB
+OK     Puertos en TIME_WAIT                      1; máximo 4000. Si falla, espera unos minutos sin pruebas
+OK     Evento 4227 de Windows                    0 en los últimos 30 min (agotamiento de puertos)
+
+El entorno permite empezar el cierre.

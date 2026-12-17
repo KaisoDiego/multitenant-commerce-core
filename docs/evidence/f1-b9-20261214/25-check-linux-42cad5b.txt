@@ -1,0 +1,45 @@
+# pnpm check en copia limpia de 42cad5b, node:26.15.0-alpine, sin el socket de Docker, 2026-12-14
+# Espejo de Alpine: dl-cdn.alpinelinux.org por HTTP (apk verifica las firmas; el intento por HTTPS dio errores TLS). Dependencias descargadas con el lockfile tal como está (D-KIT-054, punto 4).
+
+Linux 6.18.58.1-microsoft-standard-WSL2 x86_64
+v26.15.0
+42cad5b test: stop depending on the wall clock of the Docker VM
+socket de Docker no montado
+Done in 1m 49.9s using pnpm v12.29.0
+$ pnpm lint && pnpm build && pnpm typecheck && pnpm test
+$ oxlint --type-aware --deny-warnings
+Found 0 warnings and 0 errors.
+Finished in 2.2s on 163 files with 172 rules using 8 threads.
+$ tsc -b tsconfig.build.json
+$ tsc -p tsconfig.json
+$ vitest run
+
+ RUN  v5.1.2 /w
+
+ ✓ packages/domain/test/permissions.test.ts (2 tests) 17ms
+ ✓ packages/db/test/types.test.ts (1 test) 9ms
+ ✓ packages/application/test/application.test.ts (5 tests) 93ms
+ ✓ tests/boundaries.test.ts (19 tests) 78ms
+ ✓ tests/local-target.test.ts (16 tests) 24ms
+ ✓ apps/worker/test/worker.test.ts (8 tests) 215ms
+ ✓ apps/platform/test/config.test.ts (15 tests) 25ms
+ ✓ apps/api/test/config.test.ts (18 tests) 37ms
+ ✓ apps/api/test/app.test.ts (15 tests) 287ms
+ ✓ tests/processes.test.ts (10 tests) 6167ms
+   ✓ procesos compilados (10)
+     ✓ api no arranca con configuración inválida ni muestra secretos 768ms
+     ✓ worker no arranca con configuración inválida ni muestra secretos 329ms
+     ✓ la API arranca sin base de datos: viva, pero no disponible 786ms
+     ✓ la plataforma solo escucha en el propio equipo, y no arranca con la credencial de la API 1304ms
+     ✓ api no arranca con las credenciales de la plataforma ni de soporte 585ms
+     ✓ worker no arranca con las credenciales de la plataforma ni de soporte 320ms
+     ✓ el worker arranca sin base de datos y lo informa 303ms
+     ✓ api se cierra de forma ordenada con SIGTERM 729ms
+     ✓ platform se cierra de forma ordenada con SIGTERM 725ms
+     ✓ worker se cierra de forma ordenada con SIGTERM 316ms
+
+ Test Files  10 passed (10)
+      Tests  109 passed (109)
+   Start at  21:32:03
+   Duration  6.45s (tests 64%, import 24%, transform 11%, worker 1%)
+

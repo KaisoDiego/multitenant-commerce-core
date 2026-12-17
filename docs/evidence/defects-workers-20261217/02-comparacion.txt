@@ -1,0 +1,43 @@
+# Comparación del cierre de 1d07ced (pnpm defects --workers=2)
+
+## unit frente a tpc-e42702a
+Antes:   12 archivos, 124 pruebas (118 aprobadas)
+Después: 13 archivos, 128 pruebas (122 aprobadas)
+5 diferencias:
+Archivo solo después: tests/defects-workers.test.ts
+Prueba solo después: tests/defects-workers.test.ts :: defectos repartidos entre trabajadores > reparte por duración: ningún grupo carga mucho más que otro, y cada caso va a un solo grupo
+Prueba solo después: tests/defects-workers.test.ts :: defectos repartidos entre trabajadores > conserva el orden original dentro de cada grupo y cuenta 5 s para un caso sin duración conocida
+Prueba solo después: tests/defects-workers.test.ts :: defectos repartidos entre trabajadores > sin casos suficientes, no crea grupos vacíos; y rechaza un número de trabajadores no válido
+Prueba solo después: tests/defects-workers.test.ts :: defectos repartidos entre trabajadores > una familia no es prefijo de otra, y su grupo reutilizado no es un contenedor sobrante
+
+## test-db-1 frente a tpc-e42702a
+Antes:   34 archivos, 726 pruebas (726 aprobadas)
+Después: 34 archivos, 726 pruebas (726 aprobadas)
+Equivalentes: sin diferencias.
+
+## test-db-2 frente a tpc-e42702a
+Antes:   34 archivos, 726 pruebas (726 aprobadas)
+Después: 34 archivos, 726 pruebas (726 aprobadas)
+Equivalentes: sin diferencias.
+
+## test-db-3 frente a tpc-e42702a
+Antes:   34 archivos, 726 pruebas (726 aprobadas)
+Después: 34 archivos, 726 pruebas (726 aprobadas)
+Equivalentes: sin diferencias.
+
+## test-audit frente a tpc-e42702a
+Antes:   17 archivos, 182 pruebas (182 aprobadas)
+Después: 17 archivos, 182 pruebas (182 aprobadas)
+Equivalentes: sin diferencias.
+
+## defects frente a tpc-e42702a
+Antes:   270/270 detectados (e42702ab7c1ddd633cf0728a03eb042d33d92967)
+Después: 272/272 detectados (1d07cedcde9fa2cd8192ba1f2095b59e23b385ea)
+2 diferencias:
+Caso solo después: B9-27
+Caso solo después: B9-28
+
+## defects frente a b513-499d1c3 (cierre en serie con 272 casos)
+Antes:   272/272 detectados (499d1c3830752bbcf9c603a72ca98d84dc751144)
+Después: 272/272 detectados (1d07cedcde9fa2cd8192ba1f2095b59e23b385ea)
+Equivalentes: sin diferencias.

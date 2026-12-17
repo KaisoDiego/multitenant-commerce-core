@@ -1,0 +1,26 @@
+== test-db-1 (ecf40f9 frente a 499d1c3)
+Antes:   34 archivos, 726 pruebas (726 aprobadas)
+Después: 34 archivos, 726 pruebas (726 aprobadas)
+Equivalentes: sin diferencias.
+== test-db-2 (ecf40f9 frente a 499d1c3)
+Antes:   34 archivos, 726 pruebas (726 aprobadas)
+Después: 34 archivos, 726 pruebas (726 aprobadas)
+Equivalentes: sin diferencias.
+== test-db-3 (ecf40f9 frente a 499d1c3)
+Antes:   34 archivos, 726 pruebas (726 aprobadas)
+Después: 34 archivos, 726 pruebas (726 aprobadas)
+Equivalentes: sin diferencias.
+== test-audit (ecf40f9 frente a 499d1c3)
+Antes:   17 archivos, 182 pruebas (182 aprobadas)
+Después: 17 archivos, 182 pruebas (182 aprobadas)
+Equivalentes: sin diferencias.
+== unit (ecf40f9 frente a 499d1c3)
+Antes:   11 archivos, 117 pruebas (111 aprobadas)
+Después: 11 archivos, 117 pruebas (111 aprobadas)
+Equivalentes: sin diferencias.
+== defects
+Antes:   270/270 detectados (ecf40f9658a29465361d0351ca051477dce2cd0d)
+Después: 272/272 detectados (499d1c3830752bbcf9c603a72ca98d84dc751144)
+2 diferencias:
+Caso solo después: B9-27
+Caso solo después: B9-28

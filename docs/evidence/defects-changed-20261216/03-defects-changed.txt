@@ -1,0 +1,16 @@
+$ node defects/run.ts --changed=c002f57
+296 casos clasificados; anclajes y clases correctos.
+Cambios desde c002f57: 24 archivos; 5 casos relacionados.
+  B6A-10: cambió su prueba db/test/suspension.test.ts
+  B6A-11: cambió su prueba db/test/suspension.test.ts
+  B8-29: cambió su prueba db/test/inventory-concurrency.test.ts
+  B8-30: cambió su prueba db/test/inventory-concurrency.test.ts
+  B8-33: cambió su prueba db/test/inventory-concurrency.test.ts
+Base db: pasa (2 archivos, 19 pruebas; 28 s)
+B6A-10 DETECTADO (1 s) quitar el estado en app :: B6-26 suspensión contra una operación sensible, con el orden fijado > entre la autenticación y la entrada: denegada en todos sus comercios, y no aparece ninguno :: AssertionError: expected [ true, true ] to deeply equal [ false, false ]
+B6A-11 DETECTADO (9 s) quitar el bloqueo del estado :: B6-26 suspensión contra una operación sensible, con el orden fijado > primero change, con operaciones previas: true. La operación anterior termina; la posterior se rechaza :: Error: La conexión no llegó a esperar
+B8-29 DETECTADO (1 s) quitar el bloqueo del inventario :: B8-19 ciclos de §5.1 y bloqueos reales > lock_inventory toma la fila con FOR NO KEY UPDATE: otra conexión no la bloquea, pero sí la referencia :: AssertionError: expected [ 'ok', 'ok', 'ok' ] to deeply equal [ '55P03', '55P03', 'ok' ]
+B8-30 DETECTADO (1 s) saltarse la comprobacion de existencias :: B8-15 a B8-18 ajustes concurrentes > B8-16 diez restas de 1 a la vez sobre 5: cinco pasan, cinco GD017, queda 0 :: AssertionError: expected [ 'GD010', 'GD010', 'GD010', …(7) ] to deeply equal [ 'GD017', 'GD017', 'GD017', …(7) ]
+B8-33 DETECTADO (1 s) saltarse la version del recuento :: B8-15 a B8-18 ajustes concurrentes > B8-17 recuento con la versión leída antes de un ajuste: GD004; el ajuste no se pierde :: AssertionError: expected 'ok' to be 'GD004' // Object.is equality
+
+5/5 detectados por la prueba esperada. Informe: C:\saas-opt-tpc\.defects\2026-12-17T01-20-58-039Z\report.md

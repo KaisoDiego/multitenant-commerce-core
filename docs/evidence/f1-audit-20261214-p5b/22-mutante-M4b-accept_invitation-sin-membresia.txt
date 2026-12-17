@@ -1,0 +1,43 @@
+# Mutante M4b-accept_invitation-sin-membresia (docs/evidence/f1-audit-20261214-p5b/mutantes/M4b-accept_invitation-sin-membresia.sql) | commit d8d2400 | 2026-12-14T16:15:44-03:00
+$ DEFECT_SQL=<M4b-accept_invitation-sin-membresia> pnpm exec vitest run --config vitest.db.config.ts db/test/retry-authorization.test.ts -t "accept_invitation" --reporter=verbose
+ ✓ db/test/retry-authorization.test.ts > guard.accept_invitation: repetición con el mismo identificador de operación (A-05) > sin cambios: devuelve true y no escribe otra vez 187ms
+ ✓ db/test/retry-authorization.test.ts > guard.accept_invitation: repetición con el mismo identificador de operación (A-05) > usuario suspendido después de aceptar: false, sin escribir 125ms
+ × db/test/retry-authorization.test.ts > guard.accept_invitation: repetición con el mismo identificador de operación (A-05) > membresía revocada después de aceptar: false, sin escribir 86ms
+ × db/test/retry-authorization.test.ts > guard.accept_invitation: repetición con el mismo identificador de operación (A-05) > membresía suspendida después de aceptar: false, sin escribir 82ms
+ ✓ db/test/retry-authorization.test.ts > guard.accept_invitation: repetición con el mismo identificador de operación (A-05) > comercio suspendido después de aceptar: false, sin escribir 145ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected true to be false // Object.is equality
+- Expected
++ Received
+ Test Files  1 failed (1)
+      Tests  2 failed | 3 passed | 76 skipped (81)
+$ DEFECT_SQL=<M4b-accept_invitation-sin-membresia> pnpm exec vitest run --config vitest.audit.config.ts db/test/audit/p5.audit.test.ts -t "accept_invitation" --reporter=verbose
+ ✓ db/test/audit/p5.audit.test.ts > accept_invitation: repetición después de revocar (decisión 8, sin regla decidida para esta función) > usuario suspendido: resultado de la repetición y de una aceptación nueva; sin mutación 113ms
+ × db/test/audit/p5.audit.test.ts > accept_invitation: repetición después de revocar (decisión 8, sin regla decidida para esta función) > membresía revocada: resultado de la repetición y de una aceptación nueva; sin mutación 55ms
+ × db/test/audit/p5.audit.test.ts > accept_invitation: repetición después de revocar (decisión 8, sin regla decidida para esta función) > membresía suspendida: resultado de la repetición y de una aceptación nueva; sin mutación 50ms
+ ✓ db/test/audit/p5.audit.test.ts > accept_invitation: repetición después de revocar (decisión 8, sin regla decidida para esta función) > comercio suspendido: resultado de la repetición y de una aceptación nueva; sin mutación 53ms
+ ✓ db/test/audit/p5.audit.test.ts > accept_invitation: repetición después de revocar (decisión 8, sin regla decidida para esta función) > control: sin revocar, la repetición devuelve true y no escribe 33ms
+ ✓ db/test/audit/p5.audit.test.ts > accept_invitation: repetición después de revocar (decisión 8, sin regla decidida para esta función) > primera aceptación con el usuario ya suspendido o el comercio suspendido: false (la comprobación existe fuera de la repetición) 69ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected 'true' to be 'false' // Object.is equality
+Expected: "false"
+Received: "true"
+ Test Files  1 failed (1)
+      Tests  2 failed | 4 passed | 79 skipped (85)
+$ DEFECT_SQL=<M4b-accept_invitation-sin-membresia> pnpm exec vitest run --config vitest.audit.config.ts db/test/audit/p5b.audit.test.ts -t "A-05" --reporter=verbose
+ ✓ db/test/audit/p5b.audit.test.ts > A-05: aceptación nueva > true, membresía activa con el rol invitado, invitación aceptada, un registro y cadenas sin problemas 112ms
+ ✓ db/test/audit/p5b.audit.test.ts > A-05: repetición con el mismo identificador después de aceptar > usuario suspendido: false, sin escribir nada 94ms
+ × db/test/audit/p5b.audit.test.ts > A-05: repetición con el mismo identificador después de aceptar > membresía revocada: false, sin escribir nada 66ms
+ × db/test/audit/p5b.audit.test.ts > A-05: repetición con el mismo identificador después de aceptar > membresía suspendida: false, sin escribir nada 56ms
+ ✓ db/test/audit/p5b.audit.test.ts > A-05: repetición con el mismo identificador después de aceptar > comercio suspendido: false, sin escribir nada 63ms
+ ✓ db/test/audit/p5b.audit.test.ts > A-05: repetición con el mismo identificador después de aceptar > control sin cambios: true, sin escribir nada 41ms
+ × db/test/audit/p5b.audit.test.ts > A-05: repetición con el mismo identificador después de aceptar > reactivación con otra invitación: la repetición original sigue el estado vigente 89ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected 'true' to be 'false' // Object.is equality
+Expected: "false"
+Received: "true"
+AssertionError: expected [ 'true', 'true', 'active', …(4) ] to deeply equal [ 'false', 'true', 'active', …(4) ]
+- Expected
++ Received
+ Test Files  1 failed (1)
+      Tests  3 failed | 4 passed (7)

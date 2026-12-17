@@ -1,0 +1,40 @@
+# pnpm check en copia limpia, node:26.15.0-alpine, 2026-12-12
+
+Linux 6.18.58.1-microsoft-standard-WSL2 x86_64
+v26.15.0
+# 179ad69 test(db): check the reader process apart from its start time
+Done in 2m 21.1s using pnpm v12.29.0
+$ pnpm lint && pnpm build && pnpm typecheck && pnpm test
+$ oxlint --type-aware --deny-warnings
+Found 0 warnings and 0 errors.
+Finished in 1.9s on 116 files with 172 rules using 8 threads.
+$ tsc -b tsconfig.build.json
+$ tsc -p tsconfig.json
+$ vitest run
+
+ RUN  v5.1.2 /w
+
+ ✓ packages/domain/test/permissions.test.ts (2 tests) 12ms
+ ✓ packages/db/test/types.test.ts (1 test) 7ms
+ ✓ packages/application/test/application.test.ts (5 tests) 91ms
+ ✓ tests/boundaries.test.ts (18 tests) 61ms
+ ✓ apps/worker/test/worker.test.ts (8 tests) 219ms
+ ✓ apps/api/test/config.test.ts (18 tests) 33ms
+ ✓ apps/platform/test/config.test.ts (15 tests) 25ms
+ ✓ apps/api/test/app.test.ts (15 tests) 275ms
+ ✓ tests/processes.test.ts (10 tests) 6055ms
+   ✓ procesos compilados (10)
+     ✓ api no arranca con configuración inválida ni muestra secretos 750ms
+     ✓ worker no arranca con configuración inválida ni muestra secretos 311ms
+     ✓ la API arranca sin base de datos: viva, pero no disponible 795ms
+     ✓ la plataforma solo escucha en el propio equipo, y no arranca con la credencial de la API 1227ms
+     ✓ api no arranca con las credenciales de la plataforma ni de soporte 604ms
+     ✓ el worker arranca sin base de datos y lo informa 304ms
+     ✓ api se cierra de forma ordenada con SIGTERM 731ms
+     ✓ platform se cierra de forma ordenada con SIGTERM 728ms
+     ✓ worker se cierra de forma ordenada con SIGTERM 313ms
+
+ Test Files  9 passed (9)
+      Tests  92 passed (92)
+   Start at  02:41:12
+   Duration  6.39s (tests 65%, import 24%, transform 11%, worker 1%)

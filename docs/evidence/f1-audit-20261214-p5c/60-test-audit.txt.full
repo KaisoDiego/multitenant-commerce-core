@@ -1,0 +1,10 @@
+$ vitest run --config vitest.audit.config.ts
+
+ RUN  v5.1.2 C:/saas-audit-f1
+
+
+ Test Files  17 passed (17)
+      Tests  182 passed (182)
+   Start at  21:11:04
+   Duration  65.16s (tests 87%, import 13%)
+

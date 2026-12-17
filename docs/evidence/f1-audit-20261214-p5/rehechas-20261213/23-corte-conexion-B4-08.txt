@@ -1,0 +1,2 @@
+prestada: escuchadores de error=1 (solo el de discardingPool) | evento emitido entre consultas: sí («terminating connection due to administrator command») | pid 576 → 577
+pg.Pool sin envoltura: escuchadores de error en la prestada=0; un corte entre consultas sería una excepción no capturada

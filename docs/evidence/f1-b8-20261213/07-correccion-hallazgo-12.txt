@@ -1,0 +1,87 @@
+# Corrección del hallazgo 12: exclusión entre tablas bajo RLS, 2026-12-13, Windows 11, PostgreSQL 18 en contenedor
+
+## 1. Permisos efectivos (base local en 0010, consulta de solo lectura como superusuario)
+# INSERT y UPDATE con has_any_column_privilege: saas_guard tiene permisos por columna.
+rol            | inventory                       | inventory_movements             | inventory_availability_changes
+saas_app       | select                          | select                          | select
+saas_guard     | select, insert, update          | select, insert                  | select, insert
+saas_owner     | todos (dueño)                   | todos (dueño)                   | todos (dueño)
+saas_auth, saas_migrator, saas_platform, saas_resolver, saas_support, saas_worker: nada
+# Políticas: guard_access TO saas_guard USING (true) WITH CHECK (true) y tenant_isolation TO saas_app FOR SELECT
+#   (tenant_id = app.current_tenant()), en las tres tablas. Ninguna para saas_owner. RLS y FORCE en las tres.
+# Ningún rol saas_* es superusuario ni tiene BYPASSRLS. saas_guard y saas_owner no inician sesión.
+# Pertenencias: nadie es miembro de saas_guard; saas_migrator puede SET ROLE saas_owner (migraciones).
+# D3 y D4: SECURITY INVOKER, dueño saas_owner.
+# Conclusión: hoy solo saas_guard puede insertar registros (saas_owner no ve ni inserta: FORCE sin política), y
+# saas_guard ve todas las filas. Ningún rol real puede explotar el fallo; la garantía dependía de que nadie lo conceda.
+# La prueba «matriz de permisos efectivos» (db/test/inventory-data, B8-02) fija esta matriz en cada base de prueba.
+
+## 2. Sonda, antes de la corrección (árbol de trabajo sobre b818b06, sin 0011)
+# b8_probe, en transacción revertida: SELECT, INSERT en inventory_movements con política USING (true);
+# SELECT y UPDATE (updated_at) en inventory con política; SELECT en inventory_availability_changes SIN política.
+# Comprobado antes: la sonda ve el inventario y 0 filas de la otra tabla; el superusuario ve 1 (22012).
+# Operación: insertar un movimiento de la versión 2 de un inventario cuya versión 2 ya está en los cambios de
+# disponibilidad; luego SET CONSTRAINTS ALL IMMEDIATE.
+db/test/inventory-data.test.ts:594 AssertionError: expected [ 'ok', 'ok' ] to deeply equal [ 'ok', 'IN001' ]
+# => D4 aceptó el duplicado: la comprobación de «no existe» falló abierta.
+
+## 3. Corrección: db/migrations/0011_inventory_record_visibility.sql
+# D3 y D4 iguales que en 0008, con una precondición: si el rol que las ejecuta no es saas_guard ni superusuario
+# ni BYPASSRLS, IN001 ('inventory records can only be checked by a role that sees all of them').
+
+## 4. Sonda y casos, después de la corrección (mismo archivo, prueba «exclusión entre tablas»)
+# Sonda que escribe movimientos y no ve los cambios: ['ok', 'IN001']
+# Sonda que escribe cambios y no ve los movimientos: ['ok', 'IN001']
+# D3 aislado: registros de la versión 3 ya insertados sin disparadores, con un duplicado oculto; la sonda solo
+#   cambia el inventario: ['ok', 'IN001']; el superusuario, igual: ['ok', 'IN001']; sin duplicado: ['ok', 'ok']
+# saas_guard con contexto vacío, del comercio, de B y arbitrario, y el superusuario, en ambos sentidos: ['ok', 'IN001']
+# Confirmación real como saas_guard: COMMIT devuelve IN001 y la transacción entera se revierte.
+# Después: inventario, registros, productos, variantes y auditoría iguales que antes; reconciliación sin diferencias;
+# ni el rol de sonda ni sus políticas quedan en la base.
+
+## 5. Defectos de D3 y D4, repetidos sobre 0011
+ 8 DETECTADO (1) quitar D3 :: B8-06 disparadores bajo los roles reales y sin depender del contexto > saas_guard con el contexto vacío, con el de B y con un valor arbitrario; y el superusuario: el mismo resultado
+ 9 DETECTADO (1) desactivar D3 :: B8-06 disparadores bajo los roles reales y sin depender del contexto > saas_guard con el contexto vacío, con el de B y con un valor arbitrario; y el superusuario: el mismo resultado
+10 DETECTADO (1) quitar D4 en movimientos :: B8-31 trazabilidad obligatoria > D3 y D4 al confirmar: registro ausente, incoherente, en la tabla equivocada o sin cambio; dos cambios correctos pasan
+11 DETECTADO (1) quitar D4 en disponibilidad :: B8-06 disparadores bajo los roles reales y sin depender del contexto > saas_guard con el contexto vacío, con el de B y con un valor arbitrario; y el superusuario: el mismo resultado
+19 DETECTADO (1) D3 no compara quantity_before :: B8-31 trazabilidad obligatoria > D3 y D4 al confirmar: registro ausente, incoherente, en la tabla equivocada o sin cambio; dos cambios correctos pasan
+22 DETECTADO (1) D4 no bloquea el inventario :: B8-31 trazabilidad obligatoria > dos conexiones registran a la vez la misma versión, una en cada tabla: la segunda espera en D4 y falla al confirmar
+51 DETECTADO (1) D3 sin la precondicion de visibilidad :: B8-31 trazabilidad obligatoria > exclusión entre tablas: el duplicado de una versión ya registrada en la otra tabla se rechaza, también para un rol que no ve esa tabla
+52 DETECTADO (1) D4 sin la precondicion de visibilidad :: B8-31 trazabilidad obligatoria > exclusión entre tablas: el duplicado de una versión ya registrada en la otra tabla se rechaza, también para un rol que no ve esa tabla
+20 DETECTADO (1) D3 no compara available_before :: B8-31 trazabilidad obligatoria > D3 y D4 al confirmar: registro ausente, incoherente, en la tabla equivocada o sin cambio; dos cambios correctos pasan
+21 NO DETECTADO (0) D3 no mira la otra tabla :: 
+23 DETECTADO (1) D3 SECURITY DEFINER de saas_owner :: :694:17
+53 DETECTADO (1) D4 no mira la otra tabla :: B8-31 trazabilidad obligatoria > dos conexiones registran a la vez la misma versión, una en cada tabla: la segunda espera en D4 y falla al confirmar
+54 DETECTADO (1) D3 y D4 no miran la otra tabla :: B8-31 trazabilidad obligatoria > D3 y D4 al confirmar: registro ausente, incoherente, en la tabla equivocada o sin cambio; dos cambios correctos pasan
+# 23 falla cerrado en la preparación: 'inventory records can only be checked by a role that sees all of them'.
+# 20 se detecta con un caso nuevo: D2 admite subir la versión de un inventario simple sin cambiar la disponibilidad;
+#    un registro «de false a true» con el inventario en true pasa el CHECK y solo available_before lo rechaza.
+# 21 sigue sin detectarse y es equivalente: 53 (D4 sin su comprobación) se detecta solo; 54 (los dos a la vez) se
+#    detecta con «ajuste correcto con un duplicado en los cambios de disponibilidad». D4 cubre lo que comprueba el 21.
+
+## 6. Base local
+$ pnpm db:local up
+Base actualizada.
+$ pnpm db:check
+Sin problemas.
+$ pnpm inventory:reconcile
+{"time":"2026-12-13T18:14:46.327Z","service":"inventory","command":"reconcile","outcome":"ok","discrepancies":0}
+(código de salida 0)
+# 0011_inventory_record_visibility aplicada; D3 y D4 de la base contienen la precondición.
+
+## 7. Regresión (árbol de trabajo igual a 9a5b08a)
+$ pnpm check
+ Test Files  9 passed (9)
+      Tests  90 passed | 3 skipped (93)
+$ pnpm test:db (una pasada completa)
+ Test Files  31 passed (31)
+      Tests  639 passed (639)
+   Duration  448.52s (tests 96%, import 4%)
+exit 0
+# Carga de B8-19 en esa pasada (B8_LOAD_LOG):
+{"seed":20261213,"operations":500,"deadlocks":0,"retries":0,"busy":0
+{"seed":8,"operations":500,"deadlocks":0,"retries":0,"busy":0
+{"seed":424242,"operations":500,"deadlocks":0,"retries":0,"busy":0
+# Una pasada y no tres: 0011 solo añade una precondición que lee pg_roles; no cambia bloqueos, funciones de guard
+# ni el orden de las operaciones. La pasada cubre todas las bases de prueba, que aplican 0011, y la carga.
+# No se repitieron: pnpm check en Linux ni los 51 defectos completos; sí los 9 de D3 y D4 y los 4 nuevos (51 a 54).

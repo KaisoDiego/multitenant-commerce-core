@@ -1,0 +1,26 @@
+Comparación con la corrida del arreglo del pool (fa5b9ce, main sin la ventana). Comando: node scripts/compare-test-reports.ts vitest|defects <antes> <después>
+== test:db 1
+Antes:   34 archivos, 726 pruebas (726 aprobadas)
+Después: 34 archivos, 726 pruebas (726 aprobadas)
+Equivalentes: sin diferencias.
+== test:db 2
+Antes:   34 archivos, 726 pruebas (726 aprobadas)
+Después: 34 archivos, 726 pruebas (726 aprobadas)
+Equivalentes: sin diferencias.
+== test:db 3
+Antes:   34 archivos, 726 pruebas (726 aprobadas)
+Después: 34 archivos, 726 pruebas (726 aprobadas)
+Equivalentes: sin diferencias.
+== test:audit
+Antes:   17 archivos, 182 pruebas (182 aprobadas)
+Después: 17 archivos, 182 pruebas (182 aprobadas)
+Equivalentes: sin diferencias.
+== unit
+Antes:   10 archivos, 109 pruebas (106 aprobadas)
+Después: 10 archivos, 109 pruebas (106 aprobadas)
+Equivalentes: sin diferencias.
+== defects
+Antes:   270/270 detectados (fa5b9ce008db17e6edf5e1d16b6033a148e05d54)
+Después: 270/270 detectados (5fff21c1e2175518c80323c1ad0f6876256a2869)
+Equivalentes: sin diferencias.
+== primera corrida, sobre e495bfc (antes del arreglo): test:db 3 x 725/725 (246, 254, 249 s), test:audit 182/182, check Windows y Linux; pnpm defects detenido en la corrida base por B5-20 (hallazgo del pool, D-KIT-078)

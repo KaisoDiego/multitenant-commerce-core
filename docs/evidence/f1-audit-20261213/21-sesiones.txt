@@ -1,0 +1,5 @@
+owner sin factor: GET 403 second_factor_required | POST 403 second_factor_required | operator GET 200 | categorías=0
+revoke: 204 | sesiones antes=2 | vivas actual/copiada/otra=200/200/401
+revoke-others: 204 | vivas actual/otra=200/401
+sign-out: 204 | vivas actual/copiada=401/401
+password: 204  | vivas actual/otra=200/401

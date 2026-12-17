@@ -1,0 +1,12 @@
+# pnpm check en Linux: árbol de 42cad5b (git archive, sin .git), node:26.15.0-alpine, sin el socket de Docker, 2026-12-15T00:26:04+00:00
+# Red solo para la descarga autorizada por el usuario (igual que D-KIT-054, punto 4): pnpm@12.29.0 (packageManager) y las dependencias del lockfile tal como está. Sin apk ni git.
+Linux 6.18.58.1-microsoft-standard-WSL2 x86_64
+v26.15.0
+socket de Docker no montado
+Segmentation fault
+2e3f4d7a5c908c7a365ef23b0c9761b5ac3445f4aa5e563b9aeffcc1700b7438  pnpm-lock.yaml
+Segmentation fault
+2e3f4d7a5c908c7a365ef23b0c9761b5ac3445f4aa5e563b9aeffcc1700b7438  pnpm-lock.yaml
+exit=139
+Segmentation fault
+# Intento 2: pnpm murió con Segmentation fault (exit=139); diagnóstico en el informe, §2.2. Tercer intento autorizado por el usuario a las 2026-12-14T21:42:23-03:00.

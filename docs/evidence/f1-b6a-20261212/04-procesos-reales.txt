@@ -1,0 +1,41 @@
+# API compilada, comando de cuentas y comandos de auditoría, con personas inventadas, sobre afb6996
+
+la API con una credencial ajena no arranca: true
+health/ready                                                   200 
+dueña: entrar                                                  200 
+dueña sin segundo factor: ver su comercio                      403 second_factor_required
+dueña: preparar segundo factor                                 200 
+dueña: activarlo                                               204 
+dueña: entrar de nuevo                                         200 
+dueña: segundo factor                                          204 
+dueña: ver su comercio                                         200 
+dueña: comercio ajeno                                          404 not_found
+dueña: invitar sin confirmar la identidad                      403 identity_confirmation_required
+dueña: confirmar la identidad                                  204 
+dueña: cambiar el nombre sin versión                           400 version_required
+dueña: cambiar el nombre                                       200 
+dueña: repetir con la versión anterior                         409 stale_version
+dueña: invitar                                                 201 
+invitada: ver la invitación                                    200 
+invitada: otro correo                                          409 invitation_not_accepted
+invitada: crear cuenta y aceptar                               200 
+invitada: entrar                                               200 
+invitada: ver el comercio                                      200 
+invitada (operadora): ver miembros                             403 permission_denied
+enlace usado otra vez                                          404 invitation_not_found
+dueña: subir a la invitada a admin                             200 
+dueña: dejar el comercio sin Owner                             409 last_owner
+comando: suspender a la invitada (salida)                      0 
+invitada suspendida: su sesión                                 401 not_authenticated
+invitada suspendida: entrar                                    401 invalid_credentials
+comando: reactivar (salida)                                    0 
+invitada reactivada: la sesión anterior                        401 not_authenticated
+invitada reactivada: entrar                                    200 
+comando: reconcile (salida)                                    0 
+dueña: auditoría                                               200 
+acciones: chain.created, tenant.updated, invitation.created, invitation.accepted, member.changed
+registros sin secretos ni correos: true líneas: 74
+auditoría sin secretos ni correos: true
+audit check: salida 0, ok
+audit checkpoint: salida 0, confirmed
+audit verify: salida 0, ok

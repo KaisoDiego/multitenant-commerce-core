@@ -1,0 +1,23 @@
+# pnpm check en copia limpia, Windows 11, 2026-12-13
+
+# ce08f7a docs: authorize step 3 of the block 9 closing audit
+MINGW64_NT-10.0-26300
+v26.15.0
+12.29.0
+Done in 2.7s using pnpm v12.29.0
+== pnpm check
+$ pnpm lint && pnpm build && pnpm typecheck && pnpm test
+$ oxlint --type-aware --deny-warnings
+$ tsc -b tsconfig.build.json
+$ tsc -p tsconfig.json
+$ vitest run
+
+ RUN  v5.1.2 <copia-limpia>
+
+
+ Test Files  9 passed (9)
+      Tests  90 passed | 3 skipped (93)
+   Start at  17:32:08
+   Duration  8.98s (tests 59%, import 34%, transform 7%)
+
+EXIT check 0

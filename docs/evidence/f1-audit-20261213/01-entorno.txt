@@ -1,0 +1,25 @@
+== Fecha: 2026-12-13T20:21:56-03:00
+== Commit HEAD: 15c15ac97b2413f45f115d263bceb97af23907cc  rama: audit/f1
+== Sistema
+Microsoft Windows [Versi¢n 10.0.26300.10248]
+MINGW64_NT-10.0-26300 DESKTOP-42DGL0S 3.5.7-463ebcdc.x86_64 2025-03-03 17:26 UTC x86_64 Msys
+== Node: v26.15.0  (~/saas-comercios-herramientas/node-v26.15.0-win-x64/node)
+== pnpm: 12.29.0
+== .node-version: 26.15.0
+== Docker
+client 29.1.3 / server 29.1.3 (linux/amd64)
+== Contenedores (nombre, imagen, estado, puertos)
+saas-dev-pg18	postgres:18-alpine	Up 5 hours	127.0.0.1:55432->5432/tcp
+deploy-api-1	deploy-api	Exited (0) 2 months ago	
+deploy-ai-worker-1	deploy-ai-worker	Exited (0) 2 months ago	
+deploy-web-1	caddy:2-alpine	Exited (0) 2 months ago	
+deploy-db-1	postgres:16-alpine	Exited (0) 2 months ago	
+deploy-ollama-1	ollama/ollama:latest	Exited (0) 2 months ago	
+== Vol√∫menes saas-*
+saas-dev-pg18
+== saas-dev-pg18 ANTES
+2026-12-13T17:52:39.010481965Z 98575df8bb07c28be9127f74c7119bacce0e85b492c959ecd1a8ccf49232897e running
+== saas-test-pg18 (no debe existir: ninguna corrida en marcha)
+
+== Procesos node/vitest en marcha
+(ninguno)

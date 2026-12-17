@@ -1,0 +1,59 @@
+# pnpm test:db, Windows 11 contra PostgreSQL 18 en contenedor, 2026-12-13
+
+## Primera ronda, 6a445de: las tres pasadas fallan igual (3 pruebas de db/test/auth-schema esperaban la lista anterior de migraciones; ver evidencia, hallazgo 3)
+
+### Pasada 1
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  db/test/auth-schema.test.ts > B5-18 base nueva y base del bloque 4 > con un usuario para cada membresía, ambas llegan al mismo esquema y los datos siguen
+ FAIL  db/test/auth-schema.test.ts > B6-22 base nueva y base del bloque 5 con datos > ambas llegan al mismo esquema; cuentas, sesiones y membresías siguen, activas y sin confirmar
+ FAIL  db/test/auth-schema.test.ts > B6-22 base nueva y base de 6A con datos > ambas llegan al mismo esquema; comercios, auditoría y sesiones siguen, y las sesiones son del panel
+ Test Files  1 failed | 26 passed (27)
+      Tests  3 failed | 576 passed (579)
+   Duration  368.80s (tests 95%, import 5%)
+# salida 1
+
+### Pasada 2
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  db/test/auth-schema.test.ts > B5-18 base nueva y base del bloque 4 > con un usuario para cada membresía, ambas llegan al mismo esquema y los datos siguen
+ FAIL  db/test/auth-schema.test.ts > B6-22 base nueva y base del bloque 5 con datos > ambas llegan al mismo esquema; cuentas, sesiones y membresías siguen, activas y sin confirmar
+ FAIL  db/test/auth-schema.test.ts > B6-22 base nueva y base de 6A con datos > ambas llegan al mismo esquema; comercios, auditoría y sesiones siguen, y las sesiones son del panel
+ Test Files  1 failed | 26 passed (27)
+      Tests  3 failed | 576 passed (579)
+   Duration  361.28s (tests 95%, import 5%)
+# salida 1
+
+### Pasada 3
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  db/test/auth-schema.test.ts > B5-18 base nueva y base del bloque 4 > con un usuario para cada membresía, ambas llegan al mismo esquema y los datos siguen
+ FAIL  db/test/auth-schema.test.ts > B6-22 base nueva y base del bloque 5 con datos > ambas llegan al mismo esquema; cuentas, sesiones y membresías siguen, activas y sin confirmar
+ FAIL  db/test/auth-schema.test.ts > B6-22 base nueva y base de 6A con datos > ambas llegan al mismo esquema; comercios, auditoría y sesiones siguen, y las sesiones son del panel
+ Test Files  1 failed | 26 passed (27)
+      Tests  3 failed | 576 passed (579)
+   Duration  356.00s (tests 95%, import 5%)
+# salida 1
+
+## Segunda ronda, 390800a, tras corregir la prueba
+
+### Pasada 1
+# pasada 1, 390800a test(db): expect the catalogue migrations when upgrading older databases, 2026-12-13T01:43:27-03:00
+ Test Files  27 passed (27)
+      Tests  579 passed (579)
+   Start at  01:43:27
+   Duration  363.57s (tests 95%, import 5%)
+# salida 0
+
+### Pasada 2
+# pasada 2, 390800a test(db): expect the catalogue migrations when upgrading older databases, 2026-12-13T01:49:32-03:00
+ Test Files  27 passed (27)
+      Tests  579 passed (579)
+   Start at  01:49:32
+   Duration  350.50s (tests 96%, import 4%)
+# salida 0
+
+### Pasada 3
+# pasada 3, 390800a test(db): expect the catalogue migrations when upgrading older databases, 2026-12-13T01:55:23-03:00
+ Test Files  27 passed (27)
+      Tests  579 passed (579)
+   Start at  01:55:24
+   Duration  344.41s (tests 96%, import 4%)
+# salida 0

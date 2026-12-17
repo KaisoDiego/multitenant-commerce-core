@@ -1,0 +1,8 @@
+# Mutante L32-support_tenant-32s (docs/evidence/f1-audit-20261214-p5c/mutantes/L32-support_tenant-32s.sql) | commit 69b50ed | 2026-12-14T20:00:44-03:00
+$ DEFECT_SQL=<set> pnpm exec vitest run --config vitest.db.config.ts db/test/support-access.test.ts -t "B6-29" --reporter=verbose
+ ✓ db/test/support-access.test.ts > B6-29 un intento sirve para una sola transacción > ni otra transacción de la misma conexión, ni otra conexión, ni pasados 30 segundos 145ms
+ ✓ db/test/support-access.test.ts > B6-29 un intento sirve para una sola transacción > la misma hora de inicio en otro proceso no basta: cuentan los dos datos 24ms
+ ✓ db/test/support-access.test.ts > B6-29 un intento sirve para una sola transacción > B6-42 intento de otra persona, o segundo intento en la misma transacción 34ms
+ ✓ db/test/support-access.test.ts > B6-29 un intento sirve para una sola transacción > B6-42 un intento del comercio A no puede apuntar a una autorización de B 37ms
+ Test Files  1 passed (1)
+      Tests  4 passed | 49 skipped (53)

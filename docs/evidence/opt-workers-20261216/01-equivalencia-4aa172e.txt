@@ -1,0 +1,43 @@
+# Equivalencia de los dos trabajadores sobre una copia limpia de 4aa172e (Windows 11, Node 26.15.0, pnpm 12.29.0, Docker Desktop 29.1.3)
+# Precedida de pnpm preflight con código 0. Copia en la carpeta temporal del agente.
+
+2026-12-16 14:04:01 ref=4aa172e commit=4aa172ee7572d2798dad5ccffcc815aa98a29f6b node=v26.15.0 pnpm=12.29.0 timing=no
+2026-12-16 14:04:01 arbol db/migrations 22fc8261adf35c1abfce8cb2ffff7366011b2f65
+2026-12-16 14:04:01 arbol db/admin 36bdc56717126fb1b7a827414d05e312ce38dba2
+2026-12-16 14:04:01 arbol db/src f55e327a66506fb1acaeaf5709f149b06289c24c
+2026-12-16 14:04:02 arbol apps 103821f611d20cd85d855da8f5812b314686bb5f
+2026-12-16 14:04:02 arbol packages d18cbaec92af3580c9b6e99e30892d7a2bbf96a9
+2026-12-16 14:04:02 arbol pnpm-lock.yaml c677d615ac844527bda6b2659c1cb741d61dc224
+2026-12-16 14:04:02 contenedores en marcha: 
+2026-12-16 14:04:03 == install
+2026-12-16 14:04:07 install exit=0 segundos=4
+2026-12-16 14:04:07 == check-windows
+2026-12-16 14:04:26 check-windows exit=0 segundos=18
+2026-12-16 14:04:26 == unit-json
+2026-12-16 14:04:35 unit-json exit=0 segundos=9
+2026-12-16 14:04:35 == test-db-1
+2026-12-16 14:08:08 test-db-1 exit=0 segundos=213
+2026-12-16 14:08:08 == test-db-2
+2026-12-16 14:11:38 test-db-2 exit=0 segundos=210
+2026-12-16 14:11:38 == test-db-3
+2026-12-16 14:15:08 test-db-3 exit=0 segundos=210
+2026-12-16 14:15:09 == defects
+2026-12-16 14:38:52 defects exit=0 segundos=1424
+2026-12-16 14:38:55 == test-audit
+2026-12-16 14:40:25 test-audit exit=0 segundos=90
+2026-12-16 14:40:26 == check-linux
+2026-12-16 14:41:16 check-linux exit=0 segundos=49
+2026-12-16 14:41:17 contenedores al final: saas-dev-pg18 deploy-api-1 deploy-ai-worker-1 deploy-web-1 deploy-db-1 deploy-ollama-1 
+2026-12-16 14:41:17 fin
+
+## Reloj (vigilante saas-opt-clock)
+resumen 2026-12-16T17:41:00.413Z muestras=433722 retrocesos=73 mayor=57 ms deriva=-2643.5 ms
+
+## pnpm defects
+Base db: pasa (199 s)
+Base unit: pasa (1 s)
+269/269 detectados por la prueba esperada. Informe: <copia>/.defects/…/report.md
+- Contenedores reutilizados entre casos (D-KIT-073), salvo en los 29 que cambian archivos de db/. Sustituidos por cambios globales: ninguno.
+
+## Casos cuya prueba esperada cambió
+B6A-09 DETECTADO (3 s) quitar el estado en auth al entrar :: B6-09 usuario suspendido > al entrar, la misma respuesta que con la contraseña equivocada, también con segundo factor y al frenar :: ZodError: [

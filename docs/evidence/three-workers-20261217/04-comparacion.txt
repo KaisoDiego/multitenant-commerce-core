@@ -1,0 +1,29 @@
+## unit: control con dos frente a tres
+Antes:   13 archivos, 128 pruebas (122 aprobadas)
+Después: 13 archivos, 128 pruebas (122 aprobadas)
+Equivalentes: sin diferencias.
+
+## test-db-1: control con dos frente a tres
+Antes:   34 archivos, 726 pruebas (726 aprobadas)
+Después: 34 archivos, 726 pruebas (726 aprobadas)
+Equivalentes: sin diferencias.
+
+## test-db-2: control con dos frente a tres
+Antes:   34 archivos, 726 pruebas (726 aprobadas)
+Después: 34 archivos, 726 pruebas (726 aprobadas)
+Equivalentes: sin diferencias.
+
+## test-db-3: control con dos frente a tres
+Antes:   34 archivos, 726 pruebas (726 aprobadas)
+Después: 34 archivos, 726 pruebas (726 aprobadas)
+Equivalentes: sin diferencias.
+
+## test-audit: control con dos frente a tres
+Antes:   17 archivos, 182 pruebas (182 aprobadas)
+Después: 17 archivos, 182 pruebas (182 aprobadas)
+Equivalentes: sin diferencias.
+
+## defects: control con dos frente a tres
+Antes:   272/272 detectados (c720ee97d78368ce72bec8862cc5d104862bb24a)
+Después: 272/272 detectados (8e2a79e521fa793c3d5998d394f748a6e000a4c9)
+Equivalentes: sin diferencias.

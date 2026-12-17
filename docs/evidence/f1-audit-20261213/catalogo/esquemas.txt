@@ -1,0 +1,7 @@
+# esquemas
+# select n.nspname, pg_get_userbyid(n.nspowner) dueno, (select string_agg(format('%s:%s', case when x.grantee = 0 then 'PUBLIC' else pg_get_userbyid(x.grantee) end, x.privilege_type), ', ' order by 1) from aclexplode(coalesce(n.nspacl, acldefault('n', n.nspowner))) x) acl from pg_namespace n where n.nspname !~ '^pg_' and n.nspname <> 'information_schema' order by 1
+access | saas_resolver | saas_resolver:USAGE, saas_resolver:CREATE, saas_app:USAGE, saas_support:USAGE
+app | saas_owner | saas_owner:USAGE, saas_owner:CREATE, saas_app:USAGE, saas_resolver:USAGE, saas_guard:USAGE, saas_support:USAGE, saas_platform:USAGE
+auth | saas_owner | saas_owner:USAGE, saas_owner:CREATE, saas_auth:USAGE
+guard | saas_guard | saas_guard:USAGE, saas_guard:CREATE, saas_app:USAGE, saas_platform:USAGE
+public | pg_database_owner | pg_database_owner:USAGE, pg_database_owner:CREATE, saas_owner:USAGE, saas_owner:CREATE

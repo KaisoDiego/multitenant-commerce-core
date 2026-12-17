@@ -1,0 +1,8 @@
+{
+  "name": "@saas/db-tools",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": { "kysely": "0.29.9", "pg": "8.23.1" },
+  "devDependencies": { "@saas/application": "workspace:*", "@saas/db": "workspace:*", "@types/pg": "8.23.1" }
+}

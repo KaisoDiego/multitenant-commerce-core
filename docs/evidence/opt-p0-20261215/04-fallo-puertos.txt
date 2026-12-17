@@ -1,0 +1,34 @@
+# Fallo de la corrida base de `pnpm defects` en la copia de la rama (35d239b), 2026-12-15, D-KIT-067.
+# El registro original (.defects/current/baseline-db.log de la copia) lo sobrescribió la repetición. Esto es la
+# transcripción, sin cambios, de lo que se leyó de él y del informe JSON antes de repetir.
+
+Corrida base db: FALLA (566 s). Informe JSON: 711 pruebas, 710 aprobadas, 1 fallida.
+
+ FAIL  db/test/audit.test.ts > B6-18 y B6-43 alteraciones hechas por el administrador > cambiar result
+Error: Migración fallida
+ ❯ createProduct db/test/support/database.ts:123:73
+ ❯ db/test/audit.test.ts:17:8
+
+Caused by: Error: connect EADDRINUSE 127.0.0.1:55433
+ ❯ node_modules/.pnpm/pg-pool@3.14.0_pg@8.23.1/node_modules/pg-pool/index.js:45:11
+ ❯ PostgresDriver.acquireConnection node_modules/.pnpm/kysely@0.29.9/node_modules/kysely/dist/dialect/postgres/postgres-driver.js:23:24
+ ❯ (…) kysely/dist/migration/migrator.js:299:30  #ensureMigrationTableSchemaExists
+
+Serialized Error: { errno: -4091, code: 'EADDRINUSE', syscall: 'connect', address: '127.0.0.1', port: 55433 }
+
+ Test Files  1 failed | 30 passed (31)
+      Tests  1 failed | 710 passed (711)
+   Start at  01:59:01
+   Duration  564.88s (tests 96%, import 4%)
+
+# Diagnóstico (Windows, solo lectura)
+- Registro del sistema: evento TCP/IP 4227 a las 2026-12-15 01:59:56 («Error de TCP/IP al establecer una conexión
+  saliente porque el extremo local seleccionado se usó recientemente en la conexión al mismo extremo remoto…»,
+  agotamiento de puertos locales). Es el único evento 4227 o 4231 en las 6 horas anteriores; la línea base no lo tuvo.
+- Puertos dinámicos TCP: 49152, 16384 puertos (netsh int ipv4 show dynamicport tcp).
+- Tras el fallo: 525 conexiones en TIME_WAIT de 709. Durante la repetición, máximo muestreado 1887 sin fallo.
+- La rama, sin SAAS_TEST_TIMING, no abre conexiones nuevas: `timed` solo ejecuta el trabajo y `testFile` devuelve "".
+- Causa: entorno (riesgo R8). La conexión de destino es siempre la misma (127.0.0.1:55433), por lo que cada
+  conexión corta deja su puerto local en TIME_WAIT frente a ese mismo extremo; cuatro baterías seguidas
+  (3 × test:db y la corrida base) acumulan miles. Repetición solo de `pnpm defects` autorizada por el usuario:
+  269/269 detectados (02-equivalencia-rama-35d239b.txt).

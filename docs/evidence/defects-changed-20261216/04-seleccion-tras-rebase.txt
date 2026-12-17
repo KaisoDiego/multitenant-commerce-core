@@ -1,0 +1,40 @@
+298 casos clasificados; anclajes y clases correctos.
+Cambios desde c002f57: 36 archivos; 38 casos relacionados.
+  B5-00: cambió su prueba apps/api/test/db
+  B5-01: cambió su prueba apps/api/test/db
+  B5-02: cambió su prueba apps/api/test/db
+  B5-03: cambió su prueba apps/api/test/db
+  B5-04: cambió su prueba apps/api/test/db
+  B5-05: cambió su prueba apps/api/test/db
+  B5-06: cambió su prueba apps/api/test/db
+  B5-07: cambió su prueba apps/api/test/db
+  B5-08: cambió su prueba apps/api/test/db
+  B5-09: cambió su prueba apps/api/test/db
+  B5-10: cambió su prueba apps/api/test/db
+  B5-11: cambió su prueba apps/api/test/db
+  B5-12: cambió su prueba apps/api/test/db
+  B5-13: cambió su prueba apps/api/test/db
+  B5-14: cambió su prueba apps/api/test/db
+  B5-15: cambió su prueba apps/api/test/db
+  B5-16: cambió su prueba apps/api/test/db
+  B5-17: cambió su prueba apps/api/test/db
+  B5-18: cambió su prueba apps/api/test/db
+  B5-19: cambió su prueba apps/api/test/db
+  B5-20: cambió su prueba apps/api/test/db
+  B5-21: cambió su prueba apps/api/test/db
+  B5-22: cambió su prueba apps/api/test/db
+  B5-23: cambió su prueba apps/api/test/db
+  B5-24: cambió su prueba apps/api/test/db
+  B5-25: cambió su prueba apps/api/test/db
+  B5-27: cambió su prueba apps/api/test/db
+  B5-28: cambió su prueba apps/api/test/db
+  B5-29: cambió su prueba apps/api/test/db
+  B5-30: cambió su prueba apps/api/test/db
+  B5-31: cambió su prueba apps/api/test/db
+  B6A-10: cambió su prueba db/test/suspension.test.ts
+  B6A-11: cambió su prueba db/test/suspension.test.ts
+  B8-29: cambió su prueba db/test/inventory-concurrency.test.ts
+  B8-30: cambió su prueba db/test/inventory-concurrency.test.ts
+  B8-33: cambió su prueba db/test/inventory-concurrency.test.ts
+  B9-27: caso nuevo; cambió su prueba apps/api/test/db/auth.test.ts
+  B9-28: caso nuevo; cambió su prueba apps/api/test/db/auth.test.ts

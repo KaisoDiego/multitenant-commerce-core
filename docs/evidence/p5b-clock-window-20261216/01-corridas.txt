@@ -1,0 +1,17 @@
+== pasada 1
+ Test Files  17 passed (17)
+      Tests  182 passed (182)
+   Duration  69.28s (tests 84%, import 15%, transform 1%)
+== pasada 2
+ Test Files  17 passed (17)
+      Tests  182 passed (182)
+   Duration  67.79s (tests 86%, import 14%)
+== pasada 3
+ Test Files  17 passed (17)
+      Tests  182 passed (182)
+   Duration  68.22s (tests 86%, import 14%)
+== control negativo (created_at +10 s)
+     × retroceso simulado de 700 ms: la misma pendiente queda fuera de reconcile(0) hasta que el reloj la alcanza 6197ms
+      Tests  1 failed | 1 passed (2)
+== archivo restaurado
+      Tests  2 passed (2)

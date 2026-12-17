@@ -1,0 +1,12 @@
+# p5.audit.test.ts sola, tras ajustarla al linter (sin cambiar lo que comprueba)  2026-12-14T15:36:22Z
+# Intento anterior: Docker parado tras el reinicio del equipo (contraseña del contenedor de pruebas redactada en ese registro, ya reemplazado)
+
+ RUN  v5.1.2 C:/saas-audit-f1
+
+
+ Test Files  1 passed (1)
+      Tests  85 passed (85)
+   Start at  12:36:23
+   Duration  11.73s (tests 92%, transform 4%, import 4%)
+
+exit=0

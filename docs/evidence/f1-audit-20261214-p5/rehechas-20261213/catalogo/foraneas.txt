@@ -1,0 +1,37 @@
+# foraneas
+# select con.conname, format('%s.%s', cn.nspname, c.relname) hija, format('%s.%s', pn.nspname, p.relname) padre, array(select a.attname::text from unnest(con.conkey) k join pg_attribute a on a.attrelid = con.conrelid and a.attnum = k) cols, array(select a.attname::text from unnest(con.confkey) k join pg_attribute a on a.attrelid = con.confrelid and a.attnum = k) cols_padre, exists (select from pg_attribute a where a.attrelid = con.conrelid and a.attname = 'tenant_id') hija_con_tenant, exists (select from pg_attribute a where a.attrelid = con.confrelid and a.attname = 'tenant_id') padre_con_tenant from pg_constraint con join pg_class c on c.oid = con.conrelid join pg_namespace cn on cn.oid = c.relnamespace join pg_class p on p.oid = con.confrelid join pg_namespace pn on pn.oid = p.relnamespace where con.contype = 'f' and cn.nspname = any($1) order by 2, 1
+account_operations_replaces_fkey | app.account_operations | app.account_operations | ["replaces"] | ["id"] | false | false
+audit_chains_tenant_id_fkey | app.audit_chains | app.tenants | ["tenant_id"] | ["id"] | true | false
+audit_logs_chain_id_fkey | app.audit_logs | app.audit_chains | ["chain_id"] | ["id"] | true | true
+audit_logs_chain_tenant_fkey | app.audit_logs | app.audit_chains | ["chain_id","tenant_id"] | ["id","tenant_id"] | true | true
+audit_logs_tenant_id_fkey | app.audit_logs | app.tenants | ["tenant_id"] | ["id"] | true | false
+catalog_skus_product_fkey | app.catalog_skus | app.products | ["tenant_id","product_id","product_mode"] | ["tenant_id","id","sale_mode"] | true | true
+catalog_skus_tenant_id_fkey | app.catalog_skus | app.tenants | ["tenant_id"] | ["id"] | true | false
+catalog_skus_variant_fkey | app.catalog_skus | app.product_variants | ["tenant_id","variant_id"] | ["tenant_id","id"] | true | true
+categories_tenant_id_fkey | app.categories | app.tenants | ["tenant_id"] | ["id"] | true | false
+integrations_tenant_id_fkey | app.integrations | app.tenants | ["tenant_id"] | ["id"] | true | false
+inventory_product_fkey | app.inventory | app.products | ["tenant_id","product_id","product_mode"] | ["tenant_id","id","sale_mode"] | true | true
+inventory_product_scale_fkey | app.inventory | app.products | ["tenant_id","product_id","quantity_scale"] | ["tenant_id","id","quantity_scale"] | true | true
+inventory_variant_fkey | app.inventory | app.product_variants | ["tenant_id","variant_id"] | ["tenant_id","id"] | true | true
+inventory_variant_scale_fkey | app.inventory | app.product_variants | ["tenant_id","variant_id","quantity_scale"] | ["tenant_id","id","quantity_scale"] | true | true
+inventory_availability_changes_inventory_fkey | app.inventory_availability_changes | app.inventory | ["tenant_id","inventory_id"] | ["tenant_id","id"] | true | true
+inventory_movements_inventory_fkey | app.inventory_movements | app.inventory | ["tenant_id","inventory_id"] | ["tenant_id","id"] | true | true
+invitations_tenant_id_fkey | app.invitations | app.tenants | ["tenant_id"] | ["id"] | true | false
+invitations_tenant_id_invited_by_fkey | app.invitations | app.memberships | ["tenant_id","invited_by"] | ["tenant_id","user_id"] | true | true
+memberships_tenant_id_fkey | app.memberships | app.tenants | ["tenant_id"] | ["id"] | true | false
+memberships_user_id_fkey | app.memberships | auth.users | ["user_id"] | ["id"] | true | false
+platform_admins_user_id_fkey | app.platform_admins | auth.users | ["user_id"] | ["id"] | false | false
+product_variants_currency_fkey | app.product_variants | app.currencies | ["currency","currency_minor_units"] | ["code","minor_units"] | true | false
+product_variants_product_fkey | app.product_variants | app.products | ["tenant_id","product_id","sale_mode"] | ["tenant_id","id","sale_mode"] | true | true
+product_variants_tenant_currency_fkey | app.product_variants | app.tenants | ["tenant_id","currency"] | ["id","currency"] | true | false
+products_category_fkey | app.products | app.categories | ["tenant_id","category_id"] | ["tenant_id","id"] | true | true
+products_currency_fkey | app.products | app.currencies | ["currency","currency_minor_units"] | ["code","minor_units"] | true | false
+products_tenant_currency_fkey | app.products | app.tenants | ["tenant_id","currency"] | ["id","currency"] | true | false
+support_accesses_tenant_id_grant_id_fkey | app.support_accesses | app.support_grants | ["tenant_id","grant_id"] | ["tenant_id","id"] | true | true
+support_grants_requested_by_fkey | app.support_grants | app.platform_admins | ["requested_by"] | ["user_id"] | true | false
+support_grants_tenant_id_fkey | app.support_grants | app.tenants | ["tenant_id"] | ["id"] | true | false
+tenants_currency_fkey | app.tenants | app.currencies | ["currency"] | ["code"] | false | false
+user_states_user_id_fkey | app.user_states | auth.users | ["user_id"] | ["id"] | false | false
+accounts_user_id_fkey | auth.accounts | auth.users | ["user_id"] | ["id"] | false | false
+sessions_user_id_fkey | auth.sessions | auth.users | ["user_id"] | ["id"] | false | false
+two_factors_user_id_fkey | auth.two_factors | auth.users | ["user_id"] | ["id"] | false | false

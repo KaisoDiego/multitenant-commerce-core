@@ -1,0 +1,75 @@
+# Mutante O1-own_support_grants-ascendente (docs/evidence/f1-audit-20261214-p5c/mutantes/O1-own_support_grants-ascendente.sql) | commit 69b50ed | 2026-12-14T19:59:55-03:00
+$ DEFECT_SQL=<set> pnpm exec vitest run --config vitest.db.config.ts db/test/support-access.d8d2400.test.ts apps/platform/test/db/support-access.d8d2400.test.ts  --reporter=verbose
+ ✓ db/test/support-access.d8d2400.test.ts > B6-13 y B6-14 sin registro previo no se ve nada; con él, solo ese comercio y ese grupo > cada grupo abre su tabla y ninguna otra 136ms
+ ✓ db/test/support-access.d8d2400.test.ts > B6-13 y B6-14 sin registro previo no se ve nada; con él, solo ese comercio y ese grupo > B6-14 grupo no autorizado, o comercio y autorización que no son suyos 50ms
+ ✓ db/test/support-access.d8d2400.test.ts > B6-13 y B6-14 sin registro previo no se ve nada; con él, solo ese comercio y ese grupo > A1: fijar a mano el contexto del comercio no abre nada, ni antes ni después de un intento 48ms
+ ✓ db/test/support-access.d8d2400.test.ts > B6-13 y B6-14 sin registro previo no se ve nada; con él, solo ese comercio y ese grupo > registro todavía sin confirmar, o revertido: cero filas 30ms
+ ✓ db/test/support-access.d8d2400.test.ts > B6-13 y B6-14 sin registro previo no se ve nada; con él, solo ese comercio y ese grupo > autorización vencida: no se abre otro intento, y el ya abierto deja de ver en la consulta siguiente 43ms
+ ✓ db/test/support-access.d8d2400.test.ts > B6-13 y B6-14 sin registro previo no se ve nada; con él, solo ese comercio y ese grupo > autorización revocada por el Owner: no se abre otro intento, y el ya abierto deja de ver en la consulta siguiente 67ms
+ ✓ db/test/support-access.d8d2400.test.ts > B6-13 y B6-14 sin registro previo no se ve nada; con él, solo ese comercio y ese grupo > autorización cerrada por quien la pidió: no se abre otro intento, y el ya abierto deja de ver en la consulta siguiente 62ms
+ ✓ db/test/support-access.d8d2400.test.ts > B6-13 y B6-14 sin registro previo no se ve nada; con él, solo ese comercio y ese grupo > autorización de una persona suspendida: no se abre otro intento, y el ya abierto deja de ver en la consulta siguiente 68ms
+ ✓ db/test/support-access.d8d2400.test.ts > B6-13 y B6-14 sin registro previo no se ve nada; con él, solo ese comercio y ese grupo > autorización de un comercio suspendido: no se abre otro intento, y el ya abierto deja de ver en la consulta siguiente 63ms
+ ✓ db/test/support-access.d8d2400.test.ts > B6-13 y B6-14 sin registro previo no se ve nada; con él, solo ese comercio y ese grupo > solicitud sin responder, rechazada o caducada: no abre 87ms
+ ✓ db/test/support-access.d8d2400.test.ts > B6-13 y B6-14 sin registro previo no se ve nada; con él, solo ese comercio y ese grupo > administrador retirado: no abre intentos, aunque su autorización siga vigente 41ms
+ ✓ db/test/support-access.d8d2400.test.ts > B6-29 un intento sirve para una sola transacción > ni otra transacción de la misma conexión, ni otra conexión, ni pasados 30 segundos 96ms
+ ✓ db/test/support-access.d8d2400.test.ts > B6-29 un intento sirve para una sola transacción > la misma hora de inicio en otro proceso no basta: cuentan los dos datos 24ms
+ ✓ db/test/support-access.d8d2400.test.ts > B6-29 un intento sirve para una sola transacción > B6-42 intento de otra persona, o segundo intento en la misma transacción 31ms
+ ✓ db/test/support-access.d8d2400.test.ts > B6-29 un intento sirve para una sola transacción > B6-42 un intento del comercio A no puede apuntar a una autorización de B 38ms
+ ✓ db/test/support-access.d8d2400.test.ts > B6-15 y B6-44 nadie reúne pedir, aprobar y leer > quien pide no puede aprobar, aunque sea Owner; otro Owner sí 49ms
+ ✓ db/test/support-access.d8d2400.test.ts > B6-15 y B6-44 nadie reúne pedir, aprobar y leer > ni siquiera escribiendo como dueño de las funciones se aprueba la propia solicitud o se alarga el plazo 35ms
+ ✓ db/test/support-access.d8d2400.test.ts > B6-15 y B6-44 nadie reúne pedir, aprobar y leer > saas_platform no puede: select guard.decide_support(null, null, 'approved', null, null) 1ms
+ ✓ db/test/support-access.d8d2400.test.ts > B6-15 y B6-44 nadie reúne pedir, aprobar y leer > saas_platform no puede: update app.support_grants set status = 'approved' 9ms
+ ✓ db/test/support-access.d8d2400.test.ts > B6-15 y B6-44 nadie reúne pedir, aprobar y leer > saas_platform no puede: update app.support_grants set scopes = '{audit}', duration_minutes = 240 9ms
+ ✓ db/test/support-access.d8d2400.test.ts > B6-15 y B6-44 nadie reúne pedir, aprobar y leer > saas_platform no puede: select * from app.support_grants 10ms
+ ✓ db/test/support-access.d8d2400.test.ts > B6-15 y B6-44 nadie reúne pedir, aprobar y leer > saas_platform no puede: select * from app.audit_logs 10ms
+ ✓ db/test/support-access.d8d2400.test.ts > B6-15 y B6-44 nadie reúne pedir, aprobar y leer > saas_platform no puede: select * from access.enter_as_support(null, null) 8ms
+ ✓ db/test/support-access.d8d2400.test.ts > B6-15 y B6-44 nadie reúne pedir, aprobar y leer > saas_support no puede: select guard.open_support_access(null, null, null, null, null, null, null) 1ms
+ ✓ db/test/support-access.d8d2400.test.ts > B6-15 y B6-44 nadie reúne pedir, aprobar y leer > saas_support no puede: select guard.request_support(null, null, null, null, null, null, null) 1ms
+ ✓ db/test/support-access.d8d2400.test.ts > B6-15 y B6-44 nadie reúne pedir, aprobar y leer > saas_support no puede: insert into app.support_accesses (id) values (gen_random_uuid()) 8ms
+ ✓ db/test/support-access.d8d2400.test.ts > B6-15 y B6-44 nadie reúne pedir, aprobar y leer > saas_support no puede: update app.support_grants set expires_at = now() 10ms
+ ✓ db/test/support-access.d8d2400.test.ts > B6-15 y B6-44 nadie reúne pedir, aprobar y leer > saas_support no puede: select * from app.support_grants 9ms
+ ✓ db/test/support-access.d8d2400.test.ts > B6-15 y B6-44 nadie reúne pedir, aprobar y leer > saas_support no puede: select * from app.support_accesses 9ms
+ ✓ db/test/support-access.d8d2400.test.ts > B6-15 y B6-44 nadie reúne pedir, aprobar y leer > saas_support no puede: select * from app.invitations 10ms
+ ✓ db/test/support-access.d8d2400.test.ts > B6-15 y B6-44 nadie reúne pedir, aprobar y leer > saas_support no puede: select credentials_ref from app.integrations 9ms
+ ✓ db/test/support-access.d8d2400.test.ts > B6-15 y B6-44 nadie reúne pedir, aprobar y leer > saas_support no puede: update app.memberships set role = 'owner' 9ms
+ ✓ db/test/support-access.d8d2400.test.ts > B6-15 y B6-44 nadie reúne pedir, aprobar y leer > saas_support no puede: delete from app.audit_logs 9ms
+ ✓ db/test/support-access.d8d2400.test.ts > B6-15 y B6-44 nadie reúne pedir, aprobar y leer > saas_support no puede: select * from access.enter_as_member(null, null) 8ms
+ ✓ db/test/support-access.d8d2400.test.ts > B6-15 y B6-44 nadie reúne pedir, aprobar y leer > saas_app no puede: select guard.request_support(null, null, null, null, null, null, null) 1ms
+ ✓ db/test/support-access.d8d2400.test.ts > B6-15 y B6-44 nadie reúne pedir, aprobar y leer > saas_app no puede: select guard.open_support_access(null, null, null, null, null, null, null) 8ms
+ ✓ db/test/support-access.d8d2400.test.ts > B6-15 y B6-44 nadie reúne pedir, aprobar y leer > saas_app no puede: select * from access.enter_as_support(null, null) 8ms
+ ✓ db/test/support-access.d8d2400.test.ts > B6-15 y B6-44 nadie reúne pedir, aprobar y leer > saas_app no puede: select access.support_tenant('members') 8ms
+ ✓ db/test/support-access.d8d2400.test.ts > B6-15 y B6-44 nadie reúne pedir, aprobar y leer > soporte no escribe ni siquiera con un intento vigente 71ms
+ ✓ db/test/support-access.d8d2400.test.ts > B6-15 y B6-44 nadie reúne pedir, aprobar y leer > la solicitud fija límites: grupos conocidos, de 1 minuto a 4 horas, motivo sin correos, y una a la vez 185ms
+ × db/test/support-access.d8d2400.test.ts > B6-15 y B6-44 nadie reúne pedir, aprobar y leer > A3: cada persona ve solo lo suyo, con el estado real, y nada si ya no es administradora 43ms
+ ✓ db/test/support-access.d8d2400.test.ts > B6-30 y B6-31 registro durable y resultado > B6-31 aunque la sesión pida confirmación asíncrona, la del registro es síncrona 24ms
+ ✓ db/test/support-access.d8d2400.test.ts > B6-30 y B6-31 registro durable y resultado > B6-31 sin fsync en el servidor, no se registra ni se lee 54ms
+ ✓ db/test/support-access.d8d2400.test.ts > B6-30 y B6-31 registro durable y resultado > el resultado se anota una vez; repetirlo devuelve el primero 111ms
+ ✓ db/test/support-access.d8d2400.test.ts > B6-30 y B6-31 registro durable y resultado > sin resultado, a los cinco minutos figura como desconocido, y quien llegue tarde no recibe «completada» 51ms
+ ✓ db/test/support-access.d8d2400.test.ts > B6-30 y B6-31 registro durable y resultado > cada paso queda en la cadena del comercio, con quién, por qué y el mismo identificador de intento 41ms
+ ✓ db/test/support-access.d8d2400.test.ts > B6-30 y B6-31 registro durable y resultado > B6-16 si la auditoría no se puede escribir, no hay intento ni lectura 31ms
+ ✓ db/test/support-access.d8d2400.test.ts > B6-30 y B6-31 registro durable y resultado > B6-43 con la cadena del comercio en duda, soporte queda detenido 50ms
+ ✓ db/test/support-access.d8d2400.test.ts > B6-30 y B6-31 registro durable y resultado > B6-43 con la cadena de la plataforma en duda, soporte queda detenido 49ms
+ ✓ db/test/support-access.d8d2400.test.ts > concurrencia > revocar a la vez que se abre un intento: en ningún orden se lee después de la revocación 115ms
+ ✓ db/test/support-access.d8d2400.test.ts > concurrencia > dos Owner que deciden a la vez: una sola decisión 315ms
+ ✓ db/test/support-access.d8d2400.test.ts > concurrencia > 20 solicitudes iguales a la vez: una sola abierta; repetir la misma operación devuelve la misma 129ms
+ ✓ db/test/support-access.d8d2400.test.ts > B6-30 caída brusca de PostgreSQL > justo tras confirmar el intento, sigue ahí al arrancar 3127ms
+ ✓ apps/platform/test/db/support-access.d8d2400.test.ts > recorrido completo > se pide, un Owner aprueba, se lee solo lo autorizado y todo queda en la auditoría del comercio 291ms
+ ✓ apps/platform/test/db/support-access.d8d2400.test.ts > B6-13 y B6-14 denegaciones por la ruta real > rechazada, revocada, vencida, caducada sin responder o de otra persona 852ms
+ ✓ apps/platform/test/db/support-access.d8d2400.test.ts > B6-13 y B6-14 denegaciones por la ruta real > un grupo no autorizado, y un comercio ajeno para quien aprueba 683ms
+ ✓ apps/platform/test/db/support-access.d8d2400.test.ts > B6-13 y B6-14 denegaciones por la ruta real > solo un Owner con la identidad confirmada decide; ni Admin ni Operador ven las solicitudes 1264ms
+ ✓ apps/platform/test/db/support-access.d8d2400.test.ts > B6-13 y B6-14 denegaciones por la ruta real > B6-15 quien pide no aprueba su solicitud, aunque sea Owner; ni amplía grupos o plazo 177ms
+ ✓ apps/platform/test/db/support-access.d8d2400.test.ts > B6-30 registro previo y fallos > sin poder registrar, no se lee nada 44ms
+ ✓ apps/platform/test/db/support-access.d8d2400.test.ts > B6-30 registro previo y fallos > si la lectura falla, el intento queda con su resultado 72ms
+ ✓ apps/platform/test/db/support-access.d8d2400.test.ts > B6-30 registro previo y fallos > si no se puede anotar el resultado, los datos no se entregan; a los cinco minutos, resultado desconocido 64ms
+ ✓ apps/platform/test/db/support-access.d8d2400.test.ts > B6-30 registro previo y fallos > conexión perdida justo al confirmar el registro: no se entrega nada y el intento consta 242ms
+ ✓ apps/platform/test/db/support-access.d8d2400.test.ts > B6-30 registro previo y fallos > conexión lectora perdida al terminar: los datos no se entregan y queda como fallida 247ms
+ ✓ apps/platform/test/db/support-access.d8d2400.test.ts > B6-30 registro previo y fallos > toda respuesta con datos tiene un intento confirmado antes de leer 229ms
+ ✓ apps/platform/test/db/support-access.d8d2400.test.ts > revocación con consultas en curso > ninguna consulta enviada después de revoke devuelve datos 760ms
+ ✓ apps/platform/test/db/support-access.d8d2400.test.ts > revocación con consultas en curso > ninguna consulta enviada después de suspend devuelve datos 765ms
+ ✓ apps/platform/test/db/support-access.d8d2400.test.ts > B6-19 respuestas, registros y auditoría > sin contraseñas, códigos, correos ni secretos, salvo la entrega única 397ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { …(2) } to deeply equal { …(2) }
+- Expected
++ Received
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 66 passed (67)

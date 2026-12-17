@@ -1,0 +1,75 @@
+# Mediciones de P2 en el árbol de trabajo (Windows, Node 26.15.0); los commits 912e791..5b94108
+
+## Prueba de plantilla sola: pnpm test:db db/test/template.test.ts
+Primera vez: 1 fallo, solo el orden de los permisos de la base en el volcado (GRANT CONNECT a saas_migrator y saas_worker en otra posición). Corregido: la copia concede en el orden de la plantilla (aclexplode with ordinality).
+Después: 3/3, 9,7 s
+
+## pnpm test:db con maxWorkers: 2 y SAAS_TEST_TIMING (una pasada)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  2 failed | 32 passed (34)
+      Tests  2 failed | 723 passed (725)
+   Duration  210.12s (tests 95%, import 5%)
+ FAIL  db/test/retries.test.ts > B6-25 bloqueos > un bloqueo mutuo provocado desde fuera: se repite y termina bien, una sola vez
+ FAIL  apps/api/test/db/suspension.test.ts > B6-09 usuario suspendido > al entrar, la misma respuesta que con la contraseña equivocada, también con segundo factor y al frenar
+B6-25 (db/test/retries.test.ts:86): expected +0 to be 1. deadlocks() lee pg_stat_database tras una pausa fija de 1,2 s; el reintento sí ocurrió (la aserción anterior, warnings, pasó).
+B6-09 (apps/api/test/db/suspension.test.ts:87): Retry-After '2' frente a '1' en el séptimo intento de la segunda cuenta.
+Las dos solas, en serie (--maxWorkers=1 retries + suspension): 17/17, 46,9 s. Decisión del usuario: D-KIT-071, un trabajador.
+
+### Marcas de tiempo de esa pasada (fase, llamadas, total)
+db.migrate               25    41.9 s media 1677 ms
+api.create-account      315    38.5 s media 122 ms
+db.drop                 161    37.6 s media 234 ms
+server.wait               4    21.4 s media 5361 ms
+server.kill-restart       3     8.4 s media 2796 ms
+db.create                90     5.1 s media 56 ms
+db.passwords             90     4.1 s media 45 ms
+db.copy                  72     4.0 s media 56 ms
+db.install-guard         26     2.5 s media 98 ms
+db.check-functions       72     2.4 s media 33 ms
+db.acl                   72     2.3 s media 32 ms
+db.template-build         1     2.2 s media 2239 ms
+db.roles                 90     2.2 s media 25 ms
+server.run                4     1.9 s media 471 ms
+db.install-access        26     1.4 s media 54 ms
+server.teardown           1     0.7 s media 710 ms
+db.roles-lock            93     0.2 s media 2 ms
+db.close-pools          162     0.0 s media 0 ms
+
+## pnpm test:db con maxWorkers: 1 y SAAS_TEST_TIMING (una pasada)
+ Test Files  34 passed (34)
+      Tests  725 passed (725)
+   Duration  381.20s (tests 95%, import 5%)
+
+### Marcas de tiempo de esa pasada
+api.create-account      315    40.1 s media 127 ms
+db.migrate               25    38.3 s media 1531 ms
+server.wait               4    21.4 s media 5355 ms
+db.drop                 161    13.4 s media 83 ms
+server.kill-restart       3     8.3 s media 2766 ms
+db.create                90     4.4 s media 49 ms
+db.copy                  72     3.8 s media 53 ms
+db.passwords             90     3.8 s media 42 ms
+db.install-guard         26     2.2 s media 86 ms
+db.acl                   72     2.1 s media 30 ms
+db.check-functions       72     2.1 s media 29 ms
+server.run                4     2.0 s media 496 ms
+db.roles                 90     2.0 s media 22 ms
+db.template-build         1     2.0 s media 1963 ms
+db.install-access        26     1.3 s media 49 ms
+server.teardown           1     0.7 s media 735 ms
+db.roles-lock            93     0.1 s media 1 ms
+db.close-pools          162     0.0 s media 0 ms
+
+## Control negativo, en la copia desechable C:\saas-opt-p2, restaurada después con git checkout
+(a) sin volver a dar los permisos de la base a la copia:
+Error: Los permisos de t_948d8660e4b241aba99044b73145a10f no son los de la plantilla
+      Tests  3 skipped (3)
+    exit=1: la comprobación de copyTemplate lo detecta
+(b) sin volver a darlos y sin la comprobación:
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  db/test/template.test.ts > plantilla de las pruebas > el esquema, las funciones, las políticas y los permisos son los mismos
+- GRANT CONNECT ON DATABASE <base> TO saas_app
+    exit=1: la prueba de plantilla lo detecta por su cuenta
+
+## Memoria por contenedor (docker stats cada 5 s, máximo)
+Línea base: saas-test-pg18 99,6 MiB. P2: contenedor compartido 99,3-100,0 MiB; aislados hasta 79,5 MiB

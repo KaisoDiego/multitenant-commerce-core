@@ -1,0 +1,29 @@
+# Base local de los bloques anteriores (contenedor saas-dev-pg18), actualizada a 0008, 0009 y 0010, 2026-12-13
+
+$ pnpm db:local up
+Base actualizada.
+$ pnpm db:check
+Sin problemas.
+$ pnpm inventory:reconcile
+{"time":"2026-12-13T17:54:34.620Z","service":"inventory","command":"reconcile","outcome":"ok","discrepancies":0}
+(código de salida 0)
+
+# Migraciones aplicadas y recuentos (consulta como superusuario, solo lectura):
+0001_tenancy
+0002_auth
+0003_membership_user
+0004_members_audit
+0005_platform_support
+0006_catalog
+0007_tenant_currency
+0008_inventory
+0009_inventory_products
+0010_inventory_variants
+productos 0
+variantes 0
+inventarios 0, simples 0
+elementos sin inventario 0
+diferencias de la reconciliación 0
+
+# La base local no tenía productos: el relleno de 0009 y 0010 se aplicó sobre cero filas. El relleno con
+# datos se prueba en B8-25 (db/test/inventory-migration), con el migrador real sobre una base desechable.

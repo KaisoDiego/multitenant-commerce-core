@@ -1,0 +1,7 @@
+# pnpm defects | commit d8d2400 (código = 5c89a52) | inicio 2026-12-14T20:42:25+00:00
+$ node defects/run.ts
+290 casos clasificados; anclajes y clases correctos.
+Base db: FALLA (466 s)
+La corrida base falla; ver C:\saas-audit-f1\.defects\current\baseline-db.log
+exit=1
+fin 2026-12-14T20:50:12+00:00

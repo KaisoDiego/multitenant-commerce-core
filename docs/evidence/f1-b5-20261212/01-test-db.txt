@@ -1,0 +1,218 @@
+# 862d9e3, Windows 11, node v26.15.0, postgres:18-alpine. Tercera de tres pasadas seguidas, todas 208 de 208
+$ vitest run --config vitest.db.config.ts --reporter=verbose
+
+ RUN  v5.1.2 C:/saas-comercios
+
+ ✓ db/test/data-migrations.test.ts > B4-23 migración de datos > completa: cambia todos los comercios, también el suspendido, y no deja rastro 847ms
+ ✓ db/test/data-migrations.test.ts > B4-23 migración de datos > omite el comercio a: se revierte 626ms
+ ✓ db/test/data-migrations.test.ts > B4-23 migración de datos > omite el comercio suspended: se revierte 580ms
+ ✓ db/test/data-migrations.test.ts > B4-23 migración de datos > omite una fila, o cambia una de más: se revierte 755ms
+ ✓ db/test/data-migrations.test.ts > B4-23 migración de datos > cambia las filas pero no las deja como se declaró: se revierte 732ms
+ ✓ db/test/data-migrations.test.ts > B4-23 migración de datos > intenta mover una fila a otro comercio: se revierte 644ms
+ ✓ db/test/data-migrations.test.ts > B4-23 migración de datos > cambia el catálogo sin declararlo, a través de una función: se revierte en la fase 5 642ms
+ ✓ db/test/data-migrations.test.ts > B4-23 migración de datos > migra la propia tabla tenants 675ms
+ ✓ db/test/data-migrations.test.ts > B4-23 migración de datos > exige tiempo máximo de espera, sin aplicar nada antes, y la aplicación detenida 856ms
+ ✓ db/test/data-migrations.test.ts > B4-23 migración de datos > archivo mal declarado: no toca la base 379ms
+ ✓ db/test/data-migrations.test.ts > F1-B5-D6 migraciones por tramos > una sola ejecución aplica los tres tramos 812ms
+ ✓ db/test/data-migrations.test.ts > F1-B5-D6 migraciones por tramos > falla el tramo de datos: el anterior queda aplicado, ese se revierte y el siguiente no se intenta 932ms
+ ✓ db/test/data-migrations.test.ts > F1-B5-D6 migraciones por tramos > un tramo aplicado que deja un problema detiene los siguientes 497ms
+ ✓ db/test/data-migrations.test.ts > F1-B5-D6 migraciones por tramos > dos ejecuciones a la vez: nada se aplica dos veces ni retrocede 830ms
+ ✓ db/test/data-migrations.test.ts > B4-23 claves foráneas y riesgo 19 > con el procedimiento y sin filas inválidas: se crea 612ms
+ ✓ db/test/data-migrations.test.ts > B4-23 claves foráneas y riesgo 19 > con el procedimiento y una fila inválida en a: se revierte 615ms
+ ✓ db/test/data-migrations.test.ts > B4-23 claves foráneas y riesgo 19 > con el procedimiento y una fila inválida en suspended: se revierte 590ms
+ ✓ db/test/data-migrations.test.ts > B4-23 claves foráneas y riesgo 19 > RIESGO 19: sin el procedimiento, PostgreSQL acepta la clave aunque haya una fila inválida 419ms
+ ✓ db/test/data-migrations.test.ts > B4-23 claves foráneas y riesgo 19 > por eso el comando los rechaza en un archivo corriente 403ms
+ ✓ db/test/data-migrations.test.ts > B4-23 claves foráneas y riesgo 19 > inversa (§12.3): creada en la fase 3, solo valida el comercio en curso 411ms
+ ✓ db/test/data-migrations.test.ts > B4-33 políticas previas > permisiva para saas_owner: aborta en la fase 1 625ms
+ ✓ db/test/data-migrations.test.ts > B4-33 políticas previas > permisiva para PUBLIC: aborta en la fase 1 592ms
+ ✓ db/test/data-migrations.test.ts > B4-33 políticas previas > restrictiva: aborta en la fase 1 621ms
+ ✓ db/test/data-migrations.test.ts > B4-33 políticas previas > permisiva para saas_owner, omitiendo la fase 1: T4 impide escribir en otro comercio 424ms
+ ✓ db/test/data-migrations.test.ts > B4-33 políticas previas > permisiva para PUBLIC, omitiendo la fase 1: T4 impide escribir en otro comercio 467ms
+ ✓ db/test/data-migrations.test.ts > B4-34 interrupciones > cancelar desde la fase 1 575ms
+ ✓ db/test/data-migrations.test.ts > B4-34 interrupciones > cancelar desde la fase 2 621ms
+ ✓ db/test/data-migrations.test.ts > B4-34 interrupciones > cancelar desde la fase 3 652ms
+ ✓ db/test/data-migrations.test.ts > B4-34 interrupciones > cancelar desde la fase 4 654ms
+ ✓ db/test/data-migrations.test.ts > B4-34 interrupciones > cancelar desde la fase 5 622ms
+ ✓ db/test/data-migrations.test.ts > B4-34 interrupciones > cortar la conexión en la fase 1 622ms
+ ✓ db/test/data-migrations.test.ts > B4-34 interrupciones > cortar la conexión en la fase 2 655ms
+ ✓ db/test/data-migrations.test.ts > B4-34 interrupciones > cortar la conexión en la fase 3 676ms
+ ✓ db/test/data-migrations.test.ts > B4-34 interrupciones > cortar la conexión en la fase 4 677ms
+ ✓ db/test/data-migrations.test.ts > B4-34 interrupciones > cortar la conexión en la fase 5 700ms
+ ✓ db/test/data-migrations.test.ts > B4-34 interrupciones > cortar la conexión en la fase 6 757ms
+ ✓ db/test/data-migrations.test.ts > B4-34 interrupciones > detener PostgreSQL de golpe en la fase 3 3492ms
+ ✓ db/test/data-migrations.test.ts > B4-34 interrupciones > detener PostgreSQL de golpe en la fase 6 3483ms
+ ✓ db/test/data-migrations.test.ts > B4-34 interrupciones > se pierde la respuesta al COMMIT: la fase 7 averigua que sí se aplicó 657ms
+ ✓ db/test/data-migrations.test.ts > B4-34 interrupciones > no se puede comprobar después: resultado desconocido 610ms
+ ✓ db/test/data-migrations.test.ts > B4-35 bloqueos > create policy x on app.tenants for select to saas_owner using (true) toma ACCESS EXCLUSIVE hasta el final 560ms
+ ✓ db/test/data-migrations.test.ts > B4-35 bloqueos > drop policy tenant_isolation on app.tenants toma ACCESS EXCLUSIVE hasta el final 557ms
+ ✓ db/test/data-migrations.test.ts > B4-35 bloqueos > lecturas y escrituras esperan durante todas las fases, y dejan de esperar al confirmar 1918ms
+ ✓ db/test/data-migrations.test.ts > B4-35 bloqueos > una transacción abierta hace esperar a la migración, y quien llega después espera detrás 831ms
+ ✓ db/test/data-migrations.test.ts > B4-35 bloqueos > agota la espera: se revierte 916ms
+ ✓ db/test/data-migrations.test.ts > B4-35 bloqueos > pierde un deadlock: se revierte 1560ms
+ ✓ apps/api/test/db/auth.test.ts > B5-03 entrar y salir > la cookie anterior deja de servir al salir 440ms
+ ✓ apps/api/test/db/auth.test.ts > B5-03 entrar y salir > cookie con los atributos aprobados 259ms
+ ✓ apps/api/test/db/auth.test.ts > B5-03 entrar y salir > una sesión vencida no sirve, y una usada se prolonga 296ms
+ ✓ apps/api/test/db/auth.test.ts > B5-03 entrar y salir > una cookie alterada no sirve 246ms
+ ✓ apps/api/test/db/auth.test.ts > B5-03 entrar y salir > no hay caché: borrar la sesión en la base tiene efecto en la petición siguiente 244ms
+ ✓ apps/api/test/db/auth.test.ts > B5-04 cerrar sesiones y cambiar la contraseña > ver y cerrar una sesión desde otra, con identificador público 401ms
+ ✓ apps/api/test/db/auth.test.ts > B5-04 cerrar sesiones y cambiar la contraseña > no se puede cerrar la sesión de otra persona 479ms
+ ✓ apps/api/test/db/auth.test.ts > B5-04 cerrar sesiones y cambiar la contraseña > cerrar las demás 379ms
+ ✓ apps/api/test/db/auth.test.ts > B5-04 cerrar sesiones y cambiar la contraseña > cambiar la contraseña exige la actual, cierra las demás y conserva la marca de segundo factor 1300ms
+ ✓ apps/api/test/db/auth.test.ts > B5-05 y B5-06 segundo factor > B5-05 tras la contraseña y antes del código no responde ninguna ruta privada 660ms
+ ✓ apps/api/test/db/auth.test.ts > B5-05 y B5-06 segundo factor > B5-06 el Owner sin segundo factor no entra en su comercio; sí en otro donde es Operator 595ms
+ ✓ apps/api/test/db/auth.test.ts > B5-05 y B5-06 segundo factor > activar sin haber solicitado la clave 264ms
+ ✓ apps/api/test/db/auth.test.ts > B5-05 y B5-06 segundo factor > entrar con código de la aplicación y con código de respaldo deja la sesión marcada 931ms
+ ✓ apps/api/test/db/auth.test.ts > B5-05 y B5-06 segundo factor > sin inicio pendiente, con uno vencido o ya usado: hay que volver a empezar 839ms
+ ✓ apps/api/test/db/auth.test.ts > B5-07 y B5-08 O-007 > B5-07 activar el factor cierra las demás sesiones, y sus filas desaparecen 623ms
+ ✓ apps/api/test/db/auth.test.ts > B5-07 y B5-08 O-007 > B5-08 inicios simultáneos con la activación: ninguna sesión sin segundo factor sirve 5434ms
+ ✓ apps/api/test/db/auth.test.ts > B5-07 y B5-08 O-007 > el peor caso sin azar: sesión creada después del cierre, con la cuenta leída antes de activar 611ms
+ ✓ apps/api/test/db/auth.test.ts > B5-09 dispositivos de confianza > trustDevice se rechaza en todas las rutas con código 657ms
+ ✓ apps/api/test/db/auth.test.ts > B5-09 dispositivos de confianza > una cookie de confianza no evita el segundo factor, ni siquiera firmada con la clave real 604ms
+ ✓ apps/api/test/db/auth.test.ts > B5-13 no revela si un correo existe > misma respuesta con correo inexistente y con contraseña equivocada, también al frenar 1457ms
+ ✓ apps/api/test/db/auth.test.ts > B5-14 origen de las escrituras > ausente: rechazada 262ms
+ ✓ apps/api/test/db/auth.test.ts > B5-14 origen de las escrituras > ajeno: rechazada 276ms
+ ✓ apps/api/test/db/auth.test.ts > B5-14 origen de las escrituras > null: rechazada 235ms
+ ✓ apps/api/test/db/auth.test.ts > B5-14 origen de las escrituras > parecido: rechazada 233ms
+ ✓ apps/api/test/db/auth.test.ts > B5-14 origen de las escrituras > sin HTTPS: rechazada 244ms
+ ✓ apps/api/test/db/auth.test.ts > B5-14 origen de las escrituras > sin cookie y fuera de /auth no se exige: lo necesitarán los webhooks 1ms
+ ✓ apps/api/test/db/auth.test.ts > B5-15 códigos de respaldo > usado dos veces, también a la vez: solo funciona una 1371ms
+ ✓ apps/api/test/db/auth.test.ts > B5-15 códigos de respaldo > generar códigos nuevos exige segundo factor y contraseña, y anula los anteriores 1142ms
+ ✓ apps/api/test/db/auth.test.ts > B5-16 retirar el factor > exige segundo factor en la sesión, contraseña y código; después cierra todas las sesiones 1197ms
+ ✓ apps/api/test/db/auth.test.ts > B5-16 retirar el factor > una sesión robada no sirve para adivinar el código, aunque cambie de IP 1852ms
+ ✓ apps/api/test/db/auth.test.ts > B5-17 membresía revocada con la sesión abierta (MT-14) > denegada en la operación siguiente, sin afectar al otro comercio ni a la sesión 369ms
+ ✓ apps/api/test/db/auth.test.ts > B5-19 la identidad solo sale de la sesión > ningún dato del cliente sirve como usuario 183ms
+ ✓ apps/api/test/db/auth.test.ts > B5-20 conexión de auth cortada en uso > falla solo esa petición y la API sigue 298ms
+ ✓ apps/api/test/db/auth.test.ts > comando de cuentas (§8) > restablecer la contraseña cierra todas las sesiones y conserva el factor; retirarlo es aparte 1318ms
+ ✓ apps/api/test/db/abuse.test.ts > B5-12 intentos repetidos > desde una IP contra muchas cuentas: frenado, y reiniciar la API no borra el contador 534ms
+ ✓ apps/api/test/db/abuse.test.ts > B5-12 intentos repetidos > con una IP falsa en x-forwarded-for: frenado igual 310ms
+ ✓ apps/api/test/db/abuse.test.ts > B5-12 intentos repetidos > con una IP falsa en x-saas-client-ip: frenado igual 310ms
+ ✓ apps/api/test/db/abuse.test.ts > B5-12 intentos repetidos > con una IP falsa en x-real-ip: frenado igual 319ms
+ ✓ apps/api/test/db/abuse.test.ts > B5-12 intentos repetidos > con una IP falsa en forwarded: frenado igual 304ms
+ ✓ apps/api/test/db/abuse.test.ts > B5-12 intentos repetidos > con una IP falsa en cf-connecting-ip: frenado igual 311ms
+ ✓ apps/api/test/db/abuse.test.ts > B5-12 intentos repetidos > tras un proxy de confianza cuenta la IP que añadió el proxy, no la que escriba el cliente 428ms
+ ✓ apps/api/test/db/abuse.test.ts > B5-12 intentos repetidos > desde muchas IP contra una cuenta: espera creciente con tope, y el dueño entra al cumplirse 1806ms
+ ✓ apps/api/test/db/abuse.test.ts > B5-12 intentos repetidos > muchos a la vez contra una cuenta: no se cuela ninguno de más 510ms
+ ✓ apps/api/test/db/abuse.test.ts > B5-12 intentos repetidos > una IP ya frenada no gasta intentos de la cuenta 624ms
+ ✓ apps/api/test/db/abuse.test.ts > B5-12 intentos repetidos > el contador de la cuenta no guarda el correo en claro 103ms
+ ✓ apps/api/test/db/abuse.test.ts > B5-12 intentos repetidos > segundo factor: 10 fallos bloquean 15 minutos, aunque cambien la IP y el inicio 3031ms
+ ✓ apps/api/test/db/abuse.test.ts > B5-12 intentos repetidos > una sesión robada no sirve para adivinar la contraseña 942ms
+ ✓ apps/api/test/db/abuse.test.ts > clave de Better Auth (§7) > cambiarla conservando la anterior mantiene los segundos factores; sin la anterior, se pierden 999ms
+ ✓ apps/api/test/db/abuse.test.ts > limpieza > al entrar alguien se borran las sesiones vencidas, que contienen direcciones IP 537ms
+ ✓ db/test/access-install.test.ts > B4-36 instalación de las funciones de entrada > (a) archivo alterado, o huella distinta de la revisada: no se ejecuta 807ms
+ ✓ db/test/access-install.test.ts > B4-36 instalación de las funciones de entrada > (b) error a mitad del script: sigue la versión anterior completa 704ms
+ ✓ db/test/access-install.test.ts > B4-36 instalación de las funciones de entrada > (c) un permiso antiguo no previsto desaparece 734ms
+ ✓ db/test/access-install.test.ts > B4-36 instalación de las funciones de entrada > (d) una versión con otros parámetros desaparece 750ms
+ ✓ db/test/access-install.test.ts > B4-36 instalación de las funciones de entrada > (e) una función cambiada después de instalar se detecta 708ms
+ ✓ db/test/access-install.test.ts > B4-36 instalación de las funciones de entrada > una función con resultado distinto del revisado no se confirma 733ms
+ ✓ db/test/access-install.test.ts > B4-36 instalación de las funciones de entrada > inversa (§12.3): fijar el contexto para toda la sesión sobrevive a COMMIT 669ms
+ ✓ db/test/migrations.test.ts > comando de migraciones > aplica, registra la huella y no repite 410ms
+ ✓ db/test/migrations.test.ts > comando de migraciones > si un archivo falla, se revierte todo el lote 333ms
+ ✓ db/test/migrations.test.ts > comando de migraciones > varias ejecuciones a la vez: se aplica una sola vez 882ms
+ ✓ db/test/migrations.test.ts > comando de migraciones > archivo ya aplicado que cambia, aunque sea un espacio, o desaparece: no se ejecuta nada 412ms
+ ✓ db/test/migrations.test.ts > comando de migraciones > archivo nuevo anterior a uno ya aplicado: no se ejecuta 470ms
+ ✓ db/test/migrations.test.ts > comando de migraciones > --to aplica hasta la indicada 381ms
+ ✓ db/test/migrations.test.ts > comando de migraciones > nombres no válidos, números repetidos e instrucciones prohibidas: no toca la base 260ms
+ ✓ db/test/migrations.test.ts > comando de migraciones > el filtro no confunde cuerpos de función ni comentarios 219ms
+ ✓ db/test/migrations.test.ts > comando de migraciones > la comprobación posterior avisa de una tabla sin RLS, una política temporal y una que alcance al dueño 362ms
+ ✓ db/test/migrations.test.ts > comando de migraciones > credencial equivocada: error, sin resultado inventado 201ms
+ ✓ db/test/catalog.test.ts > catálogo del producto: B4-01, 02, 14, 17, 18, 24 y 31 > roles coincide con la lista cerrada 60ms
+ ✓ db/test/catalog.test.ts > catálogo del producto: B4-01, 02, 14, 17, 18, 24 y 31 > settings coincide con la lista cerrada 61ms
+ ✓ db/test/catalog.test.ts > catálogo del producto: B4-01, 02, 14, 17, 18, 24 y 31 > memberships coincide con la lista cerrada 51ms
+ ✓ db/test/catalog.test.ts > catálogo del producto: B4-01, 02, 14, 17, 18, 24 y 31 > capabilities coincide con la lista cerrada 49ms
+ ✓ db/test/catalog.test.ts > catálogo del producto: B4-01, 02, 14, 17, 18, 24 y 31 > owners coincide con la lista cerrada 52ms
+ ✓ db/test/catalog.test.ts > catálogo del producto: B4-01, 02, 14, 17, 18, 24 y 31 > rls coincide con la lista cerrada 52ms
+ ✓ db/test/catalog.test.ts > catálogo del producto: B4-01, 02, 14, 17, 18, 24 y 31 > policies coincide con la lista cerrada 53ms
+ ✓ db/test/catalog.test.ts > catálogo del producto: B4-01, 02, 14, 17, 18, 24 y 31 > privileges coincide con la lista cerrada 53ms
+ ✓ db/test/catalog.test.ts > catálogo del producto: B4-01, 02, 14, 17, 18, 24 y 31 > B4-03 funciones de access y SECURITY DEFINER iguales a lo revisado; sin enter_for_job 28ms
+ ✓ db/test/catalog.test.ts > catálogo del producto: B4-01, 02, 14, 17, 18, 24 y 31 > no falta ninguna sección por comparar 0ms
+ ✓ db/test/catalog.test.ts > catálogo del producto: B4-01, 02, 14, 17, 18, 24 y 31 > B4-14 no existe pgboss 4ms
+ ✓ db/test/catalog.test.ts > catálogo del producto: B4-01, 02, 14, 17, 18, 24 y 31 > inversa: detecta quitar FORCE 108ms
+ ✓ db/test/catalog.test.ts > catálogo del producto: B4-01, 02, 14, 17, 18, 24 y 31 > inversa: detecta quitar ENABLE 108ms
+ ✓ db/test/catalog.test.ts > catálogo del producto: B4-01, 02, 14, 17, 18, 24 y 31 > inversa: detecta quitar WITH CHECK 109ms
+ ✓ db/test/catalog.test.ts > catálogo del producto: B4-01, 02, 14, 17, 18, 24 y 31 > inversa: detecta política de más 121ms
+ ✓ db/test/catalog.test.ts > catálogo del producto: B4-01, 02, 14, 17, 18, 24 y 31 > inversa: detecta saas_resolver a saas_app 108ms
+ ✓ db/test/catalog.test.ts > catálogo del producto: B4-01, 02, 14, 17, 18, 24 y 31 > inversa: detecta saas_resolver a saas_migrator 123ms
+ ✓ db/test/catalog.test.ts > catálogo del producto: B4-01, 02, 14, 17, 18, 24 y 31 > inversa: detecta pertenencia indirecta 98ms
+ ✓ db/test/catalog.test.ts > catálogo del producto: B4-01, 02, 14, 17, 18, 24 y 31 > inversa: detecta rol predefinido 96ms
+ ✓ db/test/catalog.test.ts > catálogo del producto: B4-01, 02, 14, 17, 18, 24 y 31 > inversa: detecta ADMIN OPTION 89ms
+ ✓ db/test/catalog.test.ts > catálogo del producto: B4-01, 02, 14, 17, 18, 24 y 31 > inversa: detecta permiso de más al worker 91ms
+ ✓ db/test/catalog.test.ts > catálogo del producto: B4-01, 02, 14, 17, 18, 24 y 31 > inversa: detecta saas_app alcanza auth 97ms
+ ✓ db/test/catalog.test.ts > catálogo del producto: B4-01, 02, 14, 17, 18, 24 y 31 > inversa: detecta saas_auth alcanza app 92ms
+ ✓ db/test/catalog.test.ts > catálogo del producto: B4-01, 02, 14, 17, 18, 24 y 31 > inversa: detecta permiso por PUBLIC 93ms
+ ✓ db/test/catalog.test.ts > catálogo del producto: B4-01, 02, 14, 17, 18, 24 y 31 > inversa: detecta columna de más 88ms
+ ✓ db/test/catalog.test.ts > catálogo del producto: B4-01, 02, 14, 17, 18, 24 y 31 > inversa: detecta tabla sin RLS 121ms
+ ✓ db/test/catalog.test.ts > catálogo del producto: B4-01, 02, 14, 17, 18, 24 y 31 > inversa: detecta dueño equivocado 159ms
+ ✓ db/test/catalog.test.ts > catálogo del producto: B4-01, 02, 14, 17, 18, 24 y 31 > inversa: detecta contexto por defecto 111ms
+ ✓ db/test/catalog.test.ts > catálogo del producto: B4-01, 02, 14, 17, 18, 24 y 31 > inversa: detecta BYPASSRLS 93ms
+ ✓ db/test/catalog.test.ts > comandos con los roles reales > B4-13 y B4-18 saas_app 98ms
+ ✓ db/test/catalog.test.ts > comandos con los roles reales > B4-13 y B4-18 saas_worker 84ms
+ ✓ db/test/catalog.test.ts > comandos con los roles reales > B4-24 saas_worker no alcanza nada del producto 21ms
+ ✓ db/test/catalog.test.ts > comandos con los roles reales > B5-01 saas_auth solo alcanza auth, y nadie más entra ahí 120ms
+ ✓ db/test/catalog.test.ts > comandos con los roles reales > B4-17 saas_migrator no puede ser saas_resolver ni tocar access, ni siquiera como saas_owner 29ms
+ ✓ db/test/catalog.test.ts > comandos con los roles reales > B4-13 saas_owner no ve filas, ni siquiera con contexto 26ms
+ ✓ db/test/catalog.test.ts > comandos con los roles reales > B4-31 saas_resolver solo lee sus columnas 100ms
+ ✓ db/test/auth-schema.test.ts > B5-18 base nueva y base del bloque 4 > con un usuario para cada membresía, ambas llegan al mismo esquema y los datos siguen 2167ms
+ ✓ db/test/auth-schema.test.ts > B5-18 base nueva y base del bloque 4 > una membresía sin usuario, aunque esté revocada y en un comercio suspendido, detiene la migración 732ms
+ ✓ db/test/auth-schema.test.ts > B5-18 base nueva y base del bloque 4 > después, ninguna membresía sin usuario, y no se puede borrar a quien tenga una 655ms
+ ✓ db/test/context.test.ts > B4-04 el contexto persiste al salir de la función y termina con la transacción > tras commit 26ms
+ ✓ db/test/context.test.ts > B4-04 el contexto persiste al salir de la función y termina con la transacción > tras rollback 27ms
+ ✓ db/test/context.test.ts > B4-04 el contexto persiste al salir de la función y termina con la transacción > fuera de una transacción muere con la instrucción 18ms
+ ✓ db/test/context.test.ts > B4-04 el contexto persiste al salir de la función y termina con la transacción > volver a un punto anterior a la entrada lo vacía 22ms
+ ✓ db/test/context.test.ts > B4-07 contexto ausente, vacío y mal formado > ausente o vacío: cero filas e inserción rechazada 34ms
+ ✓ db/test/context.test.ts > B4-07 contexto ausente, vacío y mal formado > mal formado: error, nunca datos 16ms
+ ✓ db/test/context.test.ts > B4-08 una transacción, un comercio > entrar otra vez (a) falla y no cambia el contexto 31ms
+ ✓ db/test/context.test.ts > B4-08 una transacción, un comercio > entrar otra vez (b) falla y no cambia el contexto 35ms
+ ✓ db/test/context.test.ts > B4-09 pool compartido > 200 transacciones alternadas en dos conexiones, con errores, cancelaciones y cortes 845ms
+ ✓ db/test/context.test.ts > B4-16 límite aceptado (F1-B4-D1) > SQL arbitrario con saas_app SÍ cambia de comercio: RLS no lo mitiga 22ms
+ ✓ db/test/context.test.ts > B4-22 revocación concurrente > sin confirmar: no tiene efecto y la entrada no espera 30ms
+ ✓ db/test/context.test.ts > B4-22 revocación concurrente > confirmada después de entrar: esa transacción termina y la siguiente se deniega 28ms
+ ✓ db/test/context.test.ts > B4-22 revocación concurrente > confirmada antes de entrar, aunque la transacción ya estuviera abierta: denegado 26ms
+ ✓ db/test/context.test.ts > B4-25 y B4-37 destino de cada conexión > acceso denegado: se reutiliza 36ms
+ ✓ db/test/context.test.ts > B4-25 y B4-37 destino de cada conexión > B4-25 sesión contaminada: no se lee nada y la conexión se destruye 63ms
+ ✓ db/test/context.test.ts > B4-25 y B4-37 destino de cada conexión > error posterior: se reutiliza, sin contexto 37ms
+ ✓ db/test/context.test.ts > B4-25 y B4-37 destino de cada conexión > falla el propio ROLLBACK: se destruye 53ms
+ ✓ db/test/context.test.ts > B4-25 y B4-37 destino de cada conexión > falla al conectar: la petición falla y el lugar en el pool queda libre 43ms
+ ✓ db/test/context.test.ts > B4-25 y B4-37 destino de cada conexión > corte de una conexión inactiva: el pool la retira 49ms
+ ✓ db/test/context.test.ts > B4-10 y B4-11 funciones de entrada > entran los miembros activos, cada uno con su rol, y el compartido en ambos 37ms
+ ✓ db/test/context.test.ts > B4-10 y B4-11 funciones de entrada > B5-06 Owner sin segundo factor en la sesión: no entra ni se ejecuta nada; los demás roles sí 42ms
+ ✓ db/test/context.test.ts > B4-10 y B4-11 funciones de entrada > consultar membresías no da acceso ni fija contexto 24ms
+ ✓ db/test/context.test.ts > B4-10 y B4-11 funciones de entrada > comercio ajeno, inexistente o suspendido, y parámetros nulos 53ms
+ ✓ db/test/context.test.ts > B4-10 y B4-11 funciones de entrada > membresía suspended en A: denegada en A, sin afectar a B 35ms
+ ✓ db/test/context.test.ts > B4-10 y B4-11 funciones de entrada > membresía revoked en A: denegada en A, sin afectar a B 34ms
+ ✓ db/test/context.test.ts > B4-10 y B4-11 funciones de entrada > slug e integración: solo los activos y visibles 74ms
+ ✓ db/test/context.test.ts > B4-10 y B4-11 funciones de entrada > F1-B4-D8 estado de comercio no reconocido o nulo: denegado en las tres entradas 114ms
+ ✓ apps/api/test/db/leaks.test.ts > B5-11 respuestas y registros de todos los flujos > sin contraseñas, códigos, correos ni secreto de sesión, salvo la entrega única 1476ms
+ ✓ apps/api/test/db/leaks.test.ts > B5-11 respuestas y registros de todos los flujos > un fallo interno no revela nada en la respuesta y queda registrado 137ms
+ ✓ db/test/isolation.test.ts > B4-05 operaciones cruzadas > app.tenants 52ms
+ ✓ db/test/isolation.test.ts > B4-05 operaciones cruzadas > app.memberships 47ms
+ ✓ db/test/isolation.test.ts > B4-05 operaciones cruzadas > app.integrations 47ms
+ ✓ db/test/isolation.test.ts > B4-05 operaciones cruzadas > isolation_test.parent_items 46ms
+ ✓ db/test/isolation.test.ts > B4-05 operaciones cruzadas > isolation_test.child_items 49ms
+ ✓ db/test/isolation.test.ts > B4-05 operaciones cruzadas > con los permisos reales, conocer el identificador de B no sirve 49ms
+ ✓ db/test/isolation.test.ts > B4-05 operaciones cruzadas > los códigos se repiten entre comercios, pero no dentro de uno 30ms
+ ✓ db/test/isolation.test.ts > B4-06 relaciones cruzadas > la foránea obligatoria y la opcional rechazan registros de B 34ms
+ ✓ db/test/isolation.test.ts > B4-06 relaciones cruzadas > borrar el relacionado solo anula related_id; borrar el principal borra el detalle 36ms
+ ✓ db/test/isolation.test.ts > B4-06 relaciones cruzadas > toda foránea compuesta incluye el comercio y usa NO ACTION al actualizar 8ms
+ ✓ db/test/isolation.test.ts > B4-06 relaciones cruzadas > inversa (§12.3): sin limitar SET NULL a related_id, el borrado falla 29ms
+ ✓ db/test/isolation.test.ts > inversas (§12.3): cada defecto deja ver o tocar datos ajenos > control: sin defecto no hay fuga 27ms
+ ✓ db/test/isolation.test.ts > inversas (§12.3): cada defecto deja ver o tocar datos ajenos > política USING (true) de más 30ms
+ ✓ db/test/isolation.test.ts > inversas (§12.3): cada defecto deja ver o tocar datos ajenos > RLS desactivada 27ms
+ ✓ db/test/isolation.test.ts > inversas (§12.3): cada defecto deja ver o tocar datos ajenos > WITH CHECK permisivo 29ms
+ ✓ db/test/isolation.test.ts > inversas (§12.3): cada defecto deja ver o tocar datos ajenos > saas_app con saas_resolver 26ms
+ ✓ db/test/jobs.test.ts > B4-12 tareas de ambos comercios > cada una opera solo en el suyo, por la misma conexión 79ms
+ ✓ db/test/jobs.test.ts > B4-12 tareas de ambos comercios > comercio suspendido: cero filas y sin efecto 36ms
+ ✓ db/test/jobs.test.ts > B4-21 autorización de tareas > inexistente, completada, vencida o de otra cola: denegada 58ms
+ ✓ db/test/jobs.test.ts > B4-21 autorización de tareas > tarea de A con un trabajo de B en su contenido: rechazada; el de B queda intacto y luego se ejecuta 54ms
+ ✓ db/test/jobs.test.ts > B4-21 autorización de tareas > repetida o simultánea: un solo efecto 49ms
+ ✓ db/test/jobs.test.ts > B4-21 autorización de tareas > inversa (§12.3): tomar el comercio del contenido deja actuar en B 34ms
+ ✓ db/test/jobs.test.ts > B4-24 y B4-31 en la base de pruebas > B4-24 el worker solo tiene lo previsto en §3.2 234ms
+ ✓ db/test/jobs.test.ts > B4-24 y B4-31 en la base de pruebas > B4-31 saas_resolver no lee las tablas de trabajo 16ms
+ ✓ db/test/jobs.test.ts > B4-24 y B4-31 en la base de pruebas > los datos de partida siguen completos 8ms
+ ✓ packages/auth/test/db/library.test.ts > B5-02 esquema que espera Better Auth > coincide con el creado por la migración 66ms
+ ✓ packages/auth/test/db/library.test.ts > B5-02 esquema que espera Better Auth > inversa: detecta una columna y una tabla que falten 91ms
+ ✓ packages/auth/test/db/library.test.ts > B5-10 rutas de Better Auth > ninguna responde en la API, ni con su prefijo ni con el nuestro 123ms
+
+ Test Files  12 passed (12)
+      Tests  208 passed (208)
+   Start at  16:09:58
+   Duration  117.29s (tests 92%, import 8%)

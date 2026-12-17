@@ -1,0 +1,24 @@
+# Mutante O2 sobre packages/db/src/inventory.ts | commit 69b50ed | 2026-12-14T20:01:26-03:00
+-        .orderBy("m.created_at", "desc").orderBy("m.id", "desc").limit(filter.limit + 1).execute();
++        .orderBy("m.created_at", "asc").orderBy("m.id", "asc").limit(filter.limit + 1).execute();
+$ DEFECT_SQL=<> pnpm exec vitest run --config vitest.db.config.ts apps/api/test/db/inventory.d8d2400.test.ts  --reporter=verbose
+ ✓ apps/api/test/db/inventory.d8d2400.test.ts > B8-10 a B8-14 por la ruta > B8-10 el alta crea el inventario simple y disponible del producto directo y de la variante; el producto con variantes no tiene 15ms
+ × apps/api/test/db/inventory.d8d2400.test.ts > B8-10 a B8-14 por la ruta > B8-11 modalidad: a cuantificado con 10, repetido 409, anticuada 409, decimales no admitidos 400, y vuelta a simple 115ms
+ ✓ apps/api/test/db/inventory.d8d2400.test.ts > B8-10 a B8-14 por la ruta > B8-12 ajustes y recuentos: antes, diferencia y después; exceso 409 sin cambios; simple 409; anticuada 409; sin cambio, diferencia 0 120ms
+ ✓ apps/api/test/db/inventory.d8d2400.test.ts > B8-10 a B8-14 por la ruta > B8-13 disponibilidad simple: cambia con registro y auditoría, sin movimiento; mismo valor sin registro; cuantificado 409 84ms
+ ✓ apps/api/test/db/inventory.d8d2400.test.ts > B8-10 a B8-14 por la ruta > B8-14 idempotencia: misma clave y contenido, mismo movimiento; otra cantidad 409; sin cabecera 400; otro actor, otra operación 89ms
+ ✓ apps/api/test/db/inventory.d8d2400.test.ts > B8-10 a B8-14 por la ruta > B8-05 PATCH con otra escala: 409 sin cambios; con la misma, pasa 42ms
+ ✓ apps/api/test/db/inventory.d8d2400.test.ts > B8-20 matriz de permisos de cada ruta > Owner y Admin escriben, Operator lee y no ajusta; sin sesión 401; ajeno 404; los denegados no cambian nada 1696ms
+ ✓ apps/api/test/db/inventory.d8d2400.test.ts > B8-20 matriz de permisos de cada ruta > Owner sin segundo factor, membresía, usuario o comercio suspendidos: denegado y sin cambios 1252ms
+ ✓ apps/api/test/db/inventory.d8d2400.test.ts > B8-22 y B8-28 identificadores ajenos, listas y contratos > B8-22 inventario, movimiento o cursor de B en las rutas de A: 404 o nada de B, sin cambios 65ms
+ × apps/api/test/db/inventory.d8d2400.test.ts > B8-22 y B8-28 identificadores ajenos, listas y contratos > B8-28 paginación y filtros de inventario y movimientos; cursor mal formado 400 61ms
+ ✓ apps/api/test/db/inventory.d8d2400.test.ts > B8-22 y B8-28 identificadores ajenos, listas y contratos > B8-28 contratos estrictos: campos desconocidos, cantidad como número, tipos erróneos; nada cambia 57ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+- Expected
++ Received
+AssertionError: expected [ 'tracking_started', …(2) ] to deeply equal [ 'adjustment', 'adjustment', …(2) ]
+- Expected
++ Received
+ Test Files  1 failed (1)
+      Tests  2 failed | 9 passed (11)

@@ -1,0 +1,41 @@
+# Un defecto por vez sobre el contenido de caac122, salvo la mejora de abuse.test.ts que motivo el numero 10.
+# Entre parentesis, pruebas que fallan. Sin defectos, la base pasa.
+0 DETECTADO (1) D1 quitar la regla del Owner
+1 DETECTADO (7) D2a marcar toda sesion
+2 DETECTADO (2) D2b usar la cuenta en lugar de la sesion
+3 DETECTADO (2) D3 no cerrar sesiones al activar
+4 DETECTADO (4) D4 quitar el limite por cuenta
+5 DETECTADO (5) D5 quitar el control de origen
+6 DETECTADO (5) origen solo en /auth
+7 DETECTADO (1) origen por prefijo
+8 DETECTADO (2) sesion sin marca con factor activo
+9 DETECTADO (8) limites por IP desactivados
+10 NO DETECTADO (0) limites por IP en memoria
+11 DETECTADO (2) IP tomada de la cabecera del cliente
+12 DETECTADO (2) pasar todas las cookies a Better Auth
+13 DETECTADO (2) contraseña sin cerrar sesiones
+14 DETECTADO (2) cerrar sesiones de cualquiera
+15 DETECTADO (2) retirar el factor sin codigo valido
+16 DETECTADO (2) retirar el factor sin marca
+17 DETECTADO (1) retirar sin cerrar sesiones
+18 DETECTADO (1) codigo sin espera con sesion
+19 DETECTADO (1) contraseña sin espera con sesion
+20 DETECTADO (4) contraseña sin comprobar
+21 DETECTADO (2) espera sin tope
+22 DETECTADO (1) espera sensible a mayusculas
+23 DETECTADO (3) acertar no borra la espera
+24 DETECTADO (1) correo en claro en la espera
+25 DETECTADO (1) cuerpo no estricto
+26 DETECTADO (1) registro publico abierto y ruta expuesta
+27 DETECTADO (1) respuestas sin no-store
+28 DETECTADO (1) correo en los eventos
+29 DETECTADO (3) cache de sesion en la cookie
+30 DETECTADO (4) cookies sin Secure
+31 DETECTADO (1) sin limpieza de vencidas
+32 DETECTADO (2) tramos: seguir tras un fallo
+33 DETECTADO (1) tramos: seguir con problemas
+34 DETECTADO (3) tramos: datos junto a lo corriente
+35 DETECTADO (1) datos con la autenticacion conectada
+
+# Repetidos sobre 862d9e3, con la prueba del numero 10 ya corregida: 0, 1, 2, 3, 4, 5, 10 y 28. Los ocho, DETECTADO.
+# Aparte, sobre 862d9e3: quitar el arreglo de la consola hace fallar B5-11.
